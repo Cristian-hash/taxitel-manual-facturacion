@@ -1,22 +1,22 @@
 # TAXITEL — Arquitectura Base del Proyecto
 
-> **Versión:** 2.2 — Arquitectura consolidada, auditada y verificada en consistencia y seguridad (cuatro PARTES analizadas)
-> **Fecha v1.0:** 2026-11-20 · **Fecha v1.1:** 2026-11-21 · **Fecha v2.0 (truncada):** 2026-11-23 · **Fecha v2.1:** 2026-11-24 · **Fecha v2.2:** 2026-11-25
-> **Arquitecto Principal:** Gemini 4 Argon (sobre base histórica de Claude Opus v1.0–v2.0)
-> **Implementador futuro:** Claude Sonnet
+> **Versión:** 2.3 — Arquitectura consolidada, auditada y verificada en consistencia y seguridad (cuatro PARTES analizadas)
+> **Fecha v1.0:** 2026-11-20 · **Fecha v1.1:** 2026-11-21 · **Fecha v2.0 (truncada):** 2026-11-23 · **Fecha v2.1:** 2026-11-24 · **Fecha v2.2:** 2026-11-25 · **Fecha v2.3:** 2026-11-25
+> **Arquitecto y Planificador actual:** Gemini 4 Neon (sobre base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus)
+> **Ejecutor actual:** Gemini 4 Hydrogen
 > **Propietario y autoridad de aprobación:** Responsable Técnico del proyecto Taxitel
-> **Estado:** ✅ **ARQUITECTURA TAXITEL v2.2 — AUDITADA Y LISTA PARA APROBACIÓN DEL RESPONSABLE TÉCNICO**
-> ⚠️ **Implementación bloqueada:** ninguna tarea de código ni de preparación de entorno (Fase 0) está autorizada hasta que el responsable técnico apruebe expresamente esta versión.
+> **Estado:** ✅ **ARQUITECTURA TAXITEL v2.3 — AUTORIZADA PARA IMPLEMENTACIÓN LOCAL POR FASES (`DA-32`)**
+> ⚠️ **Restricción vigente de despliegue y fuentes:** la autorización `DA-32` habilita la implementación local por fases (deteniéndose en cada puerta `P0`–`P8`); permanecen **bloqueados** cualquier despliegue externo o publicación (`DA-03`, `DA-26`) y el versionado remoto de los 4 PDF (`DA-08`).
 > **Fuente de verdad del dominio:** los cuatro documentos PDF originales (51 páginas).
-> **Fuente de verdad técnica:** este documento (`docs/ARQUITECTURA_BASE.md` v2.2), sincronizado con [`docs/PROGRESO.md`](PROGRESO.md).
+> **Fuente de verdad técnica:** este documento (`docs/ARQUITECTURA_BASE.md` v2.3), sincronizado con [`docs/PROGRESO.md`](PROGRESO.md).
 > **Respaldo histórico íntegro de v1.1:** [`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) (72 092 bytes, SHA-256 verificado: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`).
 
 ---
 
-### Guía de lectura y contrato de trabajo para Claude Sonnet
+### Guía de lectura y contrato de trabajo para el implementador
 
 1. **No tomes decisiones arquitectónicas por tu cuenta.** Todas las decisiones técnicas (`DA-01` a `DA-32`) están auditadas y resueltas en **§19**.
-2. **Orden de ejecución:** sigue estrictamente las **9 fases y 30 tareas** de **§17**, respetando cada **Puerta de Validación (`P0` a `P8`)**.
+2. **Orden de ejecución:** sigue estrictamente las **9 fases y 34 tareas** de **§17**, respetando cada **Puerta de Validación (`P0` a `P8`)**.
 3. **Separación de modos y motores:**
    - **Modo Capacitación (§8.1, §9.2):** enseña paso a paso sobre las **capturas originales** de los PDF utilizando el motor de recorridos.
    - **Modo Exploración / Simulador H-E2 (§8.2–§8.4, §9.3):** interfaz funcional reconstruida en Angular/HTML/SCSS gobernada por la máquina de estados (**31 estados `S01`–`S31` y 70 transiciones `TR-01`–`TR-70` en §13**).
@@ -46,7 +46,8 @@ Convención de referencias: `P2·7` = PARTE 2, página 7. `≡` = igualdad exact
 | **1.1** | 2026-11-21 | Claude Opus | Auditoría de PARTE 1: corrección de Angular 19 → Angular 22.3.0; descarte de Vercel Hobby por restricción comercial y recomendación de Cloudflare; separación conceptual entre Modo Capacitación y Modo Exploración; distinción entre render de página y captura extraída; clasificación de 17 transiciones y 20 reglas de PARTE 1; limitaciones de `localStorage`; decisiones abiertas `DA-01` a `DA-16`. |
 | **2.0** *(truncada)* | 2026-11-23 | Claude Sonnet / Opus | Análisis técnico y visual de los 4 PDF (51 páginas, 72 imágenes incrustadas, 60 únicas). Creó respaldo `docs/historial/ARQUITECTURA_BASE_v1.1.md`. **Incidente:** la escritura de `docs/ARQUITECTURA_BASE.md` se truncó en la línea 221 (final de `§2.7`), dejando inexistentes las secciones `§3` a `§20` prometidas en su propio encabezado y dejando `docs/PROGRESO.md` sin actualizar (en estado v1.1). |
 | **2.1** | 2026-11-24 | Gemini 4 Argon | **Consolidación completa de las 4 PARTES.** Resuelve las 12 contradicciones entre v1.1, v2.0 y `PROGRESO.md` (§0.2); completa las secciones `§3` a `§20` ausentes; verifica los 51 folios y 72 objetos gráficos; especifica el simulador híbrido **H-E2** (§8, §9.3), el motor **Interactive Product Tour** (§9.4), los **31 estados y 70 transiciones** (§13), las **60 reglas de negocio y 11 vacíos de validación** (§12), los **16 contratos TypeScript/JSON** (§10), el plan de **9 fases y 30 tareas** para Sonnet (§17) y la auditoría de las **32 decisiones `DA-01` a `DA-32`** (§19). |
-| **2.2** *(vigente)* | **2026-11-25** | **Gemini 4 Argon** | **Auditoría correctiva final de consistencia y seguridad.** (1) Sincroniza el conteo exacto de las 32 decisiones entre ambos documentos (**26 cerradas, 4 pendientes de autorización, 1 pendiente de validación externa y 1 descartada**, §19). (2) Corrige la descripción de `§13.1` de 4 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`) y depura la nota de conteo de `§3.1` (28 vistas → 31 estados). (3) Ajusta la agrupación del Módulo 4 a **3 procedimientos** para que la suma de procedimientos de los 4 módulos sea exactamente `6 + 5 + 5 + 3 = 19 procedimientos` (41 pasos) en todas las secciones (`§3.2`, `T5.2`, `PROGRESO.md`). (4) Refuerza la arquitectura de seguridad y privacidad (`RNF-08`, `§14.1`, `§15.2`, `R2`, `DA-03`, `DA-26`, `T8.2`, `§20`): establece que `robots.txt` y `meta noindex` son solo medidas complementarias anti-indexación (no control de acceso), exige **Cloudflare Access (Zero Trust)** o autenticación equivalente antes de exponer cualquier URL externa con las capturas originales no anonimizadas del Modo Capacitación, y diferencia formalmente repositorio Git privado, exclusión de `content-source/` en el build, anti-indexación y control de acceso al sitio desplegado. |
+| **2.2** | 2026-11-25 | Gemini 4 Argon | **Auditoría correctiva final de consistencia y seguridad.** (1) Sincroniza el conteo exacto de las 32 decisiones entre ambos documentos (**26 cerradas, 4 pendientes de autorización, 1 pendiente de validación externa y 1 descartada**, §19). (2) Corrige la descripción de `§13.1` de 4 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`) y depura la nota de conteo de `§3.1` (28 vistas → 31 estados). (3) Ajusta la agrupación del Módulo 4 a **3 procedimientos** para que la suma de procedimientos de los 4 módulos sea exactamente `6 + 5 + 5 + 3 = 19 procedimientos` (41 pasos) en todas las secciones (`§3.2`, `T5.2`, `PROGRESO.md`). (4) Refuerza la arquitectura de seguridad y privacidad (`RNF-08`, `§14.1`, `§15.2`, `R2`, `DA-03`, `DA-26`, `T8.2`, `§20`): establece que `robots.txt` y `meta noindex` son solo medidas complementarias anti-indexación (no control de acceso), exige **Cloudflare Access (Zero Trust)** o autenticación equivalente antes de exponer cualquier URL externa con las capturas originales no anonimizadas del Modo Capacitación, y diferencia formalmente repositorio Git privado, exclusión de `content-source/` en el build, anti-indexación y control de acceso al sitio desplegado. |
+| **2.3** *(vigente)* | **2026-11-25** | **Gemini 4 Neon** | **Auditoría pre-implementación y autorización `DA-32`.** (1) Corrige el conteo global de tareas de `30` a **34 tareas** (`4+4+4+4+3+3+3+5+4 = 34`, `T0.1`–`T8.4`) en portada, `§17` y `§20.1`. (2) Corrige 4 referencias cruzadas rotas (`§3.3 → §3.2`, `§10.16 → §10.2` contrato #16, `§10.8–§10.10 → §10.2` contratos #8–#10, `§2.5 → §2.2.3–§2.2.4`). (3) Corrige el espacio inicial en `'SIMULATE_EXTERNAL_SHORTCUT'` (`§10.2`). (4) Registra la autorización de implementación local `DA-32` (`27 cerradas, 3 pendientes de autorización, 1 pendiente de validación externa, 1 descartada = 32`) y aclara que `DA-08` no bloquea la Fase 0 al mantener los PDF locales ignorados en `.gitignore`. |
 
 ### 0.2 Diagnóstico de la auditoría sobre v1.1, v2.0 y PROGRESO.md
 
@@ -63,7 +64,7 @@ La inspección forense del workspace realizada el 2026-11-24 identificó **12 co
 | **A-07** | **Discrepancia en el número de imágenes de PARTE 1:** v1.0 indicaba 13 imágenes; v1.1 indicaba 15 capturas + 1 logo (16); el análisis de objetos PDF reportó 17. | `images_parte1.json` y `embedded_images_index.json`: la página `P1·2` tiene **2** objetos de imagen superpuestos (`466×896` y `458×894`). | Se documenta el conteo exacto de objetos PDF en **§2.1 y §7.2**: PARTE 1 tiene **17 objetos incrustados** (1 logo en `P1·1` + 16 objetos de captura, de los cuales `P1·2#1` y `P1·2#2` corresponden al escritorio Android y se consolidan en una captura útil). |
 | **A-08** | **Estado de las marcas rojas (`R5` / `DA-06`):** v1.1 dejaba pendiente determinar si los recuadros y flechas rojas eran vectores superpuestos o píxeles incrustados. | `images_parte1..4.json` muestran `redStroke: 0, redFill: 0` en las 51 páginas; las imágenes extraídas en `extract_test/` contienen las marcas en sus propios píxeles. | Queda demostrado (`DOC` técnico) que **todas las marcas rojas están rasterizadas en los píxeles de las capturas**. Se cierra `DA-06` con la política de no duplicar resaltados sobre marcas existentes y jamás retocar píxeles. |
 | **A-09** | **Páginas aplanadas no contempladas en v1.1:** se asumía que todas las páginas tenían capturas extraíbles como objetos independientes. | `images_parte2.json` y `images_parte3.json`: `P2·4` (`1451×746`), `P3·2` (`1440×807`), `P3·3` (`1198×673`), `P3·4` (`1200×672`), `P3·5` (`1198×676`) y `P3·20` (`1451×746`) son un único bitmap de diapositiva completa; `P3·14` y `P4·1` no tienen objetos de imagen (`imgs=0`). | En **§7.2 y §7.3** se especifica el método mixto: `method: "embedded"` para capturas independientes y `method: "crop"` con coordenadas deterministas para las 5 diapositivas únicas aplanadas (`P2·4`, `P3·2`, `P3·3`, `P3·4`, `P3·5`). |
-| **A-10** | **Duplicación entre PARTE 3 (`p. 14–20`) y PARTE 4 / PARTE 2:** no estaba resuelto cómo estructurar los módulos sin hacer repetir al conductor las mismas pantallas dos veces. | `dupes.mjs`: las 8 imágenes de `P4·2–6` tienen exactamente los mismos hashes SHA-256 que `P3·15–19`; `P3·20` tiene el mismo hash (`cef0370f10f4`) que `P2·4`. | Se cierra en **§3.3** y `DA-17`: el Módulo 3 cubre el Menú Hamburguesa (`P3·1–13`) y el Módulo 4 cubre Vales Corporativos (`P4·1–6` ≡ `P3·14–19`), manteniendo en el Módulo 3 una referencia cruzada trazable a `P3·14–20` sin duplicar pasos ni archivos de imagen. |
+| **A-10** | **Duplicación entre PARTE 3 (`p. 14–20`) y PARTE 4 / PARTE 2:** no estaba resuelto cómo estructurar los módulos sin hacer repetir al conductor las mismas pantallas dos veces. | `dupes.mjs`: las 8 imágenes de `P4·2–6` tienen exactamente los mismos hashes SHA-256 que `P3·15–19`; `P3·20` tiene el mismo hash (`cef0370f10f4`) que `P2·4`. | Se cierra en **§3.2** y `DA-17`: el Módulo 3 cubre el Menú Hamburguesa (`P3·1–13`) y el Módulo 4 cubre Vales Corporativos (`P4·1–6` ≡ `P3·14–19`), manteniendo en el Módulo 3 una referencia cruzada trazable a `P3·14–20` sin duplicar pasos ni archivos de imagen. |
 | **A-11** | **Promesa de "31 estados y ~70 transiciones" sin tabla ni diagrama:** v2.0 citaba esas cifras en `§0` pero no incluía la sección `§13`. | Ausencia de `§13` en `ARQUITECTURA_BASE.md`. | En **§13** se construyen y verifican exactamente **31 estados (`S01` a `S31`)** y **70 transiciones (`TR-01` a `TR-70`)**, cada una con estado inicial, evento, condición, acción, estado final, evidencia `Doc·Pág` y clasificación `DOC/INF/PEN`. |
 | **A-12** | **Promesa de decisiones `DA-01` a `DA-32` sin catálogo:** v1.1 tenía `DA-01` a `DA-16` pendientes y v2.0 mencionaba `DA-17` a `DA-32` sin definirlas. | Ausencia de `§19` en `ARQUITECTURA_BASE.md`. | En **§19** se auditan individualmente las 32 decisiones (`DA-01` a `DA-32`), cerrando las decisiones técnicas y aislando las autorizaciones externas del responsable técnico. |
 
@@ -351,7 +352,7 @@ El almacenamiento local (`localStorage`, clave `taxitel.progress.v1`) presenta s
 
 **Condición arquitectónica de disparo para Backend (Spring Boot + PostgreSQL):**
 Solo se incorporará un backend en una futura **versión 2.0** si Taxitel solicita formalmente al menos uno de estos tres requisitos: *(a)* autenticación nominal de conductores contra su padrón de unidades, *(b)* reporte centralizado de cumplimiento/aprobación para habilitar al conductor a recibir servicios, o *(c)* administración dinámica de módulos y exámenes desde un backoffice.
-**Preparación actual:** toda lectura y escritura de progreso pasa por el token de inyección `PROGRESS_STORE` (interfaz `ProgressStore` en §10.16). Para migrar a Spring Boot en v2 bastará con proveer `HttpProgressStoreService` en `app.config.ts` sin modificar un solo componente visual.
+**Preparación actual:** toda lectura y escritura de progreso pasa por el token de inyección `PROGRESS_STORE` (interfaz `ProgressStore` en §10.2, contrato #16). Para migrar a Spring Boot en v2 bastará con proveer `HttpProgressStoreService` en `app.config.ts` sin modificar un solo componente visual.
 
 ---
 
@@ -709,7 +710,7 @@ sequenceDiagram
      - En modalidad `PRACTICO`: valida que `event.targetId === step.expectedTargetId` (o `event.actionType === step.expectedActionType`).
      - En modalidad `CONDICIONAL`: evalúa un predicado declarativo `TourCondition` sobre un diccionario de contexto suministrado por el host (p. ej., `{ field: 'voucherForm.passengers.length', operator: 'gte', value: 2 }` o `{ field: 'currentStateId', operator: 'eq', value: 'S17' }`).
 7. **`TourConfig` y `TourStep` (`core/models/tour.model.ts`):**
-   - Modelos de datos para las 3 modalidades (`EXPLICATIVO`, `PRACTICO`, `CONDICIONAL`), especificados al detalle en **§10.8–§10.10**.
+   - Modelos de datos para las 3 modalidades (`EXPLICATIVO`, `PRACTICO`, `CONDICIONAL`), especificados al detalle en **§10.2** (contratos #8–#10).
 8. **Recuperación y persistencia del recorrido:**
    - Cada vez que el usuario avanza de paso, `TourEngineService` emite `stepChanged` para que el host guarde `lastStepIndex` en `ProgressService`. Al reabrir un módulo o tour incompleto, se ofrece reanudar exactamente en el último paso pendiente o reiniciar desde el paso 1.
 
@@ -1063,7 +1064,7 @@ export type SimulationActionType =
   | 'TOGGLE_VOUCHER_CHECKBOX' | 'SUBMIT_RECHARGE' | 'ACK_RECHARGE_SUCCESS'
   | 'TOGGLE_NIGHT_MODE' | 'TOGGLE_HISTORY_ONLY_VOUCHERS' | 'SET_HISTORY_DATE_RANGE'
   | 'SET_AIRPORT_TAB' | 'SET_CONDUCT_FILTER' | 'TOGGLE_PROFILE_DELIVERIES'
-  | 'TAP_UNDOCUMENTED_OPTION' | ' SIMULATE_EXTERNAL_SHORTCUT';
+  | 'TAP_UNDOCUMENTED_OPTION' | 'SIMULATE_EXTERNAL_SHORTCUT';
 
 export interface SimulationAction {
   readonly type: SimulationActionType;
@@ -1789,15 +1790,15 @@ Se verificaron directamente los documentos oficiales de Vercel (`https://vercel.
 
 ---
 
-## 17. Plan de Implementación para Claude Sonnet (9 Fases, 30 Tareas y 9 Puertas)
+## 17. Plan de Implementación (9 Fases, 34 Tareas y 9 Puertas)
 
-### 17.1 Reglas contractuales para Claude Sonnet
+### 17.1 Reglas contractuales para el implementador
 
 1. **Secuencia estricta:** ejecuta las fases `Fase 0` a `Fase 8` en orden. **Detente en cada Puerta de Validación (`P0` a `P8`)**, actualiza `docs/PROGRESO.md` y espera la validación antes de iniciar la siguiente fase (salvo que el responsable técnico autorice explícitamente ejecutar varias fases seguidas).
 2. **Cero invención arquitectónica:** usa exactamente las rutas de archivos de **§11**, los contratos TypeScript de **§10.2**, los 31 estados y 70 transiciones de **§13** y las 60 reglas de **§12**.
 3. **Estándar de código:** Angular `~22.3.0`, TypeScript `~6.0.0` (`strict: true`), Zoneless (`provideZonelessChangeDetection()`), componentes `standalone` con `ChangeDetectionStrategy.OnPush`, Signals (`input`, `output`, `signal`, `computed`), sintaxis `@if`/`@for`/`@switch` y pruebas unitarias con **Vitest**.
 
-### 17.2 Especificación detallada de las 30 tareas
+### 17.2 Especificación detallada de las 34 tareas
 
 #### FASE 0 — Preparación del Entorno y Limpieza del Workspace *(Requiere autorización del responsable técnico)*
 
@@ -1947,7 +1948,7 @@ En la primera ejecución (basada únicamente en PARTE 1) se tomaron 6 decisiones
 Se conservan íntegramente las 12 correcciones de la v1.1 (respaldo completo en [`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md)):
 `C-01` (Angular 19 → 22.3.0), `C-02` (renderizado real a 144 DPI), `C-03` (aclaración de que en v1.0 solo se habían renderizado páginas completas), `C-04` (clasificación de las 17 transiciones de PARTE 1), `C-05` (clasificación de las 20 reglas de PARTE 1), `C-06` (eliminación de servicios superfluos `NavigationService` y `HighlightService`), `C-07` (reemplazo de `InteractiveZoneDirective` por `HotspotLayerComponent`), `C-08` (soporte de 1 a N capturas por paso), `C-09` (inclusión de Fase 0 y puertas de validación), `C-10` (separación de `tools/` y `content-source/`), `C-11` (registro transparente de la instalación temporal de `pdf-parse` y `mupdf` en la raíz durante la ejecución 1) y `C-12` (renombrado de RF-06 a "Revisión libre").
 
-### 18.3 Correcciones y consolidaciones realizadas en v2.0 (2026-11-23) y v2.1 (2026-11-24 — `C-13` a `C-24`)
+### 18.3 Correcciones y consolidaciones realizadas en v2.0–v2.3 (2026-11-23 a 2026-11-25 — `C-13` a `C-27`)
 
 | ID | Problema u omisión previa | Corrección definitiva en v2.1 |
 |---|---|---|
@@ -1965,6 +1966,7 @@ Se conservan íntegramente las 12 correcciones de la v1.1 (respaldo completo en 
 | **C-24** | Las decisiones `DA-01` a `DA-32` no tenían tabla consolidada ni clasificación de estado, y en v2.1 `PROGRESO.md` declaraba "27 cerradas" al listar 26 IDs. | Auditadas individualmente las 32 decisiones en **§19** y sincronizado el conteo exacto en ambos documentos: **26 cerradas, 4 pendientes de autorización (`DA-03`, `DA-08`, `DA-26`, `DA-32`), 1 pendiente de validación externa (`DA-11`) y 1 descartada (`DA-04`) = 32**. |
 | **C-25** | En v2.1 `§13.1` decía "agrupados en 4 familias" mientras la tabla listaba 5 familias, y la tabla `§3.2`/`T5.2` sumaba `6+5+5+4=20` procedimientos frente al total declarado de `19 procedimientos`. | Corregido en v2.2 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`) y a **3 procedimientos en el Módulo 4** (`6 + 5 + 5 + 3 = 19 procedimientos` y `12 + 11 + 12 + 6 = 41 pasos`). |
 | **C-26** | En v2.1 `RNF-08` y `§14.1` trataban `robots.txt` y `meta noindex` como si protegieran el acceso y dejaban Cloudflare Access solo como recomendación. | Corregido en v2.2: `robots.txt` y `noindex` quedan documentados únicamente como medidas anti-indexación complementarias; **Cloudflare Access (Zero Trust)** o autenticación equivalente pasa a ser **requisito obligatorio** antes de compartir cualquier URL externa con las capturas originales no anonimizadas del Modo Capacitación (§14.1). |
+| **C-27** | La auditoría pre-implementación detectó `30 tareas` (vs. 34 reales `T0.1`–`T8.4`), 4 referencias cruzadas `§X.Y` inexistentes, un espacio inicial en `' SIMULATE_EXTERNAL_SHORTCUT'` (`§10.2`) y la mención de `DA-08` junto a `DA-32` como bloqueo de Fase 0. | Corregido en v2.3: unificado el conteo a **34 tareas**, reparadas las 4 referencias cruzadas (`§3.2`, `§10.2`, `§2.2.3–§2.2.4`), eliminado el espacio del literal en `SimulationActionType`, registrada la autorización local `DA-32` (`27 + 3 + 1 + 1 = 32`) y aclarado que `DA-08` no bloquea la Fase 0. |
 
 ### 18.4 Protocolo de control de cambios arquitectónicos durante la implementación
 
@@ -1980,11 +1982,11 @@ Cada una de las **32 decisiones arquitectónicas (`DA-01` a `DA-32`)** ha sido a
 
 | Categoría de estado | Cantidad exacta | Identificadores (`DA-01` a `DA-32`) | Significado contractual |
 |---|---:|---|---|
-| **`CERRADA`** | **26** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31` | Decisión técnica definitiva y obligatoria para Claude Sonnet. |
-| **`PENDIENTE DE AUTORIZACIÓN`** | **4** | `DA-03`, `DA-08`, `DA-26`, `DA-32` | Comportamiento conservador por defecto ya especificado en arquitectura; su ejecución o publicación final requiere autorización expresa del **Responsable Técnico**. |
-| **`PENDIENTE DE VALIDACIÓN EXTERNA`** | **1** | `DA-11` *(agrupa los 11 vacíos `RV-01` a `RV-11`)* | Depende de confirmación operativa futura por parte de **Taxitel**; no bloquea a Sonnet porque el simulador aplica el protocolo seguro de **§12.2 y §13.5**. |
+| **`CERRADA`** | **27** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31`, `DA-32` *(autorizada para implementación local el 2026-11-25)* | Decisión técnica definitiva y obligatoria para el implementador. |
+| **`PENDIENTE DE AUTORIZACIÓN`** | **3** | `DA-03`, `DA-08`, `DA-26` | Comportamiento conservador por defecto ya especificado en arquitectura; su ejecución o publicación final requiere autorización expresa del **Responsable Técnico** (ninguna bloquea la Fase 0). |
+| **`PENDIENTE DE VALIDACIÓN EXTERNA`** | **1** | `DA-11` *(agrupa los 11 vacíos `RV-01` a `RV-11`)* | Depende de confirmación operativa futura por parte de **Taxitel**; no bloquea al implementador porque el simulador aplica el protocolo seguro de **§12.2 y §13.5**. |
 | **`DESCARTADA`** | **1** | `DA-04` *(enfoque `E1`, reemplazado por `DA-18` `H-E2`)* | Propuesta preliminar de v1.1 reemplazada tras analizar las 4 partes y conservada en el historial. |
-| **TOTAL** | **32** | **`DA-01` a `DA-32` (`26 + 4 + 1 + 1 = 32`)** | **100 % de las decisiones contabilizadas y sincronizadas con `PROGRESO.md`.** |
+| **TOTAL** | **32** | **`DA-01` a `DA-32` (`27 + 3 + 1 + 1 = 32`)** | **100 % de las decisiones contabilizadas y sincronizadas con `PROGRESO.md`.** |
 
 ### 19.1 Auditoría de las decisiones originales `DA-01` a `DA-16` (provenientes de v1.1)
 
@@ -2011,7 +2013,7 @@ Cada una de las **32 decisiones arquitectónicas (`DA-01` a `DA-32`)** ha sido a
 
 | ID | Tema de la decisión | Decisión definitiva en v2.1 y justificación técnica | Clasificación de estado | Impacto en la implementación de Sonnet |
 |---|---|---|---|---|
-| **`DA-17`** | **Deduplicación pedagógica y binaria entre PARTE 3 (`P3·14–20`) y PARTE 4 / PARTE 2** | **El Módulo 3 cubre `P3·1–13` (Menú Hamburguesa) y el Módulo 4 cubre `P4·1–6` (`≡ P3·14–19`, Vales Corporativos).** Las 8 imágenes de `P3·15–19` y la de `P3·20` (`≡ P2·4`) se marcan con `duplicateOf` en `manifest.json` y se referencian en `duplicateSources` sin duplicar archivos `.webp` ni pasos (§2.5, §3.2, §7.2). | **`CERRADA`** | Configurar `duplicateOf` en `extract.mjs` (`T2.2`) y la nota de enlace en `parte3/module.json` (`T5.1`). |
+| **`DA-17`** | **Deduplicación pedagógica y binaria entre PARTE 3 (`P3·14–20`) y PARTE 4 / PARTE 2** | **El Módulo 3 cubre `P3·1–13` (Menú Hamburguesa) y el Módulo 4 cubre `P4·1–6` (`≡ P3·14–19`, Vales Corporativos).** Las 8 imágenes de `P3·15–19` y la de `P3·20` (`≡ P2·4`) se marcan con `duplicateOf` en `manifest.json` y se referencian en `duplicateSources` sin duplicar archivos `.webp` ni pasos (§2.2.3, §2.2.4, §3.2, §7.2). | **`CERRADA`** | Configurar `duplicateOf` en `extract.mjs` (`T2.2`) y la nota de enlace en `parte3/module.json` (`T5.1`). |
 | **`DA-18`** | **Arquitectura definitiva del Simulador en Modo Exploración (`H-E2`)** | **Se selecciona la arquitectura híbrida `H-E2`:** pantallas, formularios y diálogos reconstruidos como componentes Angular/SCSS ligeros dentro de `PhoneFrameComponent`, reutilizando íconos/mapas extraídos de los PDF, gobernados por la máquina de estados (`S01`–`S31`, `TR-01`–`TR-70`) y con botón *"Ver captura original del PDF"* (§8.2–8.3). | **`CERRADA`** | Implementar en Fases 6 y 7 (`T6.1`–`T7.5`). |
 | **`DA-19`** | **Unificación del motor *Interactive Product Tour* (`src/app/tour/`)** | **Un único motor de recorridos (`TourEngineService`, `TourOverlayComponent`, `TourTooltipComponent`, `TourProgressComponent`) gobierna tanto el Modo Capacitación (sobre capturas) como las misiones guiadas del Modo Exploración (sobre el simulador vivo)**, reemplazando a `StepViewer/InstructionPanel/StepNavigation/ProgressBar` de v1.1 (§9.2, §9.4). | **`CERRADA`** | Implementar `src/app/tour/` en Fase 3 (`T3.2`–`T3.4`) y reutilizarlo en Fases 4 y 7. |
 | **`DA-20`** | **Gestión de estado reactivo con Angular Signals y ejecución Zoneless** | **Todo el estado de UI, del motor de recorridos y del simulador se implementa con Angular Signals (`signal`, `computed`, `input`, `output`) y `provideZonelessChangeDetection()`.** No se introduce NgRx, Akita ni `BehaviorSubject` para estado de componentes (§6.1). | **`CERRADA`** | Usar Signals en todos los servicios y componentes. |
@@ -2026,29 +2028,28 @@ Cada una de las **32 decisiones arquitectónicas (`DA-01` a `DA-32`)** ha sido a
 | **`DA-29`** | **Validación didáctica del formulario `Vales digitales Taxitel` (`S16`)** | El formulario exige seleccionar una `Empresa`, tener al menos 1 pasajero y 1 destino en filas individuales (`RN-55`, `RN-56`), incluye un asistente para `Nota adicional` (espera `1 sol / 3 min`, carga, mensajería, peaje/playa/aeropuerto, `RN-57`), advierte si detecta opiniones personales o precios sugeridos (`RN-56`), y en `S17` exige puntuar al pasajero (`≥ 1★`, `RN-59`) antes de `COMPLETAR SERVICIO`. | **`CERRADA`** | Implementar en `SimulationRules` (`T6.1`) y `DigitalVoucherFormScreenComponent` (`T7.3`). |
 | **`DA-30`** | **Simulación segura de acciones externas (`A50`, `⚠`, `RECARGAR`, `Waze`, `Maps`, `Teléfono 📞`)** | **Todas las acciones que en la app real contactan servicios externos se ejecutan como transiciones locales en memoria**, mostrando un mensaje claro de confirmación simulada y la insignia permanente `"MODO SIMULACIÓN DE PRÁCTICA"` (§14.2, `R14`). | **`CERRADA`** | Implementar en `T7.2` y verificar con `audit-security.mjs` en `T8.2`. |
 | **`DA-31`** | **Misiones guiadas (`Interactive Product Tours`) sobre el Simulador H-E2** | Se definen **4 misiones prácticas en `public/content/tours/simulator-tours.json`** (una por cada módulo temático) que combinan pasos `EXPLICATIVO`, `PRACTICO` y `CONDICIONAL` sobre el simulador vivo (`RF-15`). | **`CERRADA`** | Implementar en `T7.5`. |
-| **`DA-32`** | **Gobernanza y bloqueo de inicio de implementación** | **La arquitectura v2.2 queda cerrada a nivel técnico, pero el inicio de la Fase 0 por parte de Claude Sonnet requiere la orden explícita del Responsable Técnico.** | **`PENDIENTE DE AUTORIZACIÓN`** | No ejecutar `T0.1`–`T8.4` hasta recibir el comando de autorización del responsable técnico. |
+| **`DA-32`** | **Gobernanza y autorización de inicio de implementación** | **El Responsable Técnico autorizó el 2026-11-25 el inicio de la implementación local por fases (`T0.1`–`T8.4`) manteniendo bloqueado cualquier despliegue o publicación (`DA-03`, `DA-26`).** | **`CERRADA`** *(implementación local autorizada; despliegue bloqueado)* | Ejecutar por fases deteniéndose en cada Puerta de Validación (`P0` a `P8`). |
 
-### 19.3 Resumen ejecutivo de las 4 decisiones que requieren autorización del Responsable Técnico
+### 19.3 Resumen ejecutivo de las 3 decisiones pendientes de autorización del Responsable Técnico
 
 | Cuándo se requiere | IDs | Qué debe autorizar o decidir el Responsable Técnico |
 |---|---|---|
-| **1. Para iniciar la construcción con Sonnet (Fase 0)** | **`DA-32`** | Aprobar esta arquitectura v2.2 y autorizar a Claude Sonnet a ejecutar desde la Fase 0 (`T0.1`). |
-| **2. Al configurar el repositorio GitHub (`T0.4`)** | **`DA-08`** | Indicar si desea versionar los 4 PDF originales dentro de `content-source/pdf/` en su repositorio GitHub **privado** o mantenerlos solo en disco local (ignorados en `.gitignore`). *(Nota: el repositorio Git privado protege el código fuente, no el sitio desplegado).* |
-| **3. Antes de un futuro despliegue externo (post-Fase 8)** | **`DA-03`, `DA-26`** | Autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (requisito obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación) y decidir el valor de `useAnonymizedNamesInSimulator` (`false` literal al PDF bajo acceso autenticado o `true` con alias formativos). |
-| **4. Consulta opcional al área operativa de Taxitel (no bloquea a Sonnet)** | **`DA-11` (`RV-01`..`RV-11`)** | Si Taxitel aclara en el futuro alguno de los 11 vacíos de los PDF (§12.2), bastará con actualizar el JSON/catálogo de transiciones sin cambiar la arquitectura. |
+| **1. Al decidir sobre versionado remoto de fuentes PDF (`T0.4` opcional, no bloqueante)** | **`DA-08`** | Indicar si desea versionar los 4 PDF originales dentro de `content-source/pdf/` en un repositorio GitHub **privado** o mantenerlos solo en disco local (valor seguro por defecto ya aplicado en `.gitignore`, por lo que **no bloquea la Fase 0**). |
+| **2. Antes de un futuro despliegue externo (post-Fase 8)** | **`DA-03`, `DA-26`** | Autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (requisito obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación) y decidir el valor de `useAnonymizedNamesInSimulator` (`false` literal al PDF bajo acceso autenticado o `true` con alias formativos). |
+| **3. Consulta opcional al área operativa de Taxitel (no bloquea implementación)** | **`DA-11` (`RV-01`..`RV-11`)** | Si Taxitel aclara en el futuro alguno de los 11 vacíos de los PDF (§12.2), bastará con actualizar el JSON/catálogo de transiciones sin cambiar la arquitectura. |
 
 ---
 
 ## 20. Criterios de Aceptación Globales de la Arquitectura y del Producto
 
-### 20.1 Criterios de aceptación de esta entrega arquitectónica (verificados al 100 % en v2.2)
+### 20.1 Criterios de aceptación de esta entrega arquitectónica (verificados al 100 % en v2.3)
 
 - [x] **CA-ARQ-01 (Cobertura documental):** los 4 PDF (13 + 12 + 20 + 6 = 51 páginas) y sus 72 objetos de imagen incrustados (60 únicos, 12 duplicados) están inventariados con sus hashes SHA-256, dimensiones y método de extracción (§2, §7.2).
 - [x] **CA-ARQ-02 (Clasificación honesta):** el 100 % de las 60 reglas de negocio (`RN-01` a `RN-60`), las 70 transiciones (`TR-01` a `TR-70`) y los 11 vacíos (`RV-01` a `RV-11`) están clasificados como `DOC`, `INF` o `PEN` con referencia `Doc·Pág` (§12, §13).
 - [x] **CA-ARQ-03 (Definición de modos, estados y motores):** están especificados sin ambigüedad el Modo Capacitación (4 módulos, 19 procedimientos, 41 pasos, §3.2, §9.2), el Modo Exploración / Simulador H-E2 (31 estados en 5 familias y 70 transiciones, §8.3, §9.3, §13.1) y el motor reutilizable *Interactive Product Tour* (§9.4).
 - [x] **CA-ARQ-04 (Contratos completos):** los 16 modelos TypeScript y el esquema JSON están definidos con propiedades, tipos, obligatoriedad y restricciones (§10.2–10.3).
-- [x] **CA-ARQ-05 (Plan ejecutable para Sonnet):** las 9 fases (`Fase 0` a `Fase 8`), 30 tareas (`T0.1` a `T8.4`) y 9 puertas de validación (`P0` a `P8`) especifican archivos, responsabilidades, ubicación de la lógica, dependencias, pruebas y criterios de aceptación (§17).
-- [x] **CA-ARQ-06 (Sincronización documental y seguridad):** `docs/ARQUITECTURA_BASE.md` (v2.2), `docs/PROGRESO.md` (v2.2) y el respaldo `docs/historial/ARQUITECTURA_BASE_v1.1.md` coinciden exactamente en el conteo de las 32 decisiones (`26 + 4 + 1 + 1`), métricas y arquitectura de privacidad (Cloudflare Access obligatorio para URLs externas con capturas originales, diferenciando repositorio Git privado, exclusión de `content-source/` en `dist/`, anti-indexación y control de acceso real, §14.1).
+- [x] **CA-ARQ-05 (Plan ejecutable):** las 9 fases (`Fase 0` a `Fase 8`), 34 tareas (`T0.1` a `T8.4`) y 9 puertas de validación (`P0` a `P8`) especifican archivos, responsabilidades, ubicación de la lógica, dependencias, pruebas y criterios de aceptación (§17).
+- [x] **CA-ARQ-06 (Sincronización documental y seguridad):** `docs/ARQUITECTURA_BASE.md` (v2.3), `docs/PROGRESO.md` (v2.3) y el respaldo `docs/historial/ARQUITECTURA_BASE_v1.1.md` coinciden exactamente en el conteo de las 32 decisiones (`27 + 3 + 1 + 1`), métricas y arquitectura de privacidad (Cloudflare Access obligatorio para URLs externas con capturas originales, diferenciando repositorio Git privado, exclusión de `content-source/` en `dist/`, anti-indexación y control de acceso real, §14.1).
 
 ### 20.2 Criterios de aceptación del software terminado (Puerta Final `P8` para Claude Sonnet)
 
@@ -2060,4 +2061,4 @@ Cada una de las **32 decisiones arquitectónicas (`DA-01` a `DA-32`)** ha sido a
 
 ---
 
-*Documento `docs/ARQUITECTURA_BASE.md` versión 2.2 — Auditado y cerrado por Gemini 4 Argon el 2026-11-25. Estado: **ARQUITECTURA TAXITEL v2.2 — AUDITADA Y LISTA PARA APROBACIÓN DEL RESPONSABLE TÉCNICO**.*
+*Documento `docs/ARQUITECTURA_BASE.md` versión 2.3 — Actualizado el 2026-11-25 por Gemini 4 Neon (sobre auditoría v2.2 de Gemini 4 Argon). Estado: **ARQUITECTURA TAXITEL v2.3 — AUTORIZADA PARA IMPLEMENTACIÓN LOCAL POR FASES (`DA-32`)**.*

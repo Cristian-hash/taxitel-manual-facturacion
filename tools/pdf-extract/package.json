@@ -1,0 +1,14 @@
+{
+  "name": "taxitel-pdf-extract",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Herramientas locales de extracción y optimización de capturas desde los PDF originales de Taxitel (aisladas del bundle Angular).",
+  "type": "module",
+  "scripts": {
+    "test": "node check-tools.mjs"
+  },
+  "dependencies": {
+    "mupdf": "^1.28.6",
+    "sharp": "^0.35.5"
+  }
+}

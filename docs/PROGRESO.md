@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-25 (Ejecución 5 — Auditoría final de consistencia y seguridad de arquitectura v2.2)
+> **Última actualización:** 2026-11-25 (Ejecución 6 — Auditoría documental v2.3 y Fase 0 completada hasta Puerta `P0`)
 
 ---
 
@@ -8,14 +8,14 @@
 
 | Campo | Valor actual verificado (2026-11-25) |
 |---|---|
-| **Fase actual** | **Fase 1 — Arquitectura de Software (Auditoría final completada)** |
-| **Sub-fase** | Auditoría correctiva de consistencia numérica, inventario de estados y arquitectura de privacidad/seguridad |
-| **Versión de arquitectura vigente** | **`v2.2`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
+| **Fase actual** | **Fase 0 completada — En Puerta de Validación `P0`** |
+| **Sub-fase** | Auditoría documental pre-implementación (`v2.3`) + Tareas `T0.1` a `T0.4` completadas en local |
+| **Versión de arquitectura vigente** | **`v2.3`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | ✅ **ARQUITECTURA TAXITEL v2.2 — AUDITADA Y LISTA PARA APROBACIÓN DEL RESPONSABLE TÉCNICO** |
-| **Estado de aprobación** | ⏳ **Pendiente de aprobación del Responsable Técnico** (la implementación aún **NO** está autorizada) |
-| **Agente responsable actual** | **Gemini 4 Argon** (Principal Software Architect & Technical Auditor) |
-| **Próximo agente previsto** | **Claude Sonnet** (Implementador — ejecutará las Fases `0` a `8` de `ARQUITECTURA_BASE.md` §17 únicamente tras autorización) |
+| **Estado del proyecto** | 🚧 **PUERTA `P0` ALCANZADA — Entorno Angular `22.3.0` y `tools/pdf-extract/` verificados en local** |
+| **Estado de aprobación** | ✅ **`DA-32` autorizada para implementación local por fases** (despliegue externo y publicación continúan bloqueados por `DA-03` y `DA-26`; `DA-08` mantiene PDFs locales excluidos en `.gitignore`) |
+| **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
+| **Ejecutor actual** | **Gemini 4 Hydrogen** |
 
 ---
 
@@ -35,20 +35,20 @@ Los cuatro PDF originales fueron verificados física, visual y estructuralmente 
 
 ## 3. Estado Real de las Imágenes y Trazabilidad (Distinción Estricta)
 
-Se distingue rigurosamente entre el análisis/extracción experimental realizado fuera del workspace y el pipeline de producción que deberá ejecutar Sonnet:
+Se distingue rigurosamente entre el análisis/extracción experimental realizado fuera del workspace y el pipeline de producción que se ejecutará en la Fase 2:
 
 | Etapa del recurso gráfico | Estado actual (2026-11-25) | Evidencia / Ubicación | Responsable siguiente |
 |---|---|---|---|
 | **1. Inspección visual y estructural de las 51 páginas** | ✅ **Completado (100 %)** | 51 páginas renderizadas en `brain/.../scratch/renders/parte1..4/` + `images_parte1..4.json` | Cerrado |
 | **2. Extracción experimental y detección de duplicados por hash** | ✅ **Completado en espacio temporal (72/72 objetos PNG)** | `brain/.../scratch/extract_test/` (72 PNG) y `embedded_images_index.json` (60 hashes únicos, 12 duplicados, 0 trazados vectoriales rojos) | Cerrado (demostró viabilidad al 100 %) |
-| **3. Extracción de maestras PNG y recortes en el proyecto (`content-source/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/content-source/parte1..4/masters/` y `content-source/manifest.json` | Claude Sonnet — **Fase 2 (`T2.2`)** |
-| **4. Conversión y optimización a WebP de producción (`public/content/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/public/content/parte1..4/img/*.webp` | Claude Sonnet — **Fase 2 (`T2.3`)** |
-| **5. Hoja HTML de revisión visual humana (`content-source/review/index.html`)** | ❌ **Pendiente de implementación** | Destino previsto: `APLICATIVO/content-source/review/index.html` | Claude Sonnet (`T2.3`) → Revisión del Responsable Técnico |
-| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada en arquitectura; archivos JSON pendientes** | Destino previsto: `APLICATIVO/public/content/parte1..4/module.json` | Claude Sonnet — **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
+| **3. Extracción de maestras PNG y recortes en el proyecto (`content-source/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/content-source/parte1..4/masters/` y `content-source/manifest.json` | **Fase 2 (`T2.2`)** |
+| **4. Conversión y optimización a WebP de producción (`public/content/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/public/content/parte1..4/img/*.webp` | **Fase 2 (`T2.3`)** |
+| **5. Hoja HTML de revisión visual humana (`content-source/review/index.html`)** | ❌ **Pendiente de implementación** | Destino previsto: `APLICATIVO/content-source/review/index.html` | **Fase 2 (`T2.3`)** → Revisión del Responsable Técnico |
+| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada en arquitectura; archivos JSON pendientes** | Destino previsto: `APLICATIVO/public/content/parte1..4/module.json` | **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
 
 ---
 
-## 4. Resumen de la Arquitectura Consolidada en v2.2
+## 4. Resumen de la Arquitectura Consolidada en v2.3
 
 1. **Dos modos complementarios y un motor de recorridos compartido (`ARQUITECTURA_BASE.md` §8 y §9):**
    - **Modo Capacitación:** **4 módulos temáticos**, **19 procedimientos** (`6 + 5 + 5 + 3 = 19`) y **41 pasos** (`12 + 11 + 12 + 6 = 41`) sobre las capturas originales de los PDF (`max-scale: 1.3×`), con resaltados conscientes de marcas incrustadas (`annotationsBaked`) y práctica guiada por hotspots.
@@ -66,21 +66,20 @@ Se distingue rigurosamente entre el análisis/extracción experimental realizado
 
 ## 5. Estado de las 32 Decisiones Arquitectónicas (`DA-01` a `DA-32`)
 
-El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` **§19** (`26 + 4 + 1 + 1 = 32`):
+El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` **§19** (`27 + 3 + 1 + 1 = 32`):
 
 | Categoría | Cantidad | Identificadores exactos |
 |---|---:|---|
-| **`CERRADA` (Decisiones técnicas definitivas)** | **26** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31` |
-| **`PENDIENTE DE AUTORIZACIÓN` (Responsable Técnico)** | **4** | `DA-03`, `DA-08`, `DA-26`, `DA-32` |
+| **`CERRADA` (Decisiones técnicas definitivas)** | **27** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31`, `DA-32` *(autorizada implementación local el 2026-11-25)* |
+| **`PENDIENTE DE AUTORIZACIÓN` (Responsable Técnico)** | **3** | `DA-03`, `DA-08`, `DA-26` *(ninguna bloquea la implementación local en Fase 0–8)* |
 | **`PENDIENTE DE VALIDACIÓN EXTERNA` (Negocio Taxitel, no bloqueante)** | **1** | `DA-11` *(agrupa los 11 vacíos `RV-01` a `RV-11`)* |
 | **`DESCARTADA` (Reemplazada en historial)** | **1** | `DA-04` *(enfoque preliminar `E1`, reemplazado por `DA-18` `H-E2`)* |
-| **TOTAL** | **32** | **`DA-01` a `DA-32` (`26 + 4 + 1 + 1 = 32`)** |
+| **TOTAL** | **32** | **`DA-01` a `DA-32` (`27 + 3 + 1 + 1 = 32`)** |
 
-**Detalle de las 4 decisiones `PENDIENTES DE AUTORIZACIÓN` del Responsable Técnico:**
-1. **`DA-32` (Bloqueante para iniciar Fase 0):** aprobar esta arquitectura v2.2 y autorizar expresamente a Claude Sonnet a iniciar la implementación.
-2. **`DA-08` (Para Tarea `T0.4`):** autorizar si los 4 PDF originales se versionan dentro de `content-source/pdf/` en un repositorio GitHub **privado** o si se mantienen ignorados en `.gitignore` solo en el disco local.
-3. **`DA-03` (Bloqueante antes de exponer cualquier URL externa):** autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación; prohibido presentar una URL pública con `noindex` como si fuera privada).
-4. **`DA-26` (Política de datos personales en Simulador y Capturas):** decidir el valor de `useAnonymizedNamesInSimulator` en el simulador (`false` literal al PDF bajo Cloudflare Access o `true` con alias formativos) y confirmar que las capturas originales del Modo Capacitación se mantienen bajo acceso autenticado.
+**Detalle de las 3 decisiones `PENDIENTES DE AUTORIZACIÓN` del Responsable Técnico:**
+1. **`DA-08` (Opcional para remoto GitHub, no bloqueante):** por defecto los 4 PDF originales permanecen solo en disco local e ignorados en `.gitignore` (`content-source/pdf/*.pdf`). Solo requerirá decisión si el Responsable Técnico desea subirlos a un repositorio GitHub privado.
+2. **`DA-03` (Bloqueante antes de exponer cualquier URL externa):** autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación; prohibido presentar una URL pública con `noindex` como si fuera privada).
+3. **`DA-26` (Política de datos personales en Simulador y Capturas):** decidir el valor de `useAnonymizedNamesInSimulator` en el simulador (`false` literal al PDF bajo Cloudflare Access o `true` con alias formativos) y confirmar que las capturas originales del Modo Capacitación se mantienen bajo acceso autenticado.
 
 ---
 
@@ -90,7 +89,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] Verificación de acceso a los 4 PDF y entorno (Node.js v24.17.0, npm v11.13.0, Java 21).
 - [x] Extracción de texto y renderizado de las 13 páginas de PARTE 1 (144 DPI) en `docs/scratch/`.
 - [x] Creación inicial de `docs/ARQUITECTURA_BASE.md` (v1.0) y `docs/PROGRESO.md`.
-- *Nota conservada:* dejó instalados temporalmente `mupdf` y `pdf-parse` en la raíz del proyecto (se limpiarán en `T0.2`).
+- *Nota conservada:* dejó instalados temporalmente `mupdf` y `pdf-parse` en la raíz del proyecto (limpiados en `T0.2`).
 
 ### Ejecución 2 — 2026-11-21 — Auditoría técnica sobre PARTE 1 (v1.1)
 - [x] Corrección de versión objetivo a Angular `22.3.0` y verificación de Git `2.55.0.windows.3`.
@@ -111,18 +110,23 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 ### Ejecución 5 — 2026-11-25 — Auditoría final de consistencia y seguridad (v2.2 — Gemini 4 Argon)
 - [x] **Corrección del conteo de decisiones (`C-24`):** sincronizado el desglose exacto de las 32 decisiones (`26 cerradas + 4 pendientes de autorización + 1 pendiente de validación externa + 1 descartada = 32`) en `ARQUITECTURA_BASE.md` §19 y `PROGRESO.md` §5.
-- [x] **Corrección de familias de estados y suma de procedimientos (`C-25`):** corregido `§13.1` de 4 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`), depurada la nota de conteo de `§3.1` (`28 vistas → 31 estados`) y ajustado el Módulo 4 a **3 procedimientos** para que la suma de procedimientos sea exactamente `6 + 5 + 5 + 3 = 19 procedimientos` (41 pasos) en `§3.2`, `§11` y `§17` (`T5.2`).
-- [x] **Refuerzo de privacidad y control de acceso (`C-26`):** actualizados `RNF-08`, `§14.1`, `§14.2`, `§15.2`, `R2`, `T8.2`, `DA-03`, `DA-26` y `§20` estableciendo que `robots.txt` y `meta noindex` son solo medidas anti-indexación complementarias (no control de acceso), exigiendo **Cloudflare Access (Zero Trust)** o autenticación equivalente antes de compartir cualquier URL externa con las capturas originales no anonimizadas del Modo Capacitación, y diferenciando repositorio Git privado, exclusión de `content-source/` en `dist/`, anti-indexación y control de acceso al sitio desplegado.
-- [x] Cumplimiento estricto de restricciones: cero modificaciones de código, sin instalación de paquetes, sin `ng new`, sin `git init` y sin despliegue.
+- [x] **Corrección de familias de estados y suma de procedimientos (`C-25`):** corregido `§13.1` de 4 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`), depurada la nota de conteo de `§3.1` (`28 vistas → 31 estados`) y ajustado el Módulo 4 a **3 procedimientos** (`6 + 5 + 5 + 3 = 19 procedimientos`, `41 pasos`).
+- [x] **Refuerzo de privacidad y control de acceso (`C-26`):** establecidos `Cloudflare Access (Zero Trust)` como requisito obligatorio para URLs externas con capturas originales, y `robots.txt`/`meta noindex` únicamente como medidas anti-indexación complementarias.
+- [x] Cumplimiento estricto de restricciones previas a la autorización: cero modificaciones de código.
+
+### Ejecución 6 — 2026-11-25 — Auditoría documental `v2.3` y Fase 0 hasta Puerta `P0` (Gemini 4 Neon + Gemini 4 Hydrogen)
+- [x] **Auditoría documental pre-implementación (`v2.3`, `C-27`):** corregido el conteo global de `30` a **34 tareas** (`T0.1`–`T8.4`), reparadas 4 referencias cruzadas rotas (`§3.2`, `§10.2`, `§2.2.3–§2.2.4`), eliminado el espacio inicial en `'SIMULATE_EXTERNAL_SHORTCUT'` (`§10.2`), registrada la autorización `DA-32` (`27 + 3 + 1 + 1 = 32`) y aclarado que `DA-08` no bloquea la Fase 0.
+- [x] **`T0.1` (Entorno base):** verificados `Node v24.17.0`, `npm 11.13.0`, `Git 2.55.0.windows.3` y `ng` global `22.1.2` (evitando reinstalación global innecesaria al usar `@angular/cli@22.3.0` local).
+- [x] **`T0.2` (Limpieza de raíz y aislamiento `tools/pdf-extract/`):** eliminados `package.json`, `package-lock.json`, `node_modules/` de la raíz y `docs/scratch/extract-pdf.js`; movidos `extract-pdf.mjs` y `render-pages.mjs` a `tools/pdf-extract/`; desrastreó `docs/scratch/` en Git conservando las referencias locales; instalados `mupdf ^1.28.6` y `sharp ^0.35.5` en `tools/pdf-extract/` con `npm --prefix tools/pdf-extract test` (`check-tools.mjs`) en verde.
+- [x] **`T0.3` (Proyecto Angular `22.3.0` Zoneless + SCSS + Vitest):** generado el proyecto base con `@angular/cli@22.3.0` (`--style=scss --ssr=false --routing --zoneless --test-runner=vitest --file-name-style-guide=2016`), fijados `@angular/*` en `~22.3.0`, `typescript` en `~6.0.0` (`6.0.3` instalada), `rxjs` en `~7.8.2` (`7.8.2` instalada), `vitest` `^5.0.0` (`5.1.2` instalada), `"strict": true` en `tsconfig.json`, `<meta name="robots" content="noindex, nofollow, noarchive">` en `src/index.html` y `public/robots.txt`. Verificados `npm run build` (`dist/taxitel-capacitacion/browser/` con `0` coincidencias de `mupdf`) y `npx ng test --watch=false` (`1` archivo, `2` tests en verde).
+- [x] **`T0.4` (Git local, `wrangler.jsonc`, `README.md` y sincronización):** `.gitignore` actualizado con exclusiones de seguridad (`docs/scratch/`, `content-source/pdf/`, `tools/pdf-extract/node_modules/`), `wrangler.jsonc` creado según `§15.3`, `README.md` actualizado y commit local realizado en `main` sin `git push` ni despliegue.
 
 ---
 
-## 7. Trabajo Pendiente (Plan de Implementación para Claude Sonnet — Bloqueado hasta Autorización)
+## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
 
-Ninguna de las siguientes fases se ha ejecutado todavía. Su especificación completa está en `docs/ARQUITECTURA_BASE.md` **§17**:
-
-- [ ] **Aprobación del Responsable Técnico (`DA-32`, `DA-08`)** — *Requisito previo obligatorio*.
-- [ ] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + Vitest (`T0.3`) e inicialización de Git (`T0.4`).
+- [x] **Autorización de implementación local (`DA-32`)** — *Aprobada por el Responsable Técnico el 2026-11-25 (`DA-08` no bloqueante con exclusión local en `.gitignore`)*.
+- [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **🚧 Puerta `P0` alcanzada el 2026-11-25 — pendiente de validación para pasar a Fase 1.**
 - [ ] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent` y `ModuleListComponent`.
 - [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Ejecución del pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) generando maestras PNG, recortes de páginas aplanadas, imágenes `.webp`, `manifest.json` y `review/index.html`.
 - [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
@@ -138,17 +142,18 @@ Ninguna de las siguientes fases se ha ejecutado todavía. Su especificación com
 
 | Ruta en el workspace | Estado | Descripción |
 |---|---|---|
-| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (v2.2)** | Documento maestro de arquitectura auditada y consolidada (21 secciones, `§0` a `§20`) |
-| `docs/PROGRESO.md` | ✅ **Vigente (v2.2)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` v2.2 |
-| `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico** | Copia íntegra e inalterada de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
-| `docs/scratch/parte1_texto.txt` y `parte1_pages/page_01..13.png` | ⚠️ Temporal (Ejecución 1) | Recursos de análisis inicial de PARTE 1 (se ignorarán en `.gitignore`) |
-| `docs/scratch/extract-pdf.mjs` y `render-pages.mjs` | ⚠️ Temporal (Ejecución 1) | Scripts iniciales que serán reemplazados por la suite de `tools/pdf-extract/` en `T0.2` y Fase 2 |
-| `docs/scratch/extract-pdf.js` | ❌ Obsoleto (Ejecución 1) | Script fallido con `pdf-parse` — se eliminará en `T0.2` |
-| `package.json`, `package-lock.json`, `node_modules/` (en raíz) | ⚠️ Temporal (Ejecución 1) | Dependencias temporales (`mupdf`, `pdf-parse`) — **se limpiarán en `T0.2` antes de `ng new`** |
+| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (`v2.3`)** | Documento maestro de arquitectura consolidada (21 secciones, `§0` a `§20`) |
+| `docs/PROGRESO.md` | ✅ **Vigente (`v2.3`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` v2.3 |
+| `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
+| `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fase 0 (`T0.3`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless y SCSS |
+| `src/` y `public/robots.txt` | ✅ **Fase 0 (`T0.3`)** | Esqueleto base compilando y testeando en verde, con `<meta name="robots" content="noindex, nofollow, noarchive">` y `Disallow: /` |
+| `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación inicial |
+| `tools/pdf-extract/` | ✅ **Fase 0 (`T0.2`)** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
+| `docs/scratch/parte1_texto.txt` y `parte1_pages/` | ⚠️ **Temporal local (ignorado en Git)** | Recursos locales de análisis de PARTE 1 excluidos mediante `.gitignore` |
 
 ---
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Revisión y aprobación por el Responsable Técnico:** revisar [`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) **v2.2** (especialmente la tabla de las 32 decisiones en **§19** y la política de privacidad y control de acceso en **§14.1**).
-2. **Handoff a Claude Sonnet:** una vez que el responsable técnico otorgue su aprobación (`DA-32`) e indique su preferencia sobre `DA-08` (versionado local o en GitHub privado de los 4 PDF), asignar la sesión a **Claude Sonnet** con la instrucción de leer `docs/ARQUITECTURA_BASE.md` v2.2 y `docs/PROGRESO.md` v2.2 e iniciar la **Fase 0 (`T0.1` a `T0.4`)**, deteniéndose en la **Puerta `P0`**.
+1. **Validación de la Puerta `P0` por el Responsable Técnico:** revisar el informe de la Fase 0 (entorno Angular `22.3.0`, `tools/pdf-extract/`, `wrangler.jsonc`, `.gitignore` y nota histórica sobre `df1d50d`) y autorizar el paso a la **Fase 1 (`T1.1` a `T1.4`)**.
+2. **Inicio de Fase 1 (cuando `P0` sea validada):** implementar los 16 contratos TypeScript en `src/app/core/models/` (`T1.1`), `ContentService` (`T1.2`), `ProgressService` / `LocalStorageProgressStore` (`T1.3`), tokens SCSS y vistas iniciales `ShellComponent`, `HomeComponent` y `ModuleListComponent` (`T1.4`), deteniéndose en la **Puerta `P1`**.

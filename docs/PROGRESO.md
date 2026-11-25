@@ -1,0 +1,154 @@
+# TAXITEL — Progreso del Proyecto
+
+> **Última actualización:** 2026-11-25 (Ejecución 5 — Auditoría final de consistencia y seguridad de arquitectura v2.2)
+
+---
+
+## 1. Estado General del Proyecto
+
+| Campo | Valor actual verificado (2026-11-25) |
+|---|---|
+| **Fase actual** | **Fase 1 — Arquitectura de Software (Auditoría final completada)** |
+| **Sub-fase** | Auditoría correctiva de consistencia numérica, inventario de estados y arquitectura de privacidad/seguridad |
+| **Versión de arquitectura vigente** | **`v2.2`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
+| **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
+| **Estado del proyecto** | ✅ **ARQUITECTURA TAXITEL v2.2 — AUDITADA Y LISTA PARA APROBACIÓN DEL RESPONSABLE TÉCNICO** |
+| **Estado de aprobación** | ⏳ **Pendiente de aprobación del Responsable Técnico** (la implementación aún **NO** está autorizada) |
+| **Agente responsable actual** | **Gemini 4 Argon** (Principal Software Architect & Technical Auditor) |
+| **Próximo agente previsto** | **Claude Sonnet** (Implementador — ejecutará las Fases `0` a `8` de `ARQUITECTURA_BASE.md` §17 únicamente tras autorización) |
+
+---
+
+## 2. Estado de Análisis de los Cuatro Documentos PDF (51 Páginas)
+
+Los cuatro PDF originales fueron verificados física, visual y estructuralmente (texto, páginas renderizadas y objetos de imagen incrustados):
+
+| Documento | Archivo en `.user_uploaded` | Páginas | Bytes | SHA-256 verificado | Objetos de imagen | Estado de análisis | Hallazgos principales |
+|---|---|---:|---:|---|---:|---|---|
+| **PARTE 1** (`PARTE_1.pdf`) | `media_1795206377310_cea06a59.pdf` | **13** | 851 462 | `b5ffc1b4e34c5516fbd6373f0231f16cf83d2246a4fd27bd9fece9a259fe8a6d` | **17** (16 de app + 1 logo; `P1·2` tiene 2 capas) | ✅ **100 % Completado y re-contrastado** | Ingreso por ícono `Conductor`, estado `NO DISPONIBLE`, diálogo `Cambiar estado` (`Disponible` / `Servicio de Calle`), flujo completo de servicio de calle (`Iniciar` → `FINALIZAR` → precio sugerido `S/ 6.50` → `COMPLETAR SERVICIO` → confirmación `P1·13`), `Mensajes` (`💬`) y alerta de emergencia (`⚠`). |
+| **PARTE 2** (`Parte_2_ok.pdf`) | `media_1795206377310_188e6014.pdf` | **12** | 732 858 | `6247462bd701a90700f52284c88924fbdca3fcf2fbca3da5bc7649253b684e23` | **18** (`P2·4` es lámina aplanada; `P2·12` tiene 3 capas; `P2·3 ≡ P1·6`) | ✅ **100 % Completado** | Lista de viajes en `Disponible`, regla de las 2 distancias (`PUNTO IMPORTANTE`, `P2·4`), negociación con `−` y `+` en `Datos del servicio` (`S/ 21.50`) + `ACEPTAR`, espera de respuesta del cliente (`Conductores en cotización 1`), etapas `EN SITIO` → `INICIAR SERVICIO` (con el diamante) → `FINALIZAR`, y barra de servicio (`A50` = emergencia, `Chat Base` = chat operadora, `Información` = `Cancelar viaje ✕`). |
+| **PARTE 3** (`PARTE_3_ok.pdf`) | `media_1795206377486_3a325359.pdf` | **20** | 1 480 035 | `9181beaf44ca8033e9bdd9779296a89fb88c61b185aff518efc7b4c872cc6535` | **29** (`P3·2–5` y `P3·20` son páginas aplanadas; `P3·14` tiene 0; `P3·10–11` tienen parche superpuesto) | ✅ **100 % Completado** | Menú hamburguesa (`☰`, versión `5.1.1`, `SALDO ACTUAL: S/ 480.75`), `Perfil`, `Historial` (switch `Sólo Vales` y calendario `Desde`/`Hasta`), `Llegadas` (vuelos AQP en vivo), `Informes` (`1. Claves` con tablas de claves y zonas; `2. Normas de Conducta` con buscador y filtros), `Recargas` (`Pagos y recargas` → `Cobrar vales`, ventana móvil de 7 días, > 50 viajes para `Comisión 2%`, `RECARGA EXITOSA`) y switch `Desactivar/Activar Modo Nocturno`. Además, `P3·14–19` repite íntegramente `PARTE 4` y `P3·20` repite `P2·4`. |
+| **PARTE 4** (`PARTE_4_ok.pdf`) | `media_1795206377306_eb2768be.pdf` | **6** | 265 762 | `33046037d4bd9ddfb777f86fc3c2a29af16d35de63f5a83e2f1073790f3b76a8` | **8** (`P4·1` tiene 0; las 8 imágenes de `P4·2–6` son idénticas bit a bit a `P3·15–19`) | ✅ **100 % Completado** | Recepción de oferta de vale corporativo (tocar panel amarillo = aceptar; `Rechazar` = anula y envía a `NO DISPONIBLE`), viaje con etiqueta amarilla `VALE CORPORATIVO`, pantalla de cierre con alerta `"⚠ Falta seleccionar la empresa"`, formulario `Vales digitales Taxitel` (Empresa, listas dinámicas `Nombres de pasajeros` y `Destinos` con `+/✕`, reglas de `Nota adicional`: espera `1 sol cada 3 min`, carga, mensajería, peaje/playa/aeropuerto, `Guardar preliminar`), calificación al pasajero (5★), `Editar Vale` y `COMPLETAR SERVICIO`. |
+| **TOTAL** | **4 archivos PDF** | **51** | **3 330 117** | **4/4 verificados** | **72 objetos (60 únicos, 12 duplicados)** | ✅ **51 / 51 páginas analizadas** | **28 vistas de interfaz + 1 ficha didáctica, 4 módulos, 19 procedimientos, 41 pasos, 60 reglas de negocio, 11 vacíos de validación, 31 estados (en 5 familias) y 70 transiciones.** |
+
+---
+
+## 3. Estado Real de las Imágenes y Trazabilidad (Distinción Estricta)
+
+Se distingue rigurosamente entre el análisis/extracción experimental realizado fuera del workspace y el pipeline de producción que deberá ejecutar Sonnet:
+
+| Etapa del recurso gráfico | Estado actual (2026-11-25) | Evidencia / Ubicación | Responsable siguiente |
+|---|---|---|---|
+| **1. Inspección visual y estructural de las 51 páginas** | ✅ **Completado (100 %)** | 51 páginas renderizadas en `brain/.../scratch/renders/parte1..4/` + `images_parte1..4.json` | Cerrado |
+| **2. Extracción experimental y detección de duplicados por hash** | ✅ **Completado en espacio temporal (72/72 objetos PNG)** | `brain/.../scratch/extract_test/` (72 PNG) y `embedded_images_index.json` (60 hashes únicos, 12 duplicados, 0 trazados vectoriales rojos) | Cerrado (demostró viabilidad al 100 %) |
+| **3. Extracción de maestras PNG y recortes en el proyecto (`content-source/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/content-source/parte1..4/masters/` y `content-source/manifest.json` | Claude Sonnet — **Fase 2 (`T2.2`)** |
+| **4. Conversión y optimización a WebP de producción (`public/content/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/public/content/parte1..4/img/*.webp` | Claude Sonnet — **Fase 2 (`T2.3`)** |
+| **5. Hoja HTML de revisión visual humana (`content-source/review/index.html`)** | ❌ **Pendiente de implementación** | Destino previsto: `APLICATIVO/content-source/review/index.html` | Claude Sonnet (`T2.3`) → Revisión del Responsable Técnico |
+| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada en arquitectura; archivos JSON pendientes** | Destino previsto: `APLICATIVO/public/content/parte1..4/module.json` | Claude Sonnet — **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
+
+---
+
+## 4. Resumen de la Arquitectura Consolidada en v2.2
+
+1. **Dos modos complementarios y un motor de recorridos compartido (`ARQUITECTURA_BASE.md` §8 y §9):**
+   - **Modo Capacitación:** **4 módulos temáticos**, **19 procedimientos** (`6 + 5 + 5 + 3 = 19`) y **41 pasos** (`12 + 11 + 12 + 6 = 41`) sobre las capturas originales de los PDF (`max-scale: 1.3×`), con resaltados conscientes de marcas incrustadas (`annotationsBaked`) y práctica guiada por hotspots.
+   - **Modo Exploración (Simulador H-E2):** interfaz móvil reconstruida en Angular/SCSS dentro de `PhoneFrameComponent`, con soporte en vivo de **Modo Claro y Modo Nocturno**, formularios interactivos (`Vales digitales Taxitel`, cotizador `−/+`, checkboxes de `Cobrar vales`, filtros de `Historial` y `Normas`), botón *"Ver captura original del PDF"* y banner de transparencia `UnconfirmedBehaviorBannerComponent` para transiciones `INF`/`PEN`.
+   - **Motor reutilizable *Interactive Product Tour* (`src/app/tour/`):** motor desacoplado de las reglas de Taxitel que soporta pasos `EXPLICATIVO`, `PRACTICO` y `CONDICIONAL`, máscara *spotlight* SVG, *auto-scroll* y *tooltip* con anticolisión, utilizado tanto en el Modo Capacitación como en las 4 misiones guiadas sobre el simulador.
+2. **Modelado formal del dominio (`ARQUITECTURA_BASE.md` §10, §12 y §13):**
+   - **31 estados discretos (`S01` a `S31`)** agrupados en **5 familias** (`1. Externo`: 1; `2. Base`: 4; `3. Servicio`: 13; `4. Menú`: 9; `5. Modal`: 4) y **70 transiciones (`TR-01` a `TR-70`)** completamente especificadas.
+   - **60 reglas de negocio (`RN-01` a `RN-60`)** clasificadas en `DOC`, `INF` y `PEN`, más **11 vacíos de validación (`RV-01` a `RV-11`)** con comportamiento seguro definido.
+   - **16 contratos TypeScript/JSON** listos para implementar sin `any`.
+3. **Privacidad, seguridad y control de acceso real (`ARQUITECTURA_BASE.md` §5 `RNF-08`, §14.1 y §15.2):**
+   - Las capturas originales del Modo Capacitación (`public/content/parte1..4/img/*.webp`) no están anonimizadas (`§7.4`) y contienen datos reales (`JORGEE YUCRAA CALL`, `CRHISTIAN ZIEGLER PACORI PAUCAR`, foto, placa `1DD-EDD`).
+   - Se diferencia estrictamente entre: *(1)* repositorio Git privado (`DA-08`), *(2)* exclusión de `content-source/` y `tools/` en el build de `dist/`, *(3)* medidas complementarias anti-indexación (`robots.txt` y `meta noindex, nofollow`, que **no** son control de acceso ni hacen privada una URL pública) y *(4)* **control de acceso real en el borde (`Cloudflare Access / Zero Trust`, `DA-03`), establecido como requisito obligatorio antes de compartir cualquier URL externa que sirva las capturas originales**.
+
+---
+
+## 5. Estado de las 32 Decisiones Arquitectónicas (`DA-01` a `DA-32`)
+
+El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` **§19** (`26 + 4 + 1 + 1 = 32`):
+
+| Categoría | Cantidad | Identificadores exactos |
+|---|---:|---|
+| **`CERRADA` (Decisiones técnicas definitivas)** | **26** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31` |
+| **`PENDIENTE DE AUTORIZACIÓN` (Responsable Técnico)** | **4** | `DA-03`, `DA-08`, `DA-26`, `DA-32` |
+| **`PENDIENTE DE VALIDACIÓN EXTERNA` (Negocio Taxitel, no bloqueante)** | **1** | `DA-11` *(agrupa los 11 vacíos `RV-01` a `RV-11`)* |
+| **`DESCARTADA` (Reemplazada en historial)** | **1** | `DA-04` *(enfoque preliminar `E1`, reemplazado por `DA-18` `H-E2`)* |
+| **TOTAL** | **32** | **`DA-01` a `DA-32` (`26 + 4 + 1 + 1 = 32`)** |
+
+**Detalle de las 4 decisiones `PENDIENTES DE AUTORIZACIÓN` del Responsable Técnico:**
+1. **`DA-32` (Bloqueante para iniciar Fase 0):** aprobar esta arquitectura v2.2 y autorizar expresamente a Claude Sonnet a iniciar la implementación.
+2. **`DA-08` (Para Tarea `T0.4`):** autorizar si los 4 PDF originales se versionan dentro de `content-source/pdf/` en un repositorio GitHub **privado** o si se mantienen ignorados en `.gitignore` solo en el disco local.
+3. **`DA-03` (Bloqueante antes de exponer cualquier URL externa):** autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación; prohibido presentar una URL pública con `noindex` como si fuera privada).
+4. **`DA-26` (Política de datos personales en Simulador y Capturas):** decidir el valor de `useAnonymizedNamesInSimulator` en el simulador (`false` literal al PDF bajo Cloudflare Access o `true` con alias formativos) y confirmar que las capturas originales del Modo Capacitación se mantienen bajo acceso autenticado.
+
+---
+
+## 6. Historial de Ejecuciones
+
+### Ejecución 1 — 2026-11-20 — Análisis de PARTE 1 y arquitectura preliminar (v1.0)
+- [x] Verificación de acceso a los 4 PDF y entorno (Node.js v24.17.0, npm v11.13.0, Java 21).
+- [x] Extracción de texto y renderizado de las 13 páginas de PARTE 1 (144 DPI) en `docs/scratch/`.
+- [x] Creación inicial de `docs/ARQUITECTURA_BASE.md` (v1.0) y `docs/PROGRESO.md`.
+- *Nota conservada:* dejó instalados temporalmente `mupdf` y `pdf-parse` en la raíz del proyecto (se limpiarán en `T0.2`).
+
+### Ejecución 2 — 2026-11-21 — Auditoría técnica sobre PARTE 1 (v1.1)
+- [x] Corrección de versión objetivo a Angular `22.3.0` y verificación de Git `2.55.0.windows.3`.
+- [x] Descarte de Vercel Hobby por restricción comercial; recomendación de Cloudflare.
+- [x] Separación entre Modo Capacitación y Modo Exploración; clasificación de transiciones y reglas de PARTE 1; documentación de limitaciones de `localStorage`.
+- [x] Actualización de `docs/ARQUITECTURA_BASE.md` (v1.1) y `docs/PROGRESO.md` con decisiones `DA-01` a `DA-16`.
+
+### Ejecución 3 — 2026-11-23 — Análisis de los 4 PDF e inicio de v2.0 (interrumpida)
+- [x] Creación del respaldo íntegro `docs/historial/ARQUITECTURA_BASE_v1.1.md` (SHA-256 `3A64425F…BAE56`).
+- [x] Extracción de texto, renderizado e inspección visual de PARTE 2 (12 págs.), PARTE 3 (20 págs.) y PARTE 4 (6 págs.).
+- [x] Extracción experimental de los 72 objetos de imagen incrustados (60 únicos, 12 duplicados) y comprobación de que las marcas rojas están incrustadas en los píxeles (`redStroke=0`).
+- [x] Consulta directa a páginas oficiales de Angular, Vercel y Cloudflare.
+- ⚠️ *Incidente registrado:* la escritura de `docs/ARQUITECTURA_BASE.md` v2.0 se truncó en la línea 221 (`§2.7`) y no llegó a actualizar `docs/PROGRESO.md`.
+
+### Ejecución 4 — 2026-11-24 — Consolidación completa de las 4 PARTES (v2.1 — Gemini 4 Argon)
+- [x] Resolución de las 12 contradicciones entre v1.1, v2.0 truncada y `PROGRESO.md` (`A-01` a `A-12`).
+- [x] Redacción completa de las 21 secciones (`§0` a `§20`) de `docs/ARQUITECTURA_BASE.md` v2.1 y sincronización de `docs/PROGRESO.md`.
+
+### Ejecución 5 — 2026-11-25 — Auditoría final de consistencia y seguridad (v2.2 — Gemini 4 Argon)
+- [x] **Corrección del conteo de decisiones (`C-24`):** sincronizado el desglose exacto de las 32 decisiones (`26 cerradas + 4 pendientes de autorización + 1 pendiente de validación externa + 1 descartada = 32`) en `ARQUITECTURA_BASE.md` §19 y `PROGRESO.md` §5.
+- [x] **Corrección de familias de estados y suma de procedimientos (`C-25`):** corregido `§13.1` de 4 a **5 familias de estados** (`Externo`, `Base`, `Servicio`, `Menú`, `Modal`), depurada la nota de conteo de `§3.1` (`28 vistas → 31 estados`) y ajustado el Módulo 4 a **3 procedimientos** para que la suma de procedimientos sea exactamente `6 + 5 + 5 + 3 = 19 procedimientos` (41 pasos) en `§3.2`, `§11` y `§17` (`T5.2`).
+- [x] **Refuerzo de privacidad y control de acceso (`C-26`):** actualizados `RNF-08`, `§14.1`, `§14.2`, `§15.2`, `R2`, `T8.2`, `DA-03`, `DA-26` y `§20` estableciendo que `robots.txt` y `meta noindex` son solo medidas anti-indexación complementarias (no control de acceso), exigiendo **Cloudflare Access (Zero Trust)** o autenticación equivalente antes de compartir cualquier URL externa con las capturas originales no anonimizadas del Modo Capacitación, y diferenciando repositorio Git privado, exclusión de `content-source/` en `dist/`, anti-indexación y control de acceso al sitio desplegado.
+- [x] Cumplimiento estricto de restricciones: cero modificaciones de código, sin instalación de paquetes, sin `ng new`, sin `git init` y sin despliegue.
+
+---
+
+## 7. Trabajo Pendiente (Plan de Implementación para Claude Sonnet — Bloqueado hasta Autorización)
+
+Ninguna de las siguientes fases se ha ejecutado todavía. Su especificación completa está en `docs/ARQUITECTURA_BASE.md` **§17**:
+
+- [ ] **Aprobación del Responsable Técnico (`DA-32`, `DA-08`)** — *Requisito previo obligatorio*.
+- [ ] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + Vitest (`T0.3`) e inicialización de Git (`T0.4`).
+- [ ] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent` y `ModuleListComponent`.
+- [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Ejecución del pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) generando maestras PNG, recortes de páginas aplanadas, imágenes `.webp`, `manifest.json` y `review/index.html`.
+- [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
+- [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
+- [ ] **Fase 5 (`T5.1`–`T5.3`, Puerta `P5`):** Carga completa de `parte3/module.json` (5 procedimientos, 12 pasos) y `parte4/module.json` (3 procedimientos, 6 pasos) y verificación integral de los 19 procedimientos y 41 pasos.
+- [ ] **Fase 6 (`T6.1`–`T6.3`, Puerta `P6`):** Implementación de `seed-data.json`, `SimulationRules`, `StateMachine` pura (31 estados `S01`–`S31` en 5 familias y 70 transiciones `TR-01`–`TR-70`) y `SimulationEngineService`.
+- [ ] **Fase 7 (`T7.1`–`T7.5`, Puerta `P7`):** Implementación de `ExplorerShellComponent`, `ScreenRendererComponent`, las 15 pantallas/formularios/menú, los 4 diálogos modales, `UnconfirmedBehaviorBannerComponent` y las 4 misiones guiadas (`simulator-tours.json`).
+- [ ] **Fase 8 (`T8.1`–`T8.4`, Puerta Final `P8`):** Auditorías automatizadas de accesibilidad/responsive, seguridad/privacidad (`content-source/` fuera de `dist/`, requisitos de Cloudflare Access), licencias/bundle (`mupdf` fuera de `dist/`) y build final de producción.
+
+---
+
+## 8. Inventario Actual de Archivos en el Workspace (`d:\Usuarios\JORGE\Desktop\APLICATIVO`)
+
+| Ruta en el workspace | Estado | Descripción |
+|---|---|---|
+| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (v2.2)** | Documento maestro de arquitectura auditada y consolidada (21 secciones, `§0` a `§20`) |
+| `docs/PROGRESO.md` | ✅ **Vigente (v2.2)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` v2.2 |
+| `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico** | Copia íntegra e inalterada de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
+| `docs/scratch/parte1_texto.txt` y `parte1_pages/page_01..13.png` | ⚠️ Temporal (Ejecución 1) | Recursos de análisis inicial de PARTE 1 (se ignorarán en `.gitignore`) |
+| `docs/scratch/extract-pdf.mjs` y `render-pages.mjs` | ⚠️ Temporal (Ejecución 1) | Scripts iniciales que serán reemplazados por la suite de `tools/pdf-extract/` en `T0.2` y Fase 2 |
+| `docs/scratch/extract-pdf.js` | ❌ Obsoleto (Ejecución 1) | Script fallido con `pdf-parse` — se eliminará en `T0.2` |
+| `package.json`, `package-lock.json`, `node_modules/` (en raíz) | ⚠️ Temporal (Ejecución 1) | Dependencias temporales (`mupdf`, `pdf-parse`) — **se limpiarán en `T0.2` antes de `ng new`** |
+
+---
+
+## 9. Próximo Paso Recomendado e Instrucciones de Continuación
+
+1. **Revisión y aprobación por el Responsable Técnico:** revisar [`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) **v2.2** (especialmente la tabla de las 32 decisiones en **§19** y la política de privacidad y control de acceso en **§14.1**).
+2. **Handoff a Claude Sonnet:** una vez que el responsable técnico otorgue su aprobación (`DA-32`) e indique su preferencia sobre `DA-08` (versionado local o en GitHub privado de los 4 PDF), asignar la sesión a **Claude Sonnet** con la instrucción de leer `docs/ARQUITECTURA_BASE.md` v2.2 y `docs/PROGRESO.md` v2.2 e iniciar la **Fase 0 (`T0.1` a `T0.4`)**, deteniéndose en la **Puerta `P0`**.

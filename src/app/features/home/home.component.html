@@ -1,0 +1,71 @@
+<section class="hero" aria-labelledby="home-title">
+  <div class="hero__content">
+    <span class="hero__eyebrow">Entrenamiento interactivo para conductores</span>
+    <h1 id="home-title">Aprende a usar la app Taxitel paso a paso</h1>
+    <p class="hero__lead">
+      Domina cada pantalla operativa desde los manuales oficiales y practica sin
+      riesgo en un simulador controlado sin conexión a servicios reales.
+    </p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" routerLink="/modulos">Ir al Modo Capacitación</a>
+      <a class="btn btn--secondary" routerLink="/exploracion">Abrir Simulador H-E2</a>
+    </div>
+  </div>
+
+  <aside class="progress-panel" aria-label="Resumen de avance">
+    <h2>Tu progreso general</h2>
+    @if (loadError()) {
+      <p class="progress-panel__error" role="status">
+        No se pudo cargar el catálogo de módulos en este momento.
+      </p>
+    } @else {
+      <div
+        class="progress-bar"
+        role="progressbar"
+        [attr.aria-valuenow]="overallPercent()"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        [attr.aria-label]="'Progreso general ' + overallPercent() + ' por ciento'"
+      >
+        <div class="progress-bar__fill" [style.width.%]="overallPercent()"></div>
+      </div>
+      <p class="progress-panel__percent">{{ overallPercent() }}% completado</p>
+      <dl class="coverage-stats">
+        <div>
+          <dt>Módulos</dt>
+          <dd>{{ modules().length }}</dd>
+        </div>
+        <div>
+          <dt>Procedimientos</dt>
+          <dd>{{ totalProcedures() }}</dd>
+        </div>
+        <div>
+          <dt>Pasos guiados</dt>
+          <dd>{{ totalSteps() }}</dd>
+        </div>
+      </dl>
+    }
+  </aside>
+</section>
+
+<section class="modes-grid" aria-label="Modos de aprendizaje disponibles">
+  <article class="mode-card">
+    <span class="mode-card__tag mode-card__tag--green">Modo Capacitación</span>
+    <h2>Recorridos guiados sobre capturas reales</h2>
+    <p>
+      Visualiza las capturas originales de las cuatro partes del manual, con
+      resaltados contextuales y práctica guiada por zonas interactivas.
+    </p>
+    <a class="mode-card__link" routerLink="/modulos">Explorar los módulos →</a>
+  </article>
+
+  <article class="mode-card">
+    <span class="mode-card__tag mode-card__tag--blue">Modo Exploración</span>
+    <h2>Simulador funcional H-E2 en Vivo</h2>
+    <p>
+      Practica cotizaciones, vales corporativos, cobro de vales, consultas del
+      menú lateral y el cambio entre Modo Claro y Modo Nocturno.
+    </p>
+    <a class="mode-card__link" routerLink="/exploracion">Iniciar simulación →</a>
+  </article>
+</section>

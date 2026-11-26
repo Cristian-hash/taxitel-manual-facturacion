@@ -1,18 +1,18 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Revisión final de documentación y seguridad pre-`P0` — Fase 0 en espera de aprobación)
+> **Última actualización:** 2026-11-26 (Ejecución 7 — Fase 1 completada hasta Puerta `P1`)
 
 ---
 
 ## 1. Estado General del Proyecto
 
-| Campo | Valor actual verificado (2026-11-25) |
+| Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 0 completada — En Puerta de Validación `P0`** |
-| **Sub-fase** | Auditoría documental pre-implementación (`v2.3`) + Tareas `T0.1` a `T0.4` completadas en local |
+| **Fase actual** | **Fase 1 completada — En Puerta de Validación `P1`** |
+| **Sub-fase** | Tareas `T1.1` a `T1.4` completadas (Fase 2 aún **NO** iniciada) |
 | **Versión de arquitectura vigente** | **`v2.3`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | 🚧 **PUERTA `P0` PENDIENTE DE APROBACIÓN — Entorno Angular `22.3.0` y `tools/pdf-extract/` verificados en local (Fase 1 no iniciada)** |
+| **Estado del proyecto** | 🚧 **PUERTA `P1` ALCANZADA (PENDIENTE DE APROBACIÓN) — Núcleo `core/`, servicios, tokens SCSS, shell y rutas lazy-loaded verificados** |
 | **Estado de aprobación** | ✅ **`DA-32` autorizada para implementación local por fases** (despliegue externo y publicación continúan bloqueados por `DA-03` y `DA-26`; `DA-08` mantiene PDFs locales excluidos en `.gitignore`) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -127,13 +127,20 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **Decisión tecnológica del Responsable Técnico (Java antes que Python):** se establece que no se instalará Python ni se introducirá como dependencia ni para mantenimiento de Git; el frontend permanece en Angular/TypeScript/Node.js/npm; MuPDF y Sharp siguen aislados en `tools/pdf-extract/`; y si en el futuro los requisitos justifican un backend, se priorizará **Java con Spring Boot y PostgreSQL** (`ARQUITECTURA_BASE.md` §6.4).
 - [x] **Verificación de alcance pre-`P0`:** re-ejecutados `npm run build`, `npx ng test --watch=false`, `npm --prefix tools/pdf-extract test` y `git status`, confirmando que **Puerta `P0` sigue pendiente de aprobación** y **Fase 1 (`T1.1`–`T1.4`) no ha comenzado**.
 
+### Ejecución 7 — 2026-11-26 — Fase 1 (`T1.1`–`T1.4`) hasta Puerta `P1` (Gemini 4 Neon + Gemini 4 Hydrogen)
+- [x] **Aprobación de Puerta `P0`:** el Responsable Técnico aprobó la Puerta `P0` y autorizó ejecutar la Fase 1 (`T1.1` a `T1.4`).
+- [x] **`T1.1` (Contratos TypeScript):** implementados los 16 contratos en los 10 archivos de `src/app/core/models/` + `index.ts` + `models.spec.ts` (`3` tests en verde; `0` usos de `any`; `npm run build` correcto).
+- [x] **`T1.2` (`ContentService` y catálogo inicial):** implementados `src/app/core/services/content.service.ts` (caché en memoria con `shareReplay(1)` y limpieza de caché en errores), `content.service.spec.ts` (`5` tests con `provideHttpClientTesting()`, incluyendo HTTP `404` y reintento), `src/app/app.config.ts` (`provideZonelessChangeDetection()`, `provideRouter(..., withComponentInputBinding())`, `provideHttpClient()`) y `public/content/modules.json` (`4` módulos, `19` procedimientos, `41` pasos).
+- [x] **`T1.3` (`ProgressService` y `LocalStorageProgressStore`):** implementados `src/app/core/services/progress.service.ts` (`PROGRESS_STORE`, `taxitel.progress.v1`, respaldo en memoria ante JSON corrupto, esquema inválido y `QuotaExceededError`) y `progress.service.spec.ts` (`6` tests en verde). Verificado aislamiento estricto de `localStorage`.
+- [x] **`T1.4` (Tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy):** creados `src/styles/_tokens.scss` (shell + temas `light`/`dark` de `§8.4`), `src/styles/_mixins.scss`, `src/styles.scss`, `src/app/layout/shell/`, `src/app/features/home/`, `src/app/features/module-list/`, placeholders de ruta en `features/training/` y `features/exploration/`, `src/app/app.routes.ts` y pruebas (`shell.component.spec.ts`, `home.component.spec.ts`, `module-list.component.spec.ts`, `app.component.spec.ts`, `app.routes.spec.ts`). Suite completa: `8` archivos / `23` tests en verde con Vitest y `npm run build` con 4 chunks lazy separados (`home-component`, `module-list-component`, `training-placeholder-component`, `exploration-placeholder-component`).
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
 
 - [x] **Autorización de implementación local (`DA-32`)** — *Aprobada por el Responsable Técnico el 2026-11-25 (`DA-08` no bloqueante con exclusión local en `.gitignore`)*.
-- [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **🚧 Puerta `P0` alcanzada el 2026-11-25 — pendiente de validación para pasar a Fase 1.**
-- [ ] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent` y `ModuleListComponent`.
+- [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **✅ Puerta `P0` aprobada el 2026-11-26.**
+- [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded. **🚧 Puerta `P1` alcanzada el 2026-11-26 — pendiente de aprobación para pasar a Fase 2.**
 - [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Ejecución del pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) generando maestras PNG, recortes de páginas aplanadas, imágenes `.webp`, `manifest.json` y `review/index.html`.
 - [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
 - [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
@@ -152,7 +159,10 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `docs/PROGRESO.md` | ✅ **Vigente (`v2.3`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` v2.3 |
 | `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
 | `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fase 0 (`T0.3`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless y SCSS |
-| `src/` y `public/robots.txt` | ✅ **Fase 0 (`T0.3`)** | Esqueleto base compilando y testeando en verde, con `<meta name="robots" content="noindex, nofollow, noarchive">` y `Disallow: /` |
+| `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |
+| `src/app/core/` (`models/` y `services/`) | ✅ **Fase 1 (`T1.1`–`T1.3`)** | 16 contratos TypeScript sin `any`, `ContentService` con caché y `ProgressService` + `LocalStorageProgressStore` |
+| `src/app/layout/shell/`, `features/` y `app.routes.ts` | ✅ **Fase 1 (`T1.4`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, placeholders de ruta y enrutado *lazy-loaded* |
+| `public/content/modules.json` y `public/robots.txt` | ✅ **Fase 0–1 (`T0.3`, `T1.2`)** | Índice base de los 4 módulos (`19` procedimientos, `41` pasos) y directiva anti-indexación `Disallow: /` |
 | `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación permanente |
 | `tools/pdf-extract/` | ✅ **Fase 0 (`T0.2`)** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
 | `docs/scratch/parte1_texto.txt` y `parte1_pages/` | ⚠️ **Temporal local (ignorado en Git)** | Recursos locales de análisis de PARTE 1 excluidos mediante `.gitignore` |
@@ -161,5 +171,5 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Validación de la Puerta `P0` por el Responsable Técnico:** revisar el informe de la Fase 0 (entorno Angular `22.3.0`, `tools/pdf-extract/`, `wrangler.jsonc`, `.gitignore` y nota histórica sobre `df1d50d`) y autorizar el paso a la **Fase 1 (`T1.1` a `T1.4`)**.
-2. **Inicio de Fase 1 (cuando `P0` sea validada):** implementar los 16 contratos TypeScript en `src/app/core/models/` (`T1.1`), `ContentService` (`T1.2`), `ProgressService` / `LocalStorageProgressStore` (`T1.3`), tokens SCSS y vistas iniciales `ShellComponent`, `HomeComponent` y `ModuleListComponent` (`T1.4`), deteniéndose en la **Puerta `P1`**.
+1. **Validación de la Puerta `P1` por el Responsable Técnico:** revisar el informe de la Fase 1 (`core/models/`, `ContentService`, `ProgressService`, tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent`, rutas lazy-loaded y resultados de pruebas/build) y autorizar el inicio de la **Fase 2 (`T2.1` a `T2.4`)**.
+2. **Inicio de Fase 2 (cuando `P1` sea validada):** implementar el pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) y generar maestras PNG, recortes, archivos `.webp`, `content-source/manifest.json` y la hoja `content-source/review/index.html`, deteniéndose en la **Puerta `P2`**.

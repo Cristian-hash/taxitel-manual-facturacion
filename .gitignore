@@ -14,10 +14,13 @@ yarn-error.log
 *.log
 .env
 
-# Taxitel — aislamiento de fuentes privadas y herramientas locales
+# Taxitel — aislamiento de fuentes privadas, maestras, revisión y WebP en etapa local
 docs/scratch/
-content-source/pdf/
-content-source/pdf/*.pdf
+content-source/
+public/content/parte1/img/
+public/content/parte2/img/
+public/content/parte3/img/
+public/content/parte4/img/
 tools/pdf-extract/node_modules/
 
 # IDEs and editors

@@ -6,7 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "validate:content": "npm --prefix tools/pdf-extract run validate:content"
   },
   "private": true,
   "packageManager": "npm@11.13.0",

@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 8 — Puerta `P1` aprobada y preparación `T2.1` con verificación SHA-256 de los 4 PDF; extracción detenida por política `DA-26`)
+> **Última actualización:** 2026-11-26 (Ejecución 9 — Fase 2 `T2.2`–`T2.4` completada bajo `CA-01` / `DA-26` Opción B; pendiente aprobación de **Puerta `P2`**)
 
 ---
 
@@ -8,12 +8,12 @@
 
 | Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 2 en preparación (`T2.1` completada; `T2.2`–`T2.4` detenidas por política de imágenes `DA-26`)** |
-| **Sub-fase** | Puerta `P1` aprobada (`4e005a7`); verificación SHA-256 de los 4 PDF completada en solo lectura; pendiente autorización de tratamiento de imágenes antes de extraer/recortar/convertir |
-| **Versión de arquitectura vigente** | **`v2.3`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
+| **Fase actual** | **Fase 2 completada (`T2.1`–`T2.4`, pendiente aprobación de Puerta `P2`)** |
+| **Sub-fase** | Extracción determinista (`61` maestras intactas), anonimización determinista + optimización WebP (`61/61` WebP con `0 needs-review`), hoja de revisión HTML, validador `validate-content.mjs` + suite negativa en verde y auditoría visual completa |
+| **Versión de arquitectura vigente** | **`v2.3` + Enmienda `CA-01`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | ⏸️ **FASE 2 DETENIDA TRAS `T2.1` — A espera de autorización de política de tratamiento de imágenes (`DA-26`)** |
-| **Estado de aprobación** | ✅ **`DA-32` autorizada para implementación local por fases** (despliegue externo y publicación continúan bloqueados por `DA-03` y `DA-26`; `DA-08` mantiene PDFs locales excluidos en `.gitignore`) |
+| **Estado del proyecto** | ⏸️ **EN PAUSA EN PUERTA `P2` — Fase 3 (`T3.1`–`T3.4`) no iniciada** |
+| **Estado de aprobación** | ✅ **`DA-32` y `DA-26` (Opción B) autorizadas** (`useAnonymizedNamesInSimulator = true`, `content-source/` y `.webp` excluidos de Git; `Cloudflare Access / DA-03` sigue obligatorio antes de publicar) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
 
@@ -37,14 +37,14 @@ Los cuatro PDF originales fueron verificados física, visual y estructuralmente 
 
 Se distingue rigurosamente entre el análisis/extracción experimental realizado fuera del workspace y el pipeline de producción que se ejecutará en la Fase 2:
 
-| Etapa del recurso gráfico | Estado actual (2026-11-25) | Evidencia / Ubicación | Responsable siguiente |
+| Etapa del recurso gráfico | Estado actual (2026-11-26) | Evidencia / Ubicación | Responsable siguiente |
 |---|---|---|---|
-| **1. Inspección visual y estructural de las 51 páginas** | ✅ **Completado (100 %)** | 51 páginas renderizadas en `brain/.../scratch/renders/parte1..4/` + `images_parte1..4.json` | Cerrado |
+| **1. Inspección visual y estructural de las 51 páginas** | ✅ **Completado (100 %)** | 51 páginas renderizadas en `brain/.../scratch/renders/parte1..4/` + `content-source/review/pages/` | Cerrado |
 | **2. Extracción experimental y detección de duplicados por hash** | ✅ **Completado en espacio temporal (72/72 objetos PNG)** | `brain/.../scratch/extract_test/` (72 PNG) y `embedded_images_index.json` (60 hashes únicos, 12 duplicados, 0 trazados vectoriales rojos) | Cerrado (demostró viabilidad al 100 %) |
-| **3. Extracción de maestras PNG y recortes en el proyecto (`content-source/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/content-source/parte1..4/masters/` y `content-source/manifest.json` | **Fase 2 (`T2.2`)** |
-| **4. Conversión y optimización a WebP de producción (`public/content/`)** | ❌ **Pendiente de implementación (0 % en el proyecto)** | Destino previsto: `APLICATIVO/public/content/parte1..4/img/*.webp` | **Fase 2 (`T2.3`)** |
-| **5. Hoja HTML de revisión visual humana (`content-source/review/index.html`)** | ❌ **Pendiente de implementación** | Destino previsto: `APLICATIVO/content-source/review/index.html` | **Fase 2 (`T2.3`)** → Revisión del Responsable Técnico |
-| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada en arquitectura; archivos JSON pendientes** | Destino previsto: `APLICATIVO/public/content/parte1..4/module.json` | **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
+| **3. Extracción determinista de maestras PNG y recortes (`content-source/`)** | ✅ **Completado (`T2.2`)** | `61` maestras PNG intactas en `content-source/parte1..4/masters/` + `content-source/manifest.json` (`SHA-256: 4CB223AC…601B` en doble corrida), `12` duplicados, `4` omitidos/parche (excluidos de Git) | Cerrado (`T2.2`) |
+| **4. Anonimización determinista y optimización a WebP (`public/content/`)** | ✅ **Completado (`T2.3`)** | `61/61` WebP derivadas (`< 200 KB`; compuestas `< 300 KB`) en `public/content/parte1..4/img/*.webp` (`22` limpias + `39` anonimizadas por `anonymization.rules.mjs`, `0 needs-review`, excluidas de Git) | Cerrado (`T2.3`) |
+| **5. Hoja HTML y auditoría visual de derivadas (`content-source/review/`)** | ✅ **Completado (`T2.3`)** | `content-source/review/index.html`, `61` grillas en `review/grids/` y `39` comparativas en `review/derived-png/` inspeccionadas visualmente (0 fugas) | Revisión / aprobación del Responsable Técnico (`P2`) |
+| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada y validador listo (`T2.4`); JSON de pasos pendientes** | Validador `validate-content.mjs` operativo (`npm run validate:content`); archivos `public/content/parte1..4/module.json` pendientes | **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
 
 ---
 
@@ -58,28 +58,28 @@ Se distingue rigurosamente entre el análisis/extracción experimental realizado
    - **31 estados discretos (`S01` a `S31`)** agrupados en **5 familias** (`1. Externo`: 1; `2. Base`: 4; `3. Servicio`: 13; `4. Menú`: 9; `5. Modal`: 4) y **70 transiciones (`TR-01` a `TR-70`)** completamente especificadas.
    - **60 reglas de negocio (`RN-01` a `RN-60`)** clasificadas en `DOC`, `INF` y `PEN`, más **11 vacíos de validación (`RV-01` a `RV-11`)** con comportamiento seguro definido.
    - **16 contratos TypeScript/JSON** listos para implementar sin `any`.
-3. **Privacidad, seguridad y control de acceso real (`ARQUITECTURA_BASE.md` §5 `RNF-08`, §14.1 y §15.2):**
-   - Las capturas originales del Modo Capacitación (`public/content/parte1..4/img/*.webp`) no están anonimizadas (`§7.4`) y contienen datos reales (`JORGEE YUCRAA CALL`, `CRHISTIAN ZIEGLER PACORI PAUCAR`, foto, placa `1DD-EDD`).
-   - Se diferencia estrictamente entre: *(1)* repositorio Git privado (`DA-08`), *(2)* exclusión de `content-source/` y `tools/` en el build de `dist/`, *(3)* medidas complementarias anti-indexación (`robots.txt` y `meta noindex, nofollow`, que **no** son control de acceso ni hacen privada una URL pública) y *(4)* **control de acceso real en el borde (`Cloudflare Access / Zero Trust`, `DA-03`), establecido como requisito obligatorio antes de compartir cualquier URL externa que sirva las capturas originales**.
+3. **Privacidad, seguridad y control de acceso real (`ARQUITECTURA_BASE.md` §0.1 `CA-01`, §5 `RNF-08`, §14.1 y §15.2):**
+   - Bajo **`DA-26` (Opción B, Enmienda `CA-01`)**, los 4 PDF originales y las **61 maestras PNG** en `content-source/` se conservan **100 % intactos** y **excluidos de Git** mediante `.gitignore`.
+   - Las **61 imágenes `.webp` derivadas** en `public/content/parte1..4/img/` se generan mediante **Sharp** aplicando **anonimización determinista** sobre datos personales u operativos identificables (nombres completos, fotografías/iniciales, placas `1DD-EDD` → `ABC-123`, código `X13` → `CONDUCTOR DEMO X13`, direcciones/referencias, zonas, razones sociales, mensajes de central, escritorio del dispositivo y etiquetas/POIs identificables en mapas), conservando los elementos genéricos de interfaz necesarios para la capacitación, y permaneciendo también fuera de Git durante esta etapa. En el futuro simulador regirá `useAnonymizedNamesInSimulator = true`.
+   - Se mantiene estrictamente la separación entre: *(1)* exclusión total de `content-source/` y `.webp` en `.gitignore` (`DA-08`), *(2)* exclusión de `content-source/` y `tools/` en el build de `dist/`, *(3)* medidas anti-indexación (`robots.txt` y `meta noindex, nofollow`) y *(4)* **Cloudflare Access / Zero Trust (`DA-03`) obligatorio antes de cualquier publicación externa** (la anonimización no sustituye el control de acceso).
 
 ---
 
 ## 5. Estado de las 32 Decisiones Arquitectónicas (`DA-01` a `DA-32`)
 
-El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` **§19** (`27 + 3 + 1 + 1 = 32`):
+El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` **§19** (`28 + 2 + 1 + 1 = 32`):
 
 | Categoría | Cantidad | Identificadores exactos |
 |---|---:|---|
-| **`CERRADA` (Decisiones técnicas definitivas)** | **27** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31`, `DA-32` *(autorizada implementación local el 2026-11-25)* |
-| **`PENDIENTE DE AUTORIZACIÓN` (Responsable Técnico)** | **3** | `DA-03`, `DA-08`, `DA-26` *(ninguna bloquea la implementación local en Fase 0–8)* |
+| **`CERRADA` (Decisiones técnicas definitivas)** | **28** | `DA-01`, `DA-02`, `DA-05`, `DA-06`, `DA-07`, `DA-09`, `DA-10`, `DA-12`, `DA-13`, `DA-14`, `DA-15`, `DA-16`, `DA-17`, `DA-18`, `DA-19`, `DA-20`, `DA-21`, `DA-22`, `DA-23`, `DA-24`, `DA-25`, `DA-26` *(Opción B / Enmienda `CA-01`, aprobada el 2026-11-26)*, `DA-27`, `DA-28`, `DA-29`, `DA-30`, `DA-31`, `DA-32` *(implementación local aprobada el 2026-11-25)* |
+| **`PENDIENTE DE AUTORIZACIÓN` (Responsable Técnico)** | **2** | `DA-03`, `DA-08` *(ninguna bloquea la implementación local en Fase 0–8)* |
 | **`PENDIENTE DE VALIDACIÓN EXTERNA` (Negocio Taxitel, no bloqueante)** | **1** | `DA-11` *(agrupa los 11 vacíos `RV-01` a `RV-11`)* |
 | **`DESCARTADA` (Reemplazada en historial)** | **1** | `DA-04` *(enfoque preliminar `E1`, reemplazado por `DA-18` `H-E2`)* |
-| **TOTAL** | **32** | **`DA-01` a `DA-32` (`27 + 3 + 1 + 1 = 32`)** |
+| **TOTAL** | **32** | **`DA-01` a `DA-32` (`28 + 2 + 1 + 1 = 32`)** |
 
-**Detalle de las 3 decisiones `PENDIENTES DE AUTORIZACIÓN` del Responsable Técnico:**
-1. **`DA-08` (Opcional para remoto GitHub, no bloqueante):** por defecto los 4 PDF originales permanecen solo en disco local e ignorados en `.gitignore` (`content-source/pdf/*.pdf`). Solo requerirá decisión si el Responsable Técnico desea subirlos a un repositorio GitHub privado.
-2. **`DA-03` (Bloqueante antes de exponer cualquier URL externa):** autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (obligatorio mientras se sirvan las capturas originales no anonimizadas del Modo Capacitación; prohibido presentar una URL pública con `noindex` como si fuera privada).
-3. **`DA-26` (Política de datos personales en Simulador y Capturas):** decidir el valor de `useAnonymizedNamesInSimulator` en el simulador (`false` literal al PDF bajo Cloudflare Access o `true` con alias formativos) y confirmar que las capturas originales del Modo Capacitación se mantienen bajo acceso autenticado.
+**Detalle de las 2 decisiones `PENDIENTES DE AUTORIZACIÓN` del Responsable Técnico:**
+1. **`DA-08` (Opcional para remoto GitHub, no bloqueante):** los 4 PDF originales, `content-source/` completo y las WebP derivadas permanecen fuera de Git mediante `.gitignore` durante la etapa local actual, sin remoto configurado.
+2. **`DA-03` (Bloqueante antes de exponer cualquier URL externa):** autorizar el despliegue externo bajo **Cloudflare Access (Zero Trust)** (requisito obligatorio previo a cualquier publicación, independientemente de la anonimización de las WebP derivadas).
 
 ---
 
@@ -139,6 +139,13 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **`T2.1` (`sources.config.mjs` y `verify.mjs --sources-only`):** implementada la verificación en solo lectura de los 4 PDF originales contra `ARQUITECTURA_BASE.md` §2.1 (`4/4` PDF, `51` páginas, `3 330 117` bytes, SHA-256 100 % verificados).
 - [x] **Parada obligatoria por `DA-26`:** no se copiaron los PDF a `content-source/pdf/`, ni se extrajeron, recortaron ni convirtieron capturas con datos reales/operativos en espera de autorización expresa del Responsable Técnico.
 
+### Ejecución 9 — 2026-11-26 — Enmienda `CA-01` (`DA-26` Opción B) y ejecución de Fase 2 (`T2.2`–`T2.4`) hasta Puerta `P2`
+- [x] **Enmienda `CA-01` y cierre de `DA-26`:** actualizados `.gitignore` (excluyendo `content-source/` completo y `public/content/parte1..4/img/`), `docs/ARQUITECTURA_BASE.md` (`§0.1`, `§7.4`, `§19` con `28 + 2 + 1 + 1 = 32`) y `docs/ANONIMIZACION_IMAGENES.md`, estableciendo `useAnonymizedNamesInSimulator = true` y mantenimiento de `Cloudflare Access` (`DA-03`).
+- [x] **`T2.2` (`catalog.config.mjs` y `extract.mjs`):** extraídas en frío las **61 maestras PNG intactas** (`content-source/parte1..4/masters/`), `51` renderizaciones de página (`review/pages/`), `61` grillas numeradas (`review/grids/`) y `content-source/manifest.json` (`12` duplicados, `4` omitidos/parche). Verificada determinismo en doble ejecución (SHA-256 de `manifest.json` idéntico: `4CB223AC21DCCE9D51D67C14043B8F5558DEB65BB3047803691F5894517B601B`).
+- [x] **`T2.3` (`anonymization.rules.mjs`, `optimize.mjs` y auditoría visual):** definidas reglas explícitas para las `61/61` maestras (`22` limpias, `39` anonimizadas, `0 needs-review`), generadas `61/61` `.webp` derivadas (`< 200 KB`; compuestas `< 300 KB`) y `content-source/review/index.html`. Inspeccionadas visualmente todas las `61` grillas maestras y las `39` comparativas derivadas (incluyendo corrección de bordes/etiquetas en 25 capturas y re-verificación de 0 fugas). `verify.mjs --all` en verde (`4/4` PDF + `61/61` maestras y WebP).
+- [x] **`T2.4` (`validate-content.mjs`, `validate-content.test.mjs` y scripts):** implementado validador integral de catálogo, hashes SHA-256 de maestras/WebP, dimensiones reales vía `sharp().metadata()`, cobertura de `anonymization.rules.mjs`, rangos `rect` `[0,100]` y reglas `RN-01`..`RN-60`, más `5/5` pruebas positivas y negativas con `node:test`. Agregado script `"validate:content"` en `package.json` raíz y scripts en `tools/pdf-extract/package.json`.
+- [x] **Verificación final y auditoría de seguridad:** `verify.mjs --all` (`4/4` PDF / `61/61` manifiesto), `npm run validate:content`, `npm --prefix tools/pdf-extract run test:validate` (`5/5`), `npm --prefix tools/pdf-extract test` (`check-tools OK`), `npx ng test --watch=false` (`8` archivos / `23` tests en verde), `npm run build` (`267.02 kB` inicial + `4` chunks lazy), `git ls-files '*.pdf'`, `'content-source/*'`, `'public/content/parte*'` todos en `0`, `dist/` con `0` archivos `content-source/`, `0` menciones de `mupdf`, `61` WebP anonimizadas en `dist/` y `ARQUITECTURA_BASE_v1.1.md` con SHA-256 `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56` intacto.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -146,8 +153,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **Autorización de implementación local (`DA-32`)** — *Aprobada por el Responsable Técnico el 2026-11-25 (`DA-08` no bloqueante con exclusión local en `.gitignore`)*.
 - [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **✅ Puerta `P0` aprobada el 2026-11-26.**
 - [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded (`4e005a7`). **✅ Puerta `P1` aprobada el 2026-11-26.**
-- [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** `T2.1` (`verify.mjs --sources-only`) completada en solo lectura; **`T2.2`–`T2.4` detenidas en espera de autorización de política de tratamiento de imágenes (`DA-26`)**.
-- [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Ejecución del pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) generando maestras PNG, recortes de páginas aplanadas, imágenes `.webp`, `manifest.json` y `review/index.html`.
+- [x] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Pipeline completo en `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `anonymization.rules.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) con `61` maestras PNG intactas en `content-source/`, `61` WebP derivadas anonimizadas (`0 needs-review`) y `review/index.html`. **⏸️ Pendiente de aprobación de Puerta `P2`.**
 - [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
 - [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
 - [ ] **Fase 5 (`T5.1`–`T5.3`, Puerta `P5`):** Carga completa de `parte3/module.json` (5 procedimientos, 12 pasos) y `parte4/module.json` (3 procedimientos, 6 pasos) y verificación integral de los 19 procedimientos y 41 pasos.
@@ -161,21 +167,24 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 | Ruta en el workspace | Estado | Descripción |
 |---|---|---|
-| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (`v2.3`)** | Documento maestro de arquitectura consolidada (21 secciones, `§0` a `§20`) |
-| `docs/PROGRESO.md` | ✅ **Vigente (`v2.3`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` v2.3 |
+| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (`v2.3 + CA-01`)** | Documento maestro de arquitectura consolidada (21 secciones, `§0` a `§20` + Enmienda `CA-01`) |
+| `docs/ANONIMIZACION_IMAGENES.md` | ✅ **Vigente (Fase 2)** | Política aplicada bajo `DA-26` Opción B: inventario de `61` maestras (`22` limpias, `39` anonimizadas) y criterios por categoría |
+| `docs/PROGRESO.md` | ✅ **Vigente (`v2.3 + CA-01`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` |
 | `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
-| `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fase 0 (`T0.3`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless y SCSS |
+| `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fases 0–2 (`T0.3`, `T2.4`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless, SCSS y script `validate:content` |
 | `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |
 | `src/app/core/` (`models/` y `services/`) | ✅ **Fase 1 (`T1.1`–`T1.3`)** | 16 contratos TypeScript sin `any`, `ContentService` con caché y `ProgressService` + `LocalStorageProgressStore` |
 | `src/app/layout/shell/`, `features/` y `app.routes.ts` | ✅ **Fase 1 (`T1.4`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, placeholders de ruta y enrutado *lazy-loaded* |
 | `public/content/modules.json` y `public/robots.txt` | ✅ **Fase 0–1 (`T0.3`, `T1.2`)** | Índice base de los 4 módulos (`19` procedimientos, `41` pasos) y directiva anti-indexación `Disallow: /` |
-| `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación permanente |
-| `tools/pdf-extract/` | ✅ **Fase 0 + `T2.1`** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `sources.config.mjs`, `verify.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
+| `public/content/parte1..4/img/*.webp` | ✅ **Fase 2 (`T2.3`, ign. en Git)** | `61` imágenes `.webp` derivadas anonimizadas y optimizadas para runtime local |
+| `content-source/` (`manifest.json`, `masters/`, `review/`) | ✅ **Fase 2 (`T2.2`–`T2.3`, ign. en Git)** | `61` maestras PNG intactas, `51` páginas base, `61` grillas, `39` comparativas derivadas y `review/index.html` |
+| `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 y `T2.2`–`T2.3`** | Configuración de activos estáticos para Cloudflare, exclusiones de `content-source/` y `.webp`, y documentación permanente |
+| `tools/pdf-extract/` | ✅ **Fase 0 y Fase 2 (`T2.1`–`T2.4`)** | Pipeline aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `sources.config.mjs`, `catalog.config.mjs`, `anonymization.rules.mjs`, `verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) |
 | `docs/scratch/parte1_texto.txt` y `parte1_pages/` | ⚠️ **Temporal local (ignorado en Git)** | Recursos locales de análisis de PARTE 1 excluidos mediante `.gitignore` |
 
 ---
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Decisión del Responsable Técnico sobre política de tratamiento de imágenes (`DA-26`):** autorizar la política para extraer maestras PNG, recortes y archivos `.webp` (conservando fidelidad literal al PDF bajo acceso autenticado o autorizando enmienda de censura/desenfoque de PII), definir si `content-source/` queda excluido en `.gitignore` y el valor inicial de `useAnonymizedNamesInSimulator`.
-2. **Ejecución de `T2.2`–`T2.4` (tras autorización):** implementar `extract.mjs`, `optimize.mjs` y `validate-content.mjs`, generar maestras/WebP y `content-source/review/index.html`, y validar la **Puerta `P2`** antes de iniciar la **Fase 3**.
+1. **Revisión visual y aprobación de la Puerta `P2` por el Responsable Técnico:** revisar [`content-source/review/index.html`](../content-source/review/index.html) y las evidencias de `T2.1`–`T2.4` para aprobar la **Puerta `P2`**.
+2. **Ejecución de Fase 3 (`T3.1`–`T3.4`, tras aprobación de `P2`):** implementar el motor visual `src/app/engine/` (`HighlightOverlayComponent`, `InteractiveHotspotComponent`, `ZoomPanViewerComponent`) y el motor reutilizable *Interactive Product Tour* (`src/app/tour/`).

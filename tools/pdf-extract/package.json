@@ -7,7 +7,11 @@
   "scripts": {
     "test": "node check-tools.mjs",
     "verify:sources": "node verify.mjs --sources-only",
-    "verify:all": "node verify.mjs --all"
+    "verify:all": "node verify.mjs --all",
+    "extract": "node extract.mjs",
+    "optimize": "node optimize.mjs",
+    "validate:content": "node validate-content.mjs",
+    "test:validate": "node --test validate-content.test.mjs"
   },
   "dependencies": {
     "mupdf": "^1.28.6",

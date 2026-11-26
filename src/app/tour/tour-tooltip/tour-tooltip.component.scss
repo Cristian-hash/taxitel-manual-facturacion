@@ -3,10 +3,10 @@
 .tour-tooltip {
   position: fixed;
   z-index: 950;
+  box-sizing: border-box;
   width: calc(100vw - 24px);
   max-height: calc(100vh - 24px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  overflow: hidden;
   background: var(--tx-bg-surface);
   color: var(--tx-text-primary);
   border: 1px solid var(--tx-border-strong);
@@ -21,13 +21,32 @@
 .tour-tooltip.is-sheet {
   left: 12px !important;
   right: 12px;
+  width: auto;
   max-width: none !important;
 }
 
 .tooltip-head {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.tooltip-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip-content {
+    scroll-behavior: auto;
+  }
 }
 
 .modality-pill {
@@ -122,11 +141,13 @@
 }
 
 .tooltip-actions {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--tx-border);
 }
 
 .actions-right {

@@ -20,11 +20,13 @@ export interface TooltipPosition {
   readonly top: number;
   readonly placement: TooltipPlacementMode;
   readonly isSheet: boolean;
+  readonly maxHeightPx?: number;
 }
 
 const VIEWPORT_MARGIN_PX = 12;
 const TARGET_GAP_PX = 12;
 const MOBILE_BREAKPOINT_PX = 768;
+const MIN_TOOLTIP_HEIGHT_PX = 160;
 
 function clamp(value: number, min: number, max: number): number {
   if (max < min) return min;
@@ -42,6 +44,22 @@ function fitsViewport(
     top >= VIEWPORT_MARGIN_PX &&
     left + size.width <= viewport.width - VIEWPORT_MARGIN_PX &&
     top + size.height <= viewport.height - VIEWPORT_MARGIN_PX
+  );
+}
+
+function overlapsTarget(
+  left: number,
+  top: number,
+  size: TooltipSize,
+  targetRect: TargetRectPx
+): boolean {
+  const right = left + size.width;
+  const bottom = top + size.height;
+  return (
+    left < targetRect.right + TARGET_GAP_PX - 1 &&
+    right > targetRect.left - TARGET_GAP_PX + 1 &&
+    top < targetRect.bottom + TARGET_GAP_PX - 1 &&
+    bottom > targetRect.top - TARGET_GAP_PX + 1
   );
 }
 
@@ -67,7 +85,7 @@ function candidateCoords(
 
 /**
  * Calcula una posición determinista para el tooltip dentro del viewport visible,
- * aplicando rotación automática ante colisiones y fallback de bottom/top sheet en móvil.
+ * garantizando que no tape el objetivo en móviles ni salga del viewport.
  */
 export function computeTooltipPosition(
   targetRect: TargetRectPx,
@@ -76,28 +94,42 @@ export function computeTooltipPosition(
   preferred: TooltipPlacement = 'auto',
   isStageCenter = false
 ): TooltipPosition {
-  const effectiveW = Math.min(tooltipSize.width, Math.max(200, viewport.width - VIEWPORT_MARGIN_PX * 2));
+  const isMobile = viewport.width < MOBILE_BREAKPOINT_PX;
+  const availableWidth = Math.max(200, viewport.width - VIEWPORT_MARGIN_PX * 2);
+  const effectiveW = isMobile ? availableWidth : Math.min(tooltipSize.width, availableWidth);
   const effectiveH = Math.min(tooltipSize.height, Math.max(120, viewport.height - VIEWPORT_MARGIN_PX * 2));
   const size: TooltipSize = { width: effectiveW, height: effectiveH };
 
   if (isStageCenter || (targetRect.width === 0 && targetRect.height === 0)) {
+    const top = Math.round(
+      clamp((viewport.height - size.height) / 2, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)
+    );
+    const maxHeightPx = Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX));
     return {
-      left: Math.round(clamp((viewport.width - size.width) / 2, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX)),
-      top: Math.round(clamp((viewport.height - size.height) / 2, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)),
+      left: Math.round(
+        clamp((viewport.width - size.width) / 2, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX)
+      ),
+      top,
       placement: 'center',
       isSheet: false,
+      maxHeightPx,
     };
   }
 
-  if (viewport.width < MOBILE_BREAKPOINT_PX && targetRect.height > viewport.height * 0.55) {
+  if (isMobile && targetRect.height > viewport.height * 0.55) {
     const placeTop = targetRect.top > viewport.height * 0.35;
+    const sheetCap = Math.max(MIN_TOOLTIP_HEIGHT_PX, Math.floor(viewport.height - VIEWPORT_MARGIN_PX * 2));
+    const usedH = Math.min(size.height, sheetCap);
+    const top = placeTop
+      ? VIEWPORT_MARGIN_PX
+      : Math.round(Math.max(VIEWPORT_MARGIN_PX, viewport.height - usedH - VIEWPORT_MARGIN_PX));
+    const maxHeightPx = Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX));
     return {
       left: VIEWPORT_MARGIN_PX,
-      top: placeTop
-        ? VIEWPORT_MARGIN_PX
-        : Math.max(VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX),
+      top,
       placement: placeTop ? 'top-sheet' : 'bottom-sheet',
       isSheet: true,
+      maxHeightPx,
     };
   }
 
@@ -109,23 +141,92 @@ export function computeTooltipPosition(
 
   for (const dir of order) {
     const coords = candidateCoords(dir, targetRect, size);
-    const clampedLeft = clamp(coords.left, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX);
-    if (fitsViewport(clampedLeft, coords.top, size, viewport)) {
+    const left =
+      dir === 'bottom' || dir === 'top'
+        ? clamp(coords.left, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX)
+        : coords.left;
+    const top =
+      dir === 'left' || dir === 'right'
+        ? clamp(coords.top, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)
+        : coords.top;
+
+    if (fitsViewport(left, top, size, viewport) && !overlapsTarget(left, top, size, targetRect)) {
+      const roundedTop = dir === 'bottom' ? Math.ceil(top) : Math.floor(top);
+      const safeTop = Math.max(VIEWPORT_MARGIN_PX, roundedTop);
+      const remainingViewport = Math.floor(viewport.height - safeTop - VIEWPORT_MARGIN_PX);
+      const maxHeightPx =
+        dir === 'top'
+          ? Math.max(
+              120,
+              Math.min(remainingViewport, Math.floor(targetRect.top - TARGET_GAP_PX - safeTop))
+            )
+          : Math.max(120, remainingViewport);
       return {
-        left: Math.round(clampedLeft),
-        top: Math.round(coords.top),
+        left: Math.round(left),
+        top: safeTop,
         placement: dir,
         isSheet: false,
+        maxHeightPx,
       };
     }
   }
 
+  // Fallback no solapado: elegir el lado con mayor altura disponible (debajo o encima del objetivo)
+  const spaceBelow = viewport.height - targetRect.bottom - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
+  const spaceAbove = targetRect.top - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
+  const clampedCenterLeft = Math.round(
+    clamp(
+      targetRect.left + targetRect.width / 2 - size.width / 2,
+      VIEWPORT_MARGIN_PX,
+      viewport.width - size.width - VIEWPORT_MARGIN_PX
+    )
+  );
+
+  if (spaceBelow >= MIN_TOOLTIP_HEIGHT_PX || spaceAbove >= MIN_TOOLTIP_HEIGHT_PX) {
+    if (spaceBelow >= spaceAbove) {
+      const top = Math.ceil(targetRect.bottom + TARGET_GAP_PX);
+      const maxHeightPx = Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX));
+      return {
+        left: isMobile ? VIEWPORT_MARGIN_PX : clampedCenterLeft,
+        top,
+        placement: isMobile ? 'bottom-sheet' : 'bottom',
+        isSheet: isMobile,
+        maxHeightPx,
+      };
+    }
+    const maxH = Math.max(120, Math.floor(targetRect.top - TARGET_GAP_PX - VIEWPORT_MARGIN_PX));
+    const usedH = Math.min(size.height, maxH);
+    const top = Math.max(VIEWPORT_MARGIN_PX, Math.floor(targetRect.top - TARGET_GAP_PX - usedH));
+    const maxHeightPx = Math.max(
+      120,
+      Math.min(
+        maxH,
+        Math.floor(targetRect.top - TARGET_GAP_PX - top),
+        Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX)
+      )
+    );
+    return {
+      left: isMobile ? VIEWPORT_MARGIN_PX : clampedCenterLeft,
+      top,
+      placement: isMobile ? 'top-sheet' : 'top',
+      isSheet: isMobile,
+      maxHeightPx,
+    };
+  }
+
   const fallbackDir = order[0];
   const fallback = candidateCoords(fallbackDir, targetRect, size);
+  const top = Math.round(
+    clamp(fallback.top, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)
+  );
+  const maxHeightPx = Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX));
   return {
-    left: Math.round(clamp(fallback.left, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX)),
-    top: Math.round(clamp(fallback.top, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)),
-    placement: fallbackDir,
-    isSheet: false,
+    left: isMobile
+      ? VIEWPORT_MARGIN_PX
+      : Math.round(clamp(fallback.left, VIEWPORT_MARGIN_PX, viewport.width - size.width - VIEWPORT_MARGIN_PX)),
+    top,
+    placement: isMobile ? 'bottom-sheet' : fallbackDir,
+    isSheet: isMobile,
+    maxHeightPx,
   };
 }

@@ -12,7 +12,7 @@
     "estimatedMinutes": 8,
     "contentUrl": "/content/parte1/module.json",
     "relatedTourId": "sim-mission-calle",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "parte2",
@@ -27,7 +27,7 @@
     "estimatedMinutes": 10,
     "contentUrl": "/content/parte2/module.json",
     "relatedTourId": "sim-mission-app",
-    "status": "draft"
+    "status": "published"
   },
   {
     "id": "parte3",

@@ -43,4 +43,29 @@ describe('TourProgressComponent', () => {
     (host.querySelector('.restart-btn') as HTMLButtonElement).click();
     expect(onRestart).toHaveBeenCalledTimes(1);
   });
+
+  it('blocks selecting future segments above maxSelectableIndex (DA-09)', () => {
+    const fixture = TestBed.createComponent(TourProgressComponent);
+    const onSelect = vi.fn();
+    fixture.componentInstance.stepSelected.subscribe(onSelect);
+
+    fixture.componentRef.setInput('currentStepIndex', 1);
+    fixture.componentRef.setInput('totalSteps', 4);
+    fixture.componentRef.setInput('outcomes', ['completed', 'pending', 'pending', 'pending']);
+    fixture.componentRef.setInput('maxSelectableIndex', 1);
+    fixture.detectChanges();
+
+    const segments = (fixture.nativeElement as HTMLElement).querySelectorAll(
+      '.segment-item'
+    ) as NodeListOf<HTMLButtonElement>;
+    expect(segments[1].disabled).toBe(false);
+    expect(segments[2].disabled).toBe(true);
+    expect(segments[3].disabled).toBe(true);
+
+    fixture.componentInstance.onSelectSegment(3);
+    expect(onSelect).not.toHaveBeenCalled();
+
+    segments[0].click();
+    expect(onSelect).toHaveBeenCalledWith(0);
+  });
 });

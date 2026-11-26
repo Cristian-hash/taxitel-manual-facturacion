@@ -8,7 +8,7 @@
   [attr.data-placement]="position().placement"
   [style.left.px]="position().left"
   [style.top.px]="position().top"
-  [style.max-width.px]="tooltipSize().width"
+  [style.max-width.px]="isMobileViewport() ? null : tooltipSize().width"
   [style.max-height.px]="maxHeightPx()"
   tabindex="-1"
 >
@@ -25,31 +25,33 @@
     </button>
   </header>
 
-  <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
-  <p class="tooltip-body">{{ step().body }}</p>
+  <div #contentEl class="tooltip-content">
+    <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
+    <p class="tooltip-body">{{ step().body }}</p>
 
-  @if (step().tips.length > 0) {
-    <ul class="tooltip-tips">
-      @for (tip of step().tips; track tip) {
-        <li>{{ tip }}</li>
-      }
-    </ul>
-  }
+    @if (step().tips.length > 0) {
+      <ul class="tooltip-tips">
+        @for (tip of step().tips; track $index) {
+          <li>{{ tip }}</li>
+        }
+      </ul>
+    }
 
-  @if (feedback(); as fb) {
-    <div
-      class="tooltip-feedback"
-      [attr.data-kind]="fb.kind"
-      role="status"
-      aria-live="assertive"
-    >
-      {{ fb.message }}
-    </div>
-  }
+    @if (feedback(); as fb) {
+      <div
+        class="tooltip-feedback"
+        [attr.data-kind]="fb.kind"
+        role="status"
+        aria-live="assertive"
+      >
+        {{ fb.message }}
+      </div>
+    }
 
-  <p class="tooltip-source">
-    Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
-  </p>
+    <p class="tooltip-source">
+      Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
+    </p>
+  </div>
 
   <footer class="tooltip-actions">
     <button

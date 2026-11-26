@@ -73,7 +73,11 @@ export class TourEngineService {
     );
   });
 
-  start(config: TourConfig, startAt = 0): void {
+  start(
+    config: TourConfig,
+    startAt = 0,
+    initialOutcomes?: readonly TourStepOutcome[]
+  ): void {
     this._currentTour.set(config);
     this._stepAttemptErrors.set(0);
     this._lastFeedback.set(null);
@@ -86,7 +90,8 @@ export class TourEngineService {
     }
 
     const clampedIndex = Math.max(0, Math.min(startAt, config.steps.length - 1));
-    this._stepOutcomes.set(config.steps.map(() => 'pending'));
+    const outcomes = config.steps.map((_, idx) => initialOutcomes?.[idx] ?? 'pending');
+    this._stepOutcomes.set(outcomes);
     this._currentStepIndex.set(clampedIndex);
     this._status.set('running');
     this.emitStepChanged();

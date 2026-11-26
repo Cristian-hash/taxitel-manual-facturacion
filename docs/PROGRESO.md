@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 12 — Cierre formal de **Puerta `P3`** aprobado por el Responsable Técnico: `19` archivos / `46` tests en verde)
+> **Última actualización:** 2026-11-26 (Ejecución 13 — Cierre formal de **Puerta `P4`** aprobado por el Responsable Técnico: `23` archivos / `57` tests en verde)
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 3 cerrada (`T3.1`–`T3.4` + microajuste `T1`–`T4`) — ✅ Puerta `P3` aprobada el 2026-11-26** |
-| **Sub-fase** | Motor visual `src/app/engine/`, motor *Interactive Product Tour* `src/app/tour/` e integración en memoria (`engine-tour.integration.spec.ts`) verificados (`19` archivos / `46` tests en verde) y registrados localmente |
+| **Fase actual** | **Fase 4 cerrada (`T4.1`–`T4.3` + ajuste responsive del tooltip) — ✅ Puerta `P4` aprobada el 2026-11-26** |
+| **Sub-fase** | Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`), `parte1/module.json` (`12` pasos), `parte2/module.json` (`11` pasos), tooltip *bottom-sheet* acotado en DOM con pie fijo, `DA-09` y verificación *responsive* en Chrome (`23` archivos / `57` tests en verde) |
 | **Versión de arquitectura vigente** | **`v2.3` + Enmienda `CA-01`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | ✅ **PUERTA `P3` APROBADA — En espera de autorización explícita para iniciar Fase 4 (`T4.1`–`T4.3`)** |
+| **Estado del proyecto** | ✅ **PUERTA `P4` APROBADA — En espera de autorización explícita para iniciar Fase 5 (`T5.1`–`T5.3`)** |
 | **Estado de aprobación** | ✅ **`DA-32` y `DA-26` (Opción B) autorizadas** (`useAnonymizedNamesInSimulator = true`, `content-source/` y `.webp` excluidos de Git; `Cloudflare Access / DA-03` sigue obligatorio antes de publicar) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -44,7 +44,7 @@ Se distingue rigurosamente entre el análisis/extracción experimental realizado
 | **3. Extracción determinista de maestras PNG y recortes (`content-source/`)** | ✅ **Completado (`T2.2`)** | `61` maestras PNG intactas en `content-source/parte1..4/masters/` + `content-source/manifest.json` (`SHA-256: 4CB223AC…601B` en doble corrida), `12` duplicados, `4` omitidos/parche (excluidos de Git) | Cerrado (`T2.2`) |
 | **4. Anonimización determinista y optimización a WebP (`public/content/`)** | ✅ **Completado (`T2.3`)** | `61/61` WebP derivadas (`< 200 KB`; compuestas `< 300 KB`) en `public/content/parte1..4/img/*.webp` (`22` limpias + `39` anonimizadas por `anonymization.rules.mjs`, `0 needs-review`, excluidas de Git) | Cerrado (`T2.3`) |
 | **5. Hoja HTML e inspección visual humana (`content-source/review/`)** | ✅ **Aprobada por el Responsable Técnico (`2026-11-26`, 0 observaciones)** | `content-source/review/index.html` interactivo (`61/61`: `39` ANONIMIZADAS OK + `22` LIMPIAS OK), `61` grillas y `39` comparativas derivadas | Cerrado (**Puerta `P2` aprobada**) |
-| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada y validador listo (`T2.4`); JSON de pasos pendientes** | Validador `validate-content.mjs` operativo (`npm run validate:content`); archivos `public/content/parte1..4/module.json` pendientes | **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
+| **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | 🟡 **En progreso (`2/4` módulos publicados en `T4.2`–`T4.3`)** | Validados con `validate-content.mjs`: `public/content/parte1/module.json` (`12` pasos) y `parte2/module.json` (`11` pasos); pendientes `parte3` y `parte4` | **Fase 5 (`T5.1`, `T5.2`)** |
 
 ---
 
@@ -171,6 +171,21 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **T4 (Integración en memoria con `TestBed`):** creado `src/app/engine-tour.integration.spec.ts` componiendo `PhoneFrameComponent`, `ScreenCaptureComponent`, `HighlightOverlayComponent`, `HotspotLayerComponent`, `TourEngineService`, `TourTargetResolverService`, `TourActionHandlerService`, `TourOverlayComponent`, `TourTooltipComponent` y `TourProgressComponent` en flujo completo (`EXPLICATIVO` por `Enter` → `PRACTICO` por hotspot + `outsideClick` → `CONDICIONAL` → completado y reinicio).
 - [x] **Validación integral y aprobación de Puerta `P3` (`2026-11-26`):** `npx ng test --watch=false` (`19` archivos / `46` tests en verde), `npm run build` (`267.02 kB` inicial + `4` chunks *lazy*), `verify.mjs --all` (`4/4` PDF, `61` entradas intactas), `validate:content` (`61` maestras / `61` WebP con `0 needs-review`), auditoría estática en `0` (`features/`, cruces `engine/`↔`tour/` y `any`). **Puerta `P3` aprobada formalmente**, conservando como criterios de aceptación de integración en Fase 4: *(1)* validación visual responsive en navegador (`360px`/`768px`/`1280px`), *(2)* medición real del tooltip en el DOM y *(3)* aplicación estricta de `DA-09` en el host (`TrainingPlayerComponent`).
 
+### Ejecución 13 — 2026-11-26 — Implementación de Fase 4 (`T4.1`–`T4.3` + cierre oficial de Puerta `P4`)
+- [x] **`T4.1` (`src/app/features/training/` y rutas):** implementados `training-player.helpers.ts` (`mapTrainingModuleToTourConfig`, `computeMaxAllowedStepIndex`, `isStepAccessible`), `CaptureStageComponent` (detección panorámica vs. `PhoneFrameComponent`), `ProcedureIndexComponent` (acordeón con bloqueo `DA-09`) y `TrainingPlayerComponent` (orquestador con sincronización de ruta `:moduleId`/`:stepIndex`, carga de `ContentService`, restauración de progreso desde `ProgressService`, pausa/reanudación, reinicio y registro al avanzar), integrados como rutas *lazy* en `src/app/app.routes.ts`.
+- [x] **`T4.2` (`public/content/parte1/module.json`):** generados los **6 procedimientos** y **12 pasos** de PARTE 1 (ordenamiento didáctico `DA-07` ubicando `P1·13` en el paso 10) sobre las imágenes WebP anonimizadas, con hotspots, resaltados conscientes de `annotationsBaked` (`DA-06`), reglas `RN-01`..`RN-12` y marcado `"published"` en `public/content/modules.json`.
+- [x] **`T4.3` (`public/content/parte2/module.json`, pruebas e integración en navegador real):** generados los **5 procedimientos** y **11 pasos** de PARTE 2 (incluyendo la lámina panorámica `p2-pg04-distancias.webp`, negociación con `−/+`, cotización, chat/emergencia y cierre), más 4 suites nuevas (`training-player.helpers.spec.ts`, `capture-stage.component.spec.ts`, `procedure-index.component.spec.ts`, `training-player.component.spec.ts`).
+- [x] **Ajustes de integración en `src/app/tour/` (derivados de pruebas en Chrome real):**
+  - `TourTooltipComponent` y `tooltip-position.ts`: medición real del tamaño/altura natural del tooltip sumando desbordamiento interno (`.tooltip-content`), cálculo universal de `maxHeightPx` en todas las ramas, disposición *bottom-sheet* móvil estable con cuerpo `.tooltip-content` desplazable y pie `<footer class="tooltip-actions">` fijo (botón `Siguiente` siempre accesible incluso con feedback), auto-desplazamiento hacia el feedback respetando `prefers-reduced-motion`, escucha reactiva de `resize` en `window` y guardia anti-solapamiento sobre el objetivo en móvil.
+  - `TourOverlayComponent`: actualización reactiva de la máscara SVG y los 4 escudos exteriores al redimensionar el viewport sin recargar la página.
+  - `TourEngineService` y `TourProgressComponent`: parámetro opcional `initialOutcomes` en `start()` para restaurar conteos y estados de pasos completados/omitidos tras recargar, más integración de `DA-09` (`maxAccessibleStepIndex` en `TourProgressComponent` para restringir saltos a pasos futuros no visitados).
+- [x] **Verificación técnica y visual en navegador (`360×740`, `422×729`, `768×1024`, `1280×800`):**
+  - `npm run validate:content`: **`4` módulos catalogados | `61` maestras intactas | `61` WebP verificadas (`0 needs-review`) | `2` `module.json` validados**.
+  - `npx ng test --watch=false`: **`23` archivos / `57` tests en verde** (Vitest).
+  - `npm run build`: **`274.74 kB`** inicial (`74.71 kB` transferencia) + 4 chunks *lazy* (`training-player-component` `64.25 kB`).
+  - Chrome DevTools sobre `http://localhost:4200`: validados redirección `DA-09` (`/paso/8` → `/paso/1`), recálculo dinámico de `.outside-shield` tras `resize` en vivo, restauración de `"1 completados"` al recargar `/paso/2`, vista panorámica (`1451×746`), `0` overflow horizontal, `0` errores/warnings de consola y `0` peticiones fallidas. Mediciones móviles confirmadas antes y después del feedback: en `360×740`, `.tour-tooltip` acotado en `top: 419, bottom: 728` (`height: 309 <= 740`) con `.tooltip-content` desplazable (`286 > 194`) y `Siguiente` fijo clicable en `(288.68, 696.60)`; en `422×729` (`innerHeight: 730`), `.tour-tooltip` acotado en `top: 420, bottom: 718` (`height: 298 <= 730`) con `.tooltip-content` desplazable (`245 > 183`) y `Siguiente` fijo clicable en `(351.08, 686.60)`. En `768×1024` y `1280×800`, comportamiento flotante de escritorio preservado (`is-sheet: false`) dentro del viewport.
+  - `node tools/pdf-extract/verify.mjs --all`, auditoría estática (`0` `any`, `0` cruces `engine/`↔`tour/`, `0` imports de `features/`, `0` imports de `progress-store` en `training/`) y respaldo `v1.1` intactos. **✅ Puerta `P4` aprobada formalmente el 2026-11-26** y registrada localmente en Git. **Fase 5 no iniciada**, en espera de autorización explícita.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -180,7 +195,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded (`4e005a7`). **✅ Puerta `P1` aprobada el 2026-11-26.**
 - [x] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Pipeline completo en `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `anonymization.rules.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) con `61` maestras PNG intactas en `content-source/`, `61` WebP derivadas anonimizadas (`0 needs-review`), `review/index.html` e inspección visual manual `61/61`. **✅ Puerta `P2` aprobada el 2026-11-26.**
 - [x] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Motor visual `src/app/engine/` y motor reutilizable *Interactive Product Tour* `src/app/tour/` con microajuste final e integración en memoria (`19` archivos / `46` tests en verde). **✅ Puerta `P3` aprobada el 2026-11-26.**
-- [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
+- [x] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`), `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos), validación responsive en Chrome, medición DOM del tooltip y guarda `DA-09` (`23` archivos / `57` tests en verde). **✅ Puerta `P4` aprobada el 2026-11-26.**
 - [ ] **Fase 5 (`T5.1`–`T5.3`, Puerta `P5`):** Carga completa de `parte3/module.json` (5 procedimientos, 12 pasos) y `parte4/module.json` (3 procedimientos, 6 pasos) y verificación integral de los 19 procedimientos y 41 pasos.
 - [ ] **Fase 6 (`T6.1`–`T6.3`, Puerta `P6`):** Implementación de `seed-data.json`, `SimulationRules`, `StateMachine` pura (31 estados `S01`–`S31` en 5 familias y 70 transiciones `TR-01`–`TR-70`) y `SimulationEngineService`.
 - [ ] **Fase 7 (`T7.1`–`T7.5`, Puerta `P7`):** Implementación de `ExplorerShellComponent`, `ScreenRendererComponent`, las 15 pantallas/formularios/menú, los 4 diálogos modales, `UnconfirmedBehaviorBannerComponent` y las 4 misiones guiadas (`simulator-tours.json`).
@@ -200,10 +215,10 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |
 | `src/app/core/` (`models/` y `services/`) | ✅ **Fase 1 (`T1.1`–`T1.3`)** | 16 contratos TypeScript sin `any`, `ContentService` con caché y `ProgressService` + `LocalStorageProgressStore` |
 | `src/app/engine/` (`T3.1`) | ✅ **Fase 3 (`T3.1`)** | `PhoneFrameComponent`, `ScreenCaptureComponent` (`1.3×`), `HighlightOverlayComponent` (`DA-06`), `HotspotLayerComponent` y `rect.utils.ts` |
-| `src/app/tour/` (`T3.2`–`T3.4`) | ✅ **Fase 3 (`T3.2`–`T3.4` + microajuste)** | `TourTargetResolverService` (`MutationObserver`/`ResizeObserver`), `TourActionHandlerService`, `TourEngineService`, `TourOverlayComponent`, `TourTooltipComponent` (`tooltip-position.ts`, foco y `Enter`) y `TourProgressComponent` |
+| `src/app/tour/` (`T3.2`–`T3.4` + Fase 4) | ✅ **Fases 3–4 (`T3.2`–`T3.4`, `T4.1`, `T4.3`)** | `TourTargetResolverService`, `TourActionHandlerService`, `TourEngineService` (`initialOutcomes`), `TourOverlayComponent` (resize reactivo), `TourTooltipComponent` (`tooltip-position.ts`, medición DOM y anticolisión móvil) y `TourProgressComponent` (soporte `DA-09`) |
 | `src/app/engine-tour.integration.spec.ts` | ✅ **Fase 3 (`T4` microajuste)** | Prueba de integración en memoria (`TestBed`) conectando `engine/` + `tour/` completos |
-| `src/app/layout/shell/`, `features/` y `app.routes.ts` | ✅ **Fase 1 (`T1.4`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, placeholders de ruta y enrutado *lazy-loaded* |
-| `public/content/modules.json` y `public/robots.txt` | ✅ **Fase 0–1 (`T0.3`, `T1.2`)** | Índice base de los 4 módulos (`19` procedimientos, `41` pasos) y directiva anti-indexación `Disallow: /` |
+| `src/app/layout/shell/`, `features/` (`home`, `module-list`, `training`) y `app.routes.ts` | ✅ **Fases 1 y 4 (`T1.4`, `T4.1`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, `TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`, `training-player.helpers.ts`, placeholder de exploración y enrutado *lazy-loaded* |
+| `public/content/modules.json`, `parte1/module.json`, `parte2/module.json` y `public/robots.txt` | ✅ **Fases 0–4 (`T0.3`, `T1.2`, `T4.2`, `T4.3`)** | Catálogo base (`parte1` y `parte2` publicados), guiones completos de PARTE 1 (`12` pasos) y PARTE 2 (`11` pasos) y directiva `Disallow: /` |
 | `public/content/parte1..4/img/*.webp` | ✅ **Fase 2 (`T2.3`, ign. en Git)** | `61` imágenes `.webp` derivadas anonimizadas y optimizadas para runtime local |
 | `content-source/` (`manifest.json`, `masters/`, `review/`) | ✅ **Fase 2 (`T2.2`–`T2.3`, ign. en Git)** | `61` maestras PNG intactas, `51` páginas base, `61` grillas, `39` comparativas derivadas y `review/index.html` |
 | `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 y `T2.2`–`T2.3`** | Configuración de activos estáticos para Cloudflare, exclusiones de `content-source/` y `.webp`, y documentación permanente |
@@ -214,8 +229,5 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Autorización explícita de Fase 4 por el Responsable Técnico:** con **Puerta `P3` aprobada el 2026-11-26**, autorizar el inicio de la **Fase 4 (`T4.1`–`T4.3`)**.
-2. **Ejecución de Fase 4 (`T4.1`–`T4.3`, tras autorización):** implementar `TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent` y los contenidos JSON completos de `parte1/module.json` (`12` pasos) y `parte2/module.json` (`11` pasos), incorporando como **criterios de aceptación de integración**:
-   - Validación visual *responsive* en navegador (`360px`, `768px`, `1280px`).
-   - Medición real del tamaño/altura del tooltip en el DOM para el posicionamiento adaptativo.
-   - Aplicación de la regla `DA-09` en el host (`TrainingPlayerComponent`) para restringir saltos en `TourProgressComponent` a pasos ya visitados mientras el módulo no esté completado.
+1. **Autorización explícita de Fase 5 por el Responsable Técnico:** con **Puerta `P4` aprobada el 2026-11-26**, autorizar el inicio de la **Fase 5 (`T5.1`–`T5.3`)**.
+2. **Ejecución de Fase 5 (`T5.1`–`T5.3`, solo tras autorización explícita):** cargar `public/content/parte3/module.json` (`5` procedimientos, `12` pasos) y `public/content/parte4/module.json` (`3` procedimientos, `6` pasos), validar el catálogo completo (`19` procedimientos, `41` pasos) con `npm run validate:content` y ejecutar la suite de pruebas integral.

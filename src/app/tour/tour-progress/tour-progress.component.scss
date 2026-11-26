@@ -51,6 +51,11 @@
   &:focus-visible {
     @include mixins.focus-ring;
   }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
 }
 
 .segments-track {
@@ -82,5 +87,10 @@
 
   &:focus-visible {
     @include mixins.focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
   }
 }

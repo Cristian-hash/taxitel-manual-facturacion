@@ -32,7 +32,7 @@ describe('App Routes (lazy loading)', () => {
 
   it('activates training route with bound route parameters at /capacitacion/:moduleId/paso/:stepIndex', async () => {
     const harness = await RouterTestingHarness.create('/capacitacion/parte2/paso/3');
-    expect(harness.routeNativeElement?.textContent).toContain('Módulo parte2 (Paso 3)');
+    expect(harness.routeNativeElement?.querySelector('.player-shell')).not.toBeNull();
   });
 
   it('activates exploration route at /exploracion and redirects unknown routes to /', async () => {

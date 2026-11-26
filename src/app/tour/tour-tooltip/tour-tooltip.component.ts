@@ -2,12 +2,14 @@ import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   computed,
   effect,
   inject,
   input,
   output,
+  signal,
   viewChild,
 } from '@angular/core';
 import { TourStep } from '../../core/models';
@@ -56,8 +58,10 @@ function isInteractiveControl(target: EventTarget | null): boolean {
 })
 export class TourTooltipComponent {
   private readonly doc = inject(DOCUMENT);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly dialogEl = viewChild<ElementRef<HTMLElement>>('dialogEl');
+  readonly contentEl = viewChild<ElementRef<HTMLElement>>('contentEl');
 
   readonly step = input.required<TourStep>();
   readonly stepIndex = input<number>(0);
@@ -70,24 +74,33 @@ export class TourTooltipComponent {
   readonly viewport = input<ViewportRect | null>(null);
   readonly tooltipSize = input<TooltipSize>({ width: 340, height: 260 });
 
+  private readonly measuredSize = signal<TooltipSize | null>(null);
+  private readonly windowViewport = signal<ViewportRect>(this.readWindowViewport());
+
   readonly prevClicked = output<void>();
   readonly nextClicked = output<void>();
   readonly skipClicked = output<void>();
   readonly closeClicked = output<void>();
 
-  readonly effectiveViewport = computed<ViewportRect>(() => {
-    const custom = this.viewport();
-    if (custom) {
-      return custom;
-    }
-    const win = this.doc.defaultView;
-    return {
-      width: win?.innerWidth ?? 1280,
-      height: win?.innerHeight ?? 720,
-    };
-  });
+  readonly effectiveViewport = computed<ViewportRect>(
+    () => this.viewport() ?? this.windowViewport()
+  );
 
-  readonly maxHeightPx = computed(() => Math.max(160, this.effectiveViewport().height - 24));
+  readonly isMobileViewport = computed(() => this.effectiveViewport().width < 768);
+
+  readonly effectiveTooltipSize = computed<TooltipSize>(
+    () => this.measuredSize() ?? this.tooltipSize()
+  );
+
+  readonly maxHeightPx = computed(() => {
+    const vpHeight = this.effectiveViewport().height;
+    const pos = this.position();
+    const viewportCap = Math.max(120, Math.floor(vpHeight - 24));
+    const remainingBelowTop = Math.max(120, Math.floor(vpHeight - pos.top - 12));
+    const placementCap = pos.maxHeightPx;
+    const bounded = placementCap !== undefined ? Math.min(viewportCap, placementCap) : viewportCap;
+    return Math.min(bounded, remainingBelowTop);
+  });
 
   readonly modalityLabel = computed(() => {
     switch (this.step().modality) {
@@ -108,7 +121,7 @@ export class TourTooltipComponent {
     const isStageCenter = this.step().target.kind === 'stage-center' || this.targetRect() === null;
     return computeTooltipPosition(
       rect,
-      this.tooltipSize(),
+      this.effectiveTooltipSize(),
       vp,
       this.step().preferredPlacement,
       isStageCenter
@@ -116,14 +129,83 @@ export class TourTooltipComponent {
   });
 
   constructor() {
-    effect(() => {
+    const win = this.doc.defaultView;
+    if (win) {
+      const onResize = () => this.windowViewport.set(this.readWindowViewport());
+      win.addEventListener('resize', onResize, { passive: true });
+      this.destroyRef.onDestroy(() => win.removeEventListener('resize', onResize));
+    }
+
+    effect((onCleanup) => {
       this.step().id;
       const dialog = this.dialogEl()?.nativeElement;
       if (!dialog) {
         return;
       }
+
+      let disposed = false;
       queueMicrotask(() => {
+        if (disposed) return;
         dialog.focus({ preventScroll: true });
+      });
+
+      onCleanup(() => {
+        disposed = true;
+      });
+    });
+
+    effect((onCleanup) => {
+      this.step().id;
+      const fb = this.feedback();
+      this.effectiveViewport();
+      const dialog = this.dialogEl()?.nativeElement;
+      if (!dialog) {
+        return;
+      }
+
+      let disposed = false;
+      const measureDialog = () => {
+        if (disposed) return;
+        const rect = dialog.getBoundingClientRect();
+        if (rect.width > 0 && rect.height > 0) {
+          const content = this.contentEl()?.nativeElement;
+          const overflowH = content
+            ? Math.max(0, content.scrollHeight - content.clientHeight)
+            : 0;
+          const nextW = Math.round(rect.width);
+          const nextH = Math.round(rect.height + overflowH);
+          const prev = this.measuredSize();
+          if (!prev || prev.width !== nextW || prev.height !== nextH) {
+            this.measuredSize.set({ width: nextW, height: nextH });
+          }
+        }
+      };
+
+      const resizeObserver =
+        typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => measureDialog()) : null;
+      resizeObserver?.observe(dialog);
+
+      queueMicrotask(() => {
+        if (disposed) return;
+        measureDialog();
+        const content = this.contentEl()?.nativeElement;
+        if (fb && content && content.scrollHeight > content.clientHeight) {
+          const prefersReducedMotion =
+            this.doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+          if (typeof content.scrollTo === 'function') {
+            content.scrollTo({
+              top: content.scrollHeight,
+              behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            });
+          } else {
+            content.scrollTop = content.scrollHeight;
+          }
+        }
+      });
+
+      onCleanup(() => {
+        disposed = true;
+        resizeObserver?.disconnect();
       });
     });
   }
@@ -158,5 +240,13 @@ export class TourTooltipComponent {
       event.preventDefault();
       this.prevClicked.emit();
     }
+  }
+
+  private readWindowViewport(): ViewportRect {
+    const win = this.doc.defaultView;
+    return {
+      width: win?.innerWidth ?? 1280,
+      height: win?.innerHeight ?? 720,
+    };
   }
 }

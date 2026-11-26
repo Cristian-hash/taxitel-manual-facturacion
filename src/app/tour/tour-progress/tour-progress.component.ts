@@ -13,9 +13,22 @@ export class TourProgressComponent {
   readonly currentStepIndex = input<number>(0);
   readonly totalSteps = input<number>(0);
   readonly outcomes = input<readonly TourStepOutcome[]>([]);
+  readonly maxSelectableIndex = input<number | null>(null);
 
   readonly restartClicked = output<void>();
   readonly stepSelected = output<number>();
+
+  isSegmentDisabled(index: number): boolean {
+    const max = this.maxSelectableIndex();
+    return max !== null && index > max;
+  }
+
+  onSelectSegment(index: number): void {
+    if (this.isSegmentDisabled(index)) {
+      return;
+    }
+    this.stepSelected.emit(index);
+  }
 
   readonly completedCount = computed(
     () => this.outcomes().filter((item) => item === 'completed').length

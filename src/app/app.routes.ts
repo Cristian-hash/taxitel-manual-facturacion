@@ -16,8 +16,8 @@ export const routes: Routes = [
   {
     path: 'capacitacion/:moduleId/paso/:stepIndex',
     loadComponent: () =>
-      import('./features/training/training-placeholder.component').then(
-        (m) => m.TrainingPlaceholderComponent
+      import('./features/training/training-player/training-player.component').then(
+        (m) => m.TrainingPlayerComponent
       ),
   },
   {

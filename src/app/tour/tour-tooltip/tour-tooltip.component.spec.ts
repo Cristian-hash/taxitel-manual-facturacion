@@ -150,7 +150,11 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
 
     const host = fixture.nativeElement as HTMLElement;
     const dialog = host.querySelector('.tour-tooltip') as HTMLElement;
-    expect(dialog.style.maxHeight).toBe('396px');
+    const topPx = Number.parseFloat(dialog.style.top);
+    const maxHeightPx = Number.parseFloat(dialog.style.maxHeight);
+    expect(topPx).toBeGreaterThanOrEqual(12);
+    expect(maxHeightPx).toBeLessThanOrEqual(396);
+    expect(topPx + maxHeightPx).toBeLessThanOrEqual(420 - 12);
     expect(doc.activeElement).toBe(dialog);
 
     // Enter sobre el diálogo en paso EXPLICATIVO avanza
@@ -170,5 +174,118 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
 
     dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
     expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('uses real DOM dimensions when getBoundingClientRect reports rendered size to avoid viewport overflow', async () => {
+    const fixture = TestBed.createComponent(TourTooltipComponent);
+    fixture.componentRef.setInput('step', { ...sampleStep, id: 'step-measured', preferredPlacement: 'bottom' });
+    fixture.componentRef.setInput('viewport', { width: 1024, height: 500 });
+    fixture.componentRef.setInput('targetRect', {
+      left: 300,
+      top: 120,
+      width: 120,
+      height: 40,
+      right: 420,
+      bottom: 160,
+    });
+    fixture.detectChanges();
+
+    const dialog = (fixture.nativeElement as HTMLElement).querySelector('.tour-tooltip') as HTMLElement;
+    vi.spyOn(dialog, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      top: 0,
+      width: 340,
+      height: 360,
+      right: 340,
+      bottom: 360,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    // Fuerza medición del DOM con el nuevo step id
+    fixture.componentRef.setInput('step', { ...sampleStep, id: 'step-measured-2', preferredPlacement: 'bottom' });
+    fixture.detectChanges();
+    await Promise.resolve();
+    fixture.detectChanges();
+
+    const topPx = Number.parseFloat(dialog.style.top);
+    expect(topPx + 360).toBeLessThanOrEqual(500);
+  });
+
+  it('never clamps horizontally onto the hotspot and caps bottom within narrow phone viewports (422x729 and 360x740)', () => {
+    const narrow422 = computeTooltipPosition(
+      { left: 34.69, top: 308.88, width: 99.22, height: 96.83, right: 133.91, bottom: 405.71 },
+      { width: 398, height: 396 },
+      { width: 422, height: 729 },
+      'auto'
+    );
+
+    expect(narrow422.placement).toBe('bottom-sheet');
+    expect(narrow422.isSheet).toBe(true);
+    expect(narrow422.top).toBeGreaterThanOrEqual(417);
+    expect(narrow422.maxHeightPx).toBeGreaterThanOrEqual(160);
+    expect(narrow422.top + (narrow422.maxHeightPx ?? 0)).toBeLessThanOrEqual(729 - 12);
+
+    const narrow360 = computeTooltipPosition(
+      { left: 33.69, top: 322.79, width: 85.34, height: 83.29, right: 119.03, bottom: 406.08 },
+      { width: 336, height: 396 },
+      { width: 360, height: 740 },
+      'auto'
+    );
+
+    expect(narrow360.placement).toBe('bottom-sheet');
+    expect(narrow360.isSheet).toBe(true);
+    expect(narrow360.top).toBeGreaterThan(406.08);
+    expect(narrow360.maxHeightPx).toBeDefined();
+    expect(narrow360.top + (narrow360.maxHeightPx ?? 0)).toBeLessThanOrEqual(740 - 12);
+  });
+
+  it('keeps actions pinned outside scrollable .tooltip-content and respects prefers-reduced-motion on feedback', async () => {
+    const doc = TestBed.inject(DOCUMENT);
+    const win = doc.defaultView;
+    const matchMediaSpy = win
+      ? vi.spyOn(win, 'matchMedia').mockReturnValue({
+        matches: true,
+        media: '(prefers-reduced-motion: reduce)',
+        onchange: null,
+        addListener: vi.fn(),
+        removeListener: vi.fn(),
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+        dispatchEvent: vi.fn(),
+      } as unknown as MediaQueryList)
+      : null;
+
+    const fixture = TestBed.createComponent(TourTooltipComponent);
+    fixture.componentRef.setInput('step', sampleStep);
+    fixture.componentRef.setInput('canGoNext', true);
+    fixture.componentRef.setInput('viewport', { width: 360, height: 740 });
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const content = host.querySelector('.tooltip-content') as HTMLElement;
+    const actions = host.querySelector('.tooltip-actions') as HTMLElement;
+    const nextBtn = host.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
+
+    expect(content).toBeTruthy();
+    expect(actions).toBeTruthy();
+    expect(content.contains(nextBtn)).toBe(false);
+
+    Object.defineProperty(content, 'scrollHeight', { value: 320, configurable: true });
+    Object.defineProperty(content, 'clientHeight', { value: 180, configurable: true });
+    const scrollToSpy = vi.fn();
+    content.scrollTo = scrollToSpy;
+
+    fixture.componentRef.setInput('feedback', {
+      kind: 'success',
+      message: '¡Correcto! Muy bien.',
+      timestamp: 2,
+    });
+    fixture.detectChanges();
+    await Promise.resolve();
+
+    expect(scrollToSpy).toHaveBeenCalledWith({ top: 320, behavior: 'auto' });
+    matchMediaSpy?.mockRestore();
   });
 });

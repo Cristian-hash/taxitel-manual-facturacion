@@ -32,8 +32,9 @@
         type="button"
         class="segment-item"
         [attr.data-state]="seg.state"
+        [disabled]="isSegmentDisabled(seg.index)"
         [attr.aria-label]="'Ir al paso ' + (seg.index + 1)"
-        (click)="stepSelected.emit(seg.index)"
+        (click)="onSelectSegment(seg.index)"
       ></button>
     }
   </div>

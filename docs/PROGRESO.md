@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 9 — Fase 2 `T2.2`–`T2.4` completada bajo `CA-01` / `DA-26` Opción B; pendiente aprobación de **Puerta `P2`**)
+> **Última actualización:** 2026-11-26 (Ejecución 10 — Inspección visual manual de las 61 imágenes aprobada y cierre documental de **Puerta `P2`**)
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 2 completada (`T2.1`–`T2.4`, pendiente aprobación de Puerta `P2`)** |
-| **Sub-fase** | Extracción determinista (`61` maestras intactas), anonimización determinista + optimización WebP (`61/61` WebP con `0 needs-review`), hoja de revisión HTML, validador `validate-content.mjs` + suite negativa en verde y auditoría visual completa |
+| **Fase actual** | **Fase 2 cerrada (`T2.1`–`T2.4`) — Puerta `P2` aprobada el 2026-11-26** |
+| **Sub-fase** | Inspección visual manual satisfactoria de las `61/61` imágenes (`39` ANONIMIZADAS OK, `22` LIMPIAS OK, `0` observaciones); lista para autorización de **Fase 3 (`T3.1`–`T3.4`)** |
 | **Versión de arquitectura vigente** | **`v2.3` + Enmienda `CA-01`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | ⏸️ **EN PAUSA EN PUERTA `P2` — Fase 3 (`T3.1`–`T3.4`) no iniciada** |
+| **Estado del proyecto** | ✅ **PUERTA `P2` APROBADA — En espera de autorización para iniciar Fase 3 (`T3.1`–`T3.4`)** |
 | **Estado de aprobación** | ✅ **`DA-32` y `DA-26` (Opción B) autorizadas** (`useAnonymizedNamesInSimulator = true`, `content-source/` y `.webp` excluidos de Git; `Cloudflare Access / DA-03` sigue obligatorio antes de publicar) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -43,7 +43,7 @@ Se distingue rigurosamente entre el análisis/extracción experimental realizado
 | **2. Extracción experimental y detección de duplicados por hash** | ✅ **Completado en espacio temporal (72/72 objetos PNG)** | `brain/.../scratch/extract_test/` (72 PNG) y `embedded_images_index.json` (60 hashes únicos, 12 duplicados, 0 trazados vectoriales rojos) | Cerrado (demostró viabilidad al 100 %) |
 | **3. Extracción determinista de maestras PNG y recortes (`content-source/`)** | ✅ **Completado (`T2.2`)** | `61` maestras PNG intactas en `content-source/parte1..4/masters/` + `content-source/manifest.json` (`SHA-256: 4CB223AC…601B` en doble corrida), `12` duplicados, `4` omitidos/parche (excluidos de Git) | Cerrado (`T2.2`) |
 | **4. Anonimización determinista y optimización a WebP (`public/content/`)** | ✅ **Completado (`T2.3`)** | `61/61` WebP derivadas (`< 200 KB`; compuestas `< 300 KB`) en `public/content/parte1..4/img/*.webp` (`22` limpias + `39` anonimizadas por `anonymization.rules.mjs`, `0 needs-review`, excluidas de Git) | Cerrado (`T2.3`) |
-| **5. Hoja HTML y auditoría visual de derivadas (`content-source/review/`)** | ✅ **Completado (`T2.3`)** | `content-source/review/index.html`, `61` grillas en `review/grids/` y `39` comparativas en `review/derived-png/` inspeccionadas visualmente (0 fugas) | Revisión / aprobación del Responsable Técnico (`P2`) |
+| **5. Hoja HTML e inspección visual humana (`content-source/review/`)** | ✅ **Aprobada por el Responsable Técnico (`2026-11-26`, 0 observaciones)** | `content-source/review/index.html` interactivo (`61/61`: `39` ANONIMIZADAS OK + `22` LIMPIAS OK), `61` grillas y `39` comparativas derivadas | Cerrado (**Puerta `P2` aprobada**) |
 | **6. Asociación de imágenes y coordenadas `rect` en `module.json`** | ⚠️ **Diseñada y validador listo (`T2.4`); JSON de pasos pendientes** | Validador `validate-content.mjs` operativo (`npm run validate:content`); archivos `public/content/parte1..4/module.json` pendientes | **Fases 4 y 5 (`T4.2`, `T4.3`, `T5.1`, `T5.2`)** |
 
 ---
@@ -146,6 +146,16 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **`T2.4` (`validate-content.mjs`, `validate-content.test.mjs` y scripts):** implementado validador integral de catálogo, hashes SHA-256 de maestras/WebP, dimensiones reales vía `sharp().metadata()`, cobertura de `anonymization.rules.mjs`, rangos `rect` `[0,100]` y reglas `RN-01`..`RN-60`, más `5/5` pruebas positivas y negativas con `node:test`. Agregado script `"validate:content"` en `package.json` raíz y scripts en `tools/pdf-extract/package.json`.
 - [x] **Verificación final y auditoría de seguridad:** `verify.mjs --all` (`4/4` PDF / `61/61` manifiesto), `npm run validate:content`, `npm --prefix tools/pdf-extract run test:validate` (`5/5`), `npm --prefix tools/pdf-extract test` (`check-tools OK`), `npx ng test --watch=false` (`8` archivos / `23` tests en verde), `npm run build` (`267.02 kB` inicial + `4` chunks lazy), `git ls-files '*.pdf'`, `'content-source/*'`, `'public/content/parte*'` todos en `0`, `dist/` con `0` archivos `content-source/`, `0` menciones de `mupdf`, `61` WebP anonimizadas en `dist/` y `ARQUITECTURA_BASE_v1.1.md` con SHA-256 `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56` intacto.
 
+### Ejecución 10 — 2026-11-26 — Inspección visual manual de las 61 imágenes y cierre documental de Puerta `P2`
+- [x] **Inspección visual manual satisfactoria (`61/61`):** el Responsable Técnico completó la revisión visual en la galería interactiva [`content-source/review/index.html`](../content-source/review/index.html) confirmando **`39` imágenes `ANONIMIZADAS` visualmente correctas**, **`22` imágenes `LIMPIAS` visualmente correctas** y **`0` observaciones visuales pendientes**.
+- [x] **Re-verificación integral de cierre `P2`:**
+  - `node tools/pdf-extract/verify.mjs --all`: **`4/4` PDF verificados** (`51` páginas, `3 330 117` bytes) y **`61` entradas de `manifest.json` verificadas** (maestras PNG y WebP derivadas con hashes esperados intactos).
+  - `npm run validate:content`: **`4` módulos catalogados \| `61` maestras intactas \| `61` WebP verificadas (`0 needs-review`) \| `0` `module.json` validados** (`0` imágenes faltantes, `0` errores).
+  - `npx ng test --watch=false`: **`8` archivos / `23` tests** Angular en verde.
+  - `npm run build`: compilación limpia (`267.02 kB` inicial + `4` chunks *lazy*).
+  - **Integridad Git y respaldo histórico:** `git status --short` limpio (`0` pendientes antes del cierre documental), `git remote -v` vacío, `git ls-files '*.pdf'` = `0`, `git ls-files 'content-source/*'` = `0`, `git ls-files 'public/content/parte*'` = `0` y SHA-256 de `docs/historial/ARQUITECTURA_BASE_v1.1.md` intacto (`3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`).
+- [x] **Cierre oficial de `Puerta P2`:** Fase 2 aceptada el `2026-11-26`; **Fase 3 no iniciada** en espera de autorización expresa del Responsable Técnico.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -153,7 +163,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **Autorización de implementación local (`DA-32`)** — *Aprobada por el Responsable Técnico el 2026-11-25 (`DA-08` no bloqueante con exclusión local en `.gitignore`)*.
 - [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **✅ Puerta `P0` aprobada el 2026-11-26.**
 - [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded (`4e005a7`). **✅ Puerta `P1` aprobada el 2026-11-26.**
-- [x] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Pipeline completo en `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `anonymization.rules.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) con `61` maestras PNG intactas en `content-source/`, `61` WebP derivadas anonimizadas (`0 needs-review`) y `review/index.html`. **⏸️ Pendiente de aprobación de Puerta `P2`.**
+- [x] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Pipeline completo en `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `anonymization.rules.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) con `61` maestras PNG intactas en `content-source/`, `61` WebP derivadas anonimizadas (`0 needs-review`), `review/index.html` e inspección visual manual `61/61`. **✅ Puerta `P2` aprobada el 2026-11-26.**
 - [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
 - [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
 - [ ] **Fase 5 (`T5.1`–`T5.3`, Puerta `P5`):** Carga completa de `parte3/module.json` (5 procedimientos, 12 pasos) y `parte4/module.json` (3 procedimientos, 6 pasos) y verificación integral de los 19 procedimientos y 41 pasos.
@@ -186,5 +196,5 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Revisión visual y aprobación de la Puerta `P2` por el Responsable Técnico:** revisar [`content-source/review/index.html`](../content-source/review/index.html) y las evidencias de `T2.1`–`T2.4` para aprobar la **Puerta `P2`**.
-2. **Ejecución de Fase 3 (`T3.1`–`T3.4`, tras aprobación de `P2`):** implementar el motor visual `src/app/engine/` (`HighlightOverlayComponent`, `InteractiveHotspotComponent`, `ZoomPanViewerComponent`) y el motor reutilizable *Interactive Product Tour* (`src/app/tour/`).
+1. **Autorización de Fase 3 por el Responsable Técnico:** con **Puerta `P2` cerrada y aprobada el 2026-11-26**, autorizar formalmente el inicio de la **Fase 3 (`T3.1`–`T3.4`)**.
+2. **Ejecución de Fase 3 (`T3.1`–`T3.4`, tras autorización):** implementar el motor visual `src/app/engine/` (`HighlightOverlayComponent`, `InteractiveHotspotComponent`, `ZoomPanViewerComponent`) y el motor reutilizable *Interactive Product Tour* (`src/app/tour/`).

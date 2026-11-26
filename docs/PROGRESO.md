@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-25 (Ejecución 6 — Auditoría documental v2.3 y Fase 0 completada hasta Puerta `P0`)
+> **Última actualización:** 2026-11-26 (Revisión final de documentación y seguridad pre-`P0` — Fase 0 en espera de aprobación)
 
 ---
 
@@ -12,7 +12,7 @@
 | **Sub-fase** | Auditoría documental pre-implementación (`v2.3`) + Tareas `T0.1` a `T0.4` completadas en local |
 | **Versión de arquitectura vigente** | **`v2.3`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | 🚧 **PUERTA `P0` ALCANZADA — Entorno Angular `22.3.0` y `tools/pdf-extract/` verificados en local** |
+| **Estado del proyecto** | 🚧 **PUERTA `P0` PENDIENTE DE APROBACIÓN — Entorno Angular `22.3.0` y `tools/pdf-extract/` verificados en local (Fase 1 no iniciada)** |
 | **Estado de aprobación** | ✅ **`DA-32` autorizada para implementación local por fases** (despliegue externo y publicación continúan bloqueados por `DA-03` y `DA-26`; `DA-08` mantiene PDFs locales excluidos en `.gitignore`) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -117,9 +117,14 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 ### Ejecución 6 — 2026-11-25 — Auditoría documental `v2.3` y Fase 0 hasta Puerta `P0` (Gemini 4 Neon + Gemini 4 Hydrogen)
 - [x] **Auditoría documental pre-implementación (`v2.3`, `C-27`):** corregido el conteo global de `30` a **34 tareas** (`T0.1`–`T8.4`), reparadas 4 referencias cruzadas rotas (`§3.2`, `§10.2`, `§2.2.3–§2.2.4`), eliminado el espacio inicial en `'SIMULATE_EXTERNAL_SHORTCUT'` (`§10.2`), registrada la autorización `DA-32` (`27 + 3 + 1 + 1 = 32`) y aclarado que `DA-08` no bloquea la Fase 0.
 - [x] **`T0.1` (Entorno base):** verificados `Node v24.17.0`, `npm 11.13.0`, `Git 2.55.0.windows.3` y `ng` global `22.1.2` (evitando reinstalación global innecesaria al usar `@angular/cli@22.3.0` local).
-- [x] **`T0.2` (Limpieza de raíz y aislamiento `tools/pdf-extract/`):** eliminados `package.json`, `package-lock.json`, `node_modules/` de la raíz y `docs/scratch/extract-pdf.js`; movidos `extract-pdf.mjs` y `render-pages.mjs` a `tools/pdf-extract/`; desrastreó `docs/scratch/` en Git conservando las referencias locales; instalados `mupdf ^1.28.6` y `sharp ^0.35.5` en `tools/pdf-extract/` con `npm --prefix tools/pdf-extract test` (`check-tools.mjs`) en verde.
+- [x] **`T0.2` (Limpieza de raíz y aislamiento `tools/pdf-extract/`):** eliminados `package.json`, `package-lock.json`, `node_modules/` de la raíz y `docs/scratch/extract-pdf.js`; movidos `extract-pdf.mjs` y `render-pages.mjs` a `tools/pdf-extract/`; desrastreada la carpeta `docs/scratch/` en Git conservando las referencias locales; instalados `mupdf ^1.28.6` y `sharp ^0.35.5` en `tools/pdf-extract/` con `npm --prefix tools/pdf-extract test` (`check-tools.mjs`) en verde.
 - [x] **`T0.3` (Proyecto Angular `22.3.0` Zoneless + SCSS + Vitest):** generado el proyecto base con `@angular/cli@22.3.0` (`--style=scss --ssr=false --routing --zoneless --test-runner=vitest --file-name-style-guide=2016`), fijados `@angular/*` en `~22.3.0`, `typescript` en `~6.0.0` (`6.0.3` instalada), `rxjs` en `~7.8.2` (`7.8.2` instalada), `vitest` `^5.0.0` (`5.1.2` instalada), `"strict": true` en `tsconfig.json`, `<meta name="robots" content="noindex, nofollow, noarchive">` en `src/index.html` y `public/robots.txt`. Verificados `npm run build` (`dist/taxitel-capacitacion/browser/` con `0` coincidencias de `mupdf`) y `npx ng test --watch=false` (`1` archivo, `2` tests en verde).
-- [x] **`T0.4` (Git local, `wrangler.jsonc`, `README.md` y sincronización):** `.gitignore` actualizado con exclusiones de seguridad (`docs/scratch/`, `content-source/pdf/`, `tools/pdf-extract/node_modules/`), `wrangler.jsonc` creado según `§15.3`, `README.md` actualizado y commit local realizado en `main` sin `git push` ni despliegue.
+- [x] **`T0.4` (Git local, `wrangler.jsonc`, `README.md` y sincronización):** `.gitignore` actualizado con exclusiones de seguridad (`docs/scratch/`, `content-source/pdf/`, `content-source/pdf/*.pdf`, `tools/pdf-extract/node_modules/`), `wrangler.jsonc` creado según `§15.3`, `README.md` creado y commit local `37b4353` registrado en `main` sin `git push` ni despliegue.
+
+### Revisión final pre-`P0` — 2026-11-26 — Documentación y seguridad Git (Gemini 4 Neon + Gemini 4 Hydrogen)
+- [x] **Normalización de `README.md`:** reescrito exclusivamente con información permanente del proyecto (descripción, tecnologías, requisitos, instalación, comandos, enlaces documentales y advertencias de privacidad/licencias), formato Markdown limpio y sin informe transitorio de Fase 0.
+- [x] **Auditoría de seguridad del commit inicial `df1d50d`:** inspeccionado `git ls-tree df1d50d` y las 13 imágenes `docs/scratch/parte1_pages/page_01.png` a `page_13.png` (idénticas bit a bit a los blobs en `df1d50d`). Confirmado que los 4 PDF originales nunca estuvieron en Git y que las 13 imágenes de PARTE 1 **no contienen datos personales directos** (nombres de personas, teléfonos o placas), aunque sí muestran el escritorio Android real del dispositivo (`page_02.png`), solicitudes con direcciones/tarifas (`page_06.png`) y mensajes operativos reales de la central (`page_11.png`). Documentadas las opciones de limpieza de historial (`git checkout --orphan` o `git-filter-repo`) antes de configurar un remoto, sin ejecutar ninguna reescritura destructiva.
+- [x] **Verificación de alcance pre-`P0`:** re-ejecutados `npm run build`, `npx ng test --watch=false`, `npm --prefix tools/pdf-extract test` y `git status`, confirmando que **Puerta `P0` sigue pendiente de aprobación** y **Fase 1 (`T1.1`–`T1.4`) no ha comenzado**.
 
 ---
 
@@ -147,7 +152,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
 | `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fase 0 (`T0.3`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless y SCSS |
 | `src/` y `public/robots.txt` | ✅ **Fase 0 (`T0.3`)** | Esqueleto base compilando y testeando en verde, con `<meta name="robots" content="noindex, nofollow, noarchive">` y `Disallow: /` |
-| `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación inicial |
+| `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación permanente |
 | `tools/pdf-extract/` | ✅ **Fase 0 (`T0.2`)** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
 | `docs/scratch/parte1_texto.txt` y `parte1_pages/` | ⚠️ **Temporal local (ignorado en Git)** | Recursos locales de análisis de PARTE 1 excluidos mediante `.gitignore` |
 

@@ -1,26 +1,60 @@
 # Taxitel — Aplicativo Web de Capacitación para Conductores
 
-Aplicación web SPA (Angular `22.3.0`, Zoneless, SCSS y Vitest) diseñada para capacitar a los conductores de **Taxitel** en el uso operativo de la aplicación móvil mediante dos modos complementarios:
+Aplicación web SPA diseñada para capacitar a los conductores de **Taxitel** en el uso operativo de la aplicación móvil mediante instrucciones visuales e interactivas y un simulador de práctica sin conexión a servicios reales.
 
-- **Modo Capacitación:** recorrido paso a paso sobre las capturas originales de los cuatro manuales PDF (`4` módulos, `19` procedimientos, `41` pasos).
-- **Modo Exploración (Simulador H-E2):** interfaz móvil reconstruida en Angular/SCSS gobernada por una máquina de estados discreta (`31` estados y `70` transiciones), misiones guiadas e indicador explícito de comportamientos inferidos o pendientes de validación.
+## Descripción
 
-## Documentación de arquitectura y progreso
+El aplicativo integra dos modos complementarios sobre un motor unificado de recorridos guiados:
 
-- Arquitectura vigente (`v2.3`): [`docs/ARQUITECTURA_BASE.md`](docs/ARQUITECTURA_BASE.md)
-- Seguimiento por fases y puertas: [`docs/PROGRESO.md`](docs/PROGRESO.md)
-- Respaldo histórico (`v1.1`): [`docs/historial/ARQUITECTURA_BASE_v1.1.md`](docs/historial/ARQUITECTURA_BASE_v1.1.md)
+- **Modo Capacitación:** recorrido paso a paso sobre las capturas originales de los cuatro manuales PDF (`4` módulos, `19` procedimientos y `41` pasos), con resaltados visuales conscientes de marcas incrustadas y hotspots interactivos.
+- **Modo Exploración (Simulador H-E2):** interfaz móvil reconstruida en Angular y SCSS con soporte de Modo Claro y Modo Nocturno, gobernada por una máquina de estados discreta (`31` estados en `5` familias y `70` transiciones), `4` misiones guiadas e indicadores explícitos de comportamientos inferidos o pendientes de validación.
 
-## Comandos locales
+## Tecnologías
 
-- Servidor de desarrollo: `npm start`
-- Build de producción (`dist/taxitel-capacitacion/browser`): `npm run build`
-- Pruebas unitarias (Vitest vía `@angular/build:unit-test`): `npx ng test --watch=false`
-- Verificación aislada de herramientas PDF (`tools/pdf-extract/`): `npm --prefix tools/pdf-extract test`
+- **Frontend:** Angular `~22.3.0` (Zoneless, Standalone Components, Angular Signals, SPA sin SSR)
+- **Lenguaje y estilos:** TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, SCSS nativo sin librerías externas de UI
+- **Pruebas unitarias:** Vitest `^5.0.0` mediante `@angular/build:unit-test` y `jsdom`
+- **Despliegue estático objetivo:** Cloudflare Workers Static Assets (`wrangler.jsonc`)
+- **Pipeline local de recursos PDF (aislado en `tools/pdf-extract/`):** `mupdf` (`^1.28.6`) y `sharp` (`^0.35.5`)
 
-## Gobernanza, privacidad y despliegue
+## Requisitos
 
-- **`DA-32` (Implementación local por fases):** autorizada para ejecución local deteniéndose en cada Puerta de Validación (`P0` a `P8`).
-- **`DA-03` (Control de acceso obligatorio antes de publicar):** todo despliegue externo permanece **bloqueado** hasta la autorización del Responsable Técnico. Antes de compartir cualquier URL externa con las capturas originales no anonimizadas es obligatorio proteger el sitio con **Cloudflare Access (Zero Trust)** o autenticación equivalente (`robots.txt` y `meta noindex` son solo medidas anti-indexación complementarias).
-- **`DA-08` (Fuentes PDF):** los cuatro PDF originales permanecen locales y excluidos de Git en `.gitignore` (`content-source/pdf/`).
-- **`DA-26` (Datos personales):** las capturas originales contienen datos reales; el simulador soportará el flag `useAnonymizedNamesInSimulator` según la política definida por el Responsable Técnico.
+- **Node.js:** `>= 24.15.0` (probado con `v24.17.0`)
+- **npm:** `>= 8.0.0` (probado con `11.13.0`)
+- **Git:** `2.x` (probado con `2.55.0`)
+
+## Instalación
+
+Instalar las dependencias de la aplicación Angular en la raíz del proyecto:
+
+```bash
+npm install
+```
+
+Instalar de forma independiente las dependencias del pipeline local de extracción PDF:
+
+```bash
+npm --prefix tools/pdf-extract install
+```
+
+## Comandos
+
+| Comando | Propósito |
+|---|---|
+| `npm start` | Inicia el servidor local de desarrollo de Angular |
+| `npm run build` | Compila la aplicación de producción en `dist/taxitel-capacitacion/browser` |
+| `npx ng test --watch=false` | Ejecuta las pruebas unitarias con Vitest en una sola pasada |
+| `npm --prefix tools/pdf-extract test` | Verifica la carga aislada de `mupdf` y `sharp` |
+
+## Documentación
+
+- **Arquitectura base vigente (`v2.3`):** [docs/ARQUITECTURA_BASE.md](docs/ARQUITECTURA_BASE.md)
+- **Seguimiento de ejecución y puertas:** [docs/PROGRESO.md](docs/PROGRESO.md)
+- **Respaldo histórico de arquitectura (`v1.1`):** [docs/historial/ARQUITECTURA_BASE_v1.1.md](docs/historial/ARQUITECTURA_BASE_v1.1.md)
+
+## Privacidad y seguridad
+
+- **Control de acceso obligatorio antes de publicar (`DA-03`):** cualquier despliegue externo requiere autorización expresa del Responsable Técnico y protección mediante **Cloudflare Access (Zero Trust)** o autenticación equivalente antes de compartir URLs que sirvan las capturas originales no anonimizadas. Las directivas `public/robots.txt` (`Disallow: /`) y `<meta name="robots" content="noindex, nofollow, noarchive">` en `src/index.html` son únicamente medidas anti-indexación complementarias y no sustituyen el control de acceso.
+- **Fuentes PDF fuera de Git (`DA-08`):** los manuales PDF originales (`content-source/pdf/*.pdf`) y el directorio de trabajo temporal (`docs/scratch/`) permanecen excluidos del repositorio mediante `.gitignore`.
+- **Datos personales en capturas y simulador (`DA-26`):** las capturas originales del Modo Capacitación contienen información real de los manuales; el simulador soporta el indicador `useAnonymizedNamesInSimulator` según la política autorizada por el Responsable Técnico.
+- **Aislamiento de licencia `AGPL-3.0-or-later` (`DA-22`):** `mupdf` está restringido exclusivamente a `tools/pdf-extract/` y nunca debe agregarse al `package.json` raíz ni incluirse en el bundle de producción (`dist/`).

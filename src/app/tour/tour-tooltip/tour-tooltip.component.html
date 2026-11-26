@@ -1,0 +1,78 @@
+<section
+  class="tour-tooltip"
+  [class.is-sheet]="position().isSheet"
+  role="dialog"
+  aria-modal="false"
+  [attr.aria-labelledby]="'tour-step-title-' + step().id"
+  [attr.data-placement]="position().placement"
+  [style.left.px]="position().left"
+  [style.top.px]="position().top"
+  [style.max-width.px]="tooltipSize().width"
+  tabindex="-1"
+>
+  <header class="tooltip-head">
+    <span class="modality-pill" [attr.data-modality]="step().modality">{{ modalityLabel() }}</span>
+    <span class="step-counter">Paso {{ stepIndex() + 1 }} de {{ totalSteps() }}</span>
+    <button
+      type="button"
+      class="close-btn"
+      aria-label="Cerrar recorrido"
+      (click)="closeClicked.emit()"
+    >
+      ✕
+    </button>
+  </header>
+
+  <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
+  <p class="tooltip-body">{{ step().body }}</p>
+
+  @if (step().tips.length > 0) {
+    <ul class="tooltip-tips">
+      @for (tip of step().tips; track tip) {
+        <li>{{ tip }}</li>
+      }
+    </ul>
+  }
+
+  @if (feedback(); as fb) {
+    <div
+      class="tooltip-feedback"
+      [attr.data-kind]="fb.kind"
+      role="status"
+      aria-live="assertive"
+    >
+      {{ fb.message }}
+    </div>
+  }
+
+  <p class="tooltip-source">
+    Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
+  </p>
+
+  <footer class="tooltip-actions">
+    <button
+      type="button"
+      class="btn-secondary"
+      [disabled]="!canGoPrev()"
+      (click)="prevClicked.emit()"
+    >
+      Anterior
+    </button>
+
+    <div class="actions-right">
+      @if (canSkip()) {
+        <button type="button" class="btn-ghost" (click)="skipClicked.emit()">
+          Omitir práctica
+        </button>
+      }
+      <button
+        type="button"
+        class="btn-primary"
+        [disabled]="!canGoNext()"
+        (click)="nextClicked.emit()"
+      >
+        {{ isLastStep() ? 'Finalizar' : 'Siguiente' }}
+      </button>
+    </div>
+  </footer>
+</section>

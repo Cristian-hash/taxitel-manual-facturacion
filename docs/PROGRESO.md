@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 10 — Inspección visual manual de las 61 imágenes aprobada y cierre documental de **Puerta `P2`**)
+> **Última actualización:** 2026-11-26 (Ejecución 11 — Fase 3 `T3.1`–`T3.4` completada: motor visual `engine/` y motor *Interactive Product Tour* `tour/`; pendiente aprobación de **Puerta `P3`**)
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 2 cerrada (`T2.1`–`T2.4`) — Puerta `P2` aprobada el 2026-11-26** |
-| **Sub-fase** | Inspección visual manual satisfactoria de las `61/61` imágenes (`39` ANONIMIZADAS OK, `22` LIMPIAS OK, `0` observaciones); lista para autorización de **Fase 3 (`T3.1`–`T3.4`)** |
+| **Fase actual** | **Fase 3 completada (`T3.1`–`T3.4`) — Pendiente aprobación de Puerta `P3`** |
+| **Sub-fase** | Motor visual compartido `src/app/engine/` (`PhoneFrame`, `ScreenCapture`, `HighlightOverlay`, `HotspotLayer`) y motor reutilizable *Interactive Product Tour* `src/app/tour/` (`TourTargetResolverService`, `TourActionHandlerService`, `TourEngineService`, `TourOverlay`, `TourTooltip`, `TourProgress`) verificados con `18` archivos / `41` tests en verde |
 | **Versión de arquitectura vigente** | **`v2.3` + Enmienda `CA-01`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | ✅ **PUERTA `P2` APROBADA — En espera de autorización para iniciar Fase 3 (`T3.1`–`T3.4`)** |
+| **Estado del proyecto** | ⏸️ **EN PAUSA EN PUERTA `P3` — Fase 4 (`T4.1`–`T4.3`) no iniciada** |
 | **Estado de aprobación** | ✅ **`DA-32` y `DA-26` (Opción B) autorizadas** (`useAnonymizedNamesInSimulator = true`, `content-source/` y `.webp` excluidos de Git; `Cloudflare Access / DA-03` sigue obligatorio antes de publicar) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -156,6 +156,14 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
   - **Integridad Git y respaldo histórico:** `git status --short` limpio (`0` pendientes antes del cierre documental), `git remote -v` vacío, `git ls-files '*.pdf'` = `0`, `git ls-files 'content-source/*'` = `0`, `git ls-files 'public/content/parte*'` = `0` y SHA-256 de `docs/historial/ARQUITECTURA_BASE_v1.1.md` intacto (`3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`).
 - [x] **Cierre oficial de `Puerta P2`:** Fase 2 aceptada el `2026-11-26`; **Fase 3 no iniciada** en espera de autorización expresa del Responsable Técnico.
 
+### Ejecución 11 — 2026-11-26 — Implementación de Fase 3 (`T3.1`–`T3.4`) hasta Puerta `P3`
+- [x] **Autorización de Fase 3:** el Responsable Técnico autorizó iniciar `T3.1`–`T3.4` tras el cierre formal de Puerta `P2`.
+- [x] **`T3.1` (`src/app/engine/`):** implementados `rect.utils.ts`, `PhoneFrameComponent` (temas `light`/`dark`), `HighlightOverlayComponent` (regla `DA-06`: `box`/`arrow` → `pulse-halo` cuando `annotationsBaked === true`), `HotspotLayerComponent` (botones accesibles con teclado/ARIA) y `ScreenCaptureComponent` (límite `1.3×` de `DA-24` y `data-capture-id`), más 4 suites de pruebas (`6` tests nuevos). Validación tras `T3.1`: `12` archivos / `29` tests en verde y `npm run build` OK.
+- [x] **`T3.2` (`TourTargetResolverService` y `TourActionHandlerService`):** implementados `tour.types.ts`, `TourTargetResolverService` (soporte `capture-rect`, `dom-selector`, `stage-center`, `ResizeObserver`, `scrollIntoView` respetando `prefers-reduced-motion` y limpieza de listeners) y `TourActionHandlerService` (validación práctica `targetId`/`actionType` y evaluación segura de rutas anidadas y los 5 operadores `eq`, `neq`, `gt`, `gte`, `contains`). Validación tras `T3.2`: `14` archivos / `34` tests en verde y `npm run build` OK.
+- [x] **`T3.3` (`TourEngineService`):** implementada la máquina de estados del recorrido (`idle`/`running`/`paused`/`completed`), Signals reactivos, `stepChanged$`, bloqueo/desbloqueo de pasos `EXPLICATIVO`/`PRACTICO`/`CONDICIONAL`, conteo de errores, omisión (`allowSkip`) y reinicio. Validación tras `T3.3`: `15` archivos / `36` tests en verde y `npm run build` OK.
+- [x] **`T3.4` (`TourOverlayComponent`, `TourTooltipComponent`, `TourProgressComponent`):** implementados `tooltip-position.ts` (4 direcciones, colisión/flip y fallback *bottom/top sheet* móvil), máscara SVG *spotlight* con escudos exteriores en `TourOverlayComponent`, diálogo accesible con teclado y cita de fuente en `TourTooltipComponent`, barra segmentada en `TourProgressComponent` y barril `src/app/tour/index.ts`.
+- [x] **Verificación integral de cierre `P3`:** `npx ng test --watch=false` (`18` archivos / `41` tests en verde), `npm run build` (`267.02 kB` inicial + `4` chunks *lazy*), `node tools/pdf-extract/verify.mjs --all` (`4/4` PDF, `61` entradas intactas), `npm run validate:content` (`61` maestras / `61` WebP con `0 needs-review`), `0` importaciones de `features/` y `0` usos de `any` en `src/app/engine/` y `src/app/tour/`, `0` archivos PDF/PNG/WebP en Git y respaldo `v1.1` intacto.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -164,7 +172,7 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **✅ Puerta `P0` aprobada el 2026-11-26.**
 - [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded (`4e005a7`). **✅ Puerta `P1` aprobada el 2026-11-26.**
 - [x] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Pipeline completo en `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `anonymization.rules.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) con `61` maestras PNG intactas en `content-source/`, `61` WebP derivadas anonimizadas (`0 needs-review`), `review/index.html` e inspección visual manual `61/61`. **✅ Puerta `P2` aprobada el 2026-11-26.**
-- [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
+- [x] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Motor visual `src/app/engine/` y motor reutilizable *Interactive Product Tour* `src/app/tour/` implementados y verificados (`18` archivos / `41` tests en verde). **⏸️ Pendiente de aprobación de Puerta `P3`.**
 - [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
 - [ ] **Fase 5 (`T5.1`–`T5.3`, Puerta `P5`):** Carga completa de `parte3/module.json` (5 procedimientos, 12 pasos) y `parte4/module.json` (3 procedimientos, 6 pasos) y verificación integral de los 19 procedimientos y 41 pasos.
 - [ ] **Fase 6 (`T6.1`–`T6.3`, Puerta `P6`):** Implementación de `seed-data.json`, `SimulationRules`, `StateMachine` pura (31 estados `S01`–`S31` en 5 familias y 70 transiciones `TR-01`–`TR-70`) y `SimulationEngineService`.
@@ -184,6 +192,8 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fases 0–2 (`T0.3`, `T2.4`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless, SCSS y script `validate:content` |
 | `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |
 | `src/app/core/` (`models/` y `services/`) | ✅ **Fase 1 (`T1.1`–`T1.3`)** | 16 contratos TypeScript sin `any`, `ContentService` con caché y `ProgressService` + `LocalStorageProgressStore` |
+| `src/app/engine/` (`T3.1`) | ✅ **Fase 3 (`T3.1`)** | `PhoneFrameComponent`, `ScreenCaptureComponent` (`1.3×`), `HighlightOverlayComponent` (`DA-06`), `HotspotLayerComponent` y `rect.utils.ts` |
+| `src/app/tour/` (`T3.2`–`T3.4`) | ✅ **Fase 3 (`T3.2`–`T3.4`)** | `TourTargetResolverService`, `TourActionHandlerService`, `TourEngineService`, `TourOverlayComponent`, `TourTooltipComponent` (`tooltip-position.ts`) y `TourProgressComponent` |
 | `src/app/layout/shell/`, `features/` y `app.routes.ts` | ✅ **Fase 1 (`T1.4`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, placeholders de ruta y enrutado *lazy-loaded* |
 | `public/content/modules.json` y `public/robots.txt` | ✅ **Fase 0–1 (`T0.3`, `T1.2`)** | Índice base de los 4 módulos (`19` procedimientos, `41` pasos) y directiva anti-indexación `Disallow: /` |
 | `public/content/parte1..4/img/*.webp` | ✅ **Fase 2 (`T2.3`, ign. en Git)** | `61` imágenes `.webp` derivadas anonimizadas y optimizadas para runtime local |
@@ -196,5 +206,5 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Autorización de Fase 3 por el Responsable Técnico:** con **Puerta `P2` cerrada y aprobada el 2026-11-26**, autorizar formalmente el inicio de la **Fase 3 (`T3.1`–`T3.4`)**.
-2. **Ejecución de Fase 3 (`T3.1`–`T3.4`, tras autorización):** implementar el motor visual `src/app/engine/` (`HighlightOverlayComponent`, `InteractiveHotspotComponent`, `ZoomPanViewerComponent`) y el motor reutilizable *Interactive Product Tour* (`src/app/tour/`).
+1. **Aprobación de la Puerta `P3` por el Responsable Técnico:** revisar los resultados de Fase 3 (`src/app/engine/`, `src/app/tour/`, `18` archivos / `41` tests en verde) y autorizar el inicio de la **Fase 4 (`T4.1`–`T4.3`)**.
+2. **Ejecución de Fase 4 (`T4.1`–`T4.3`, tras aprobación de `P3`):** implementar `TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent` y los contenidos JSON completos de `parte1/module.json` (`12` pasos) y `parte2/module.json` (`11` pasos).

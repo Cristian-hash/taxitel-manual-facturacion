@@ -1,0 +1,86 @@
+@use '../../../styles/mixins' as mixins;
+
+.progress-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--tx-bg-surface);
+  border: 1px solid var(--tx-border);
+  border-radius: var(--tx-radius-md);
+}
+
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.progress-title {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.progress-counter {
+  font-size: 0.8rem;
+  color: var(--tx-text-secondary);
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--tx-text-secondary);
+}
+
+.restart-btn {
+  border: 1px solid var(--tx-border);
+  background: var(--tx-bg-subtle);
+  color: var(--tx-text-primary);
+  border-radius: var(--tx-radius-sm);
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}
+
+.segments-track {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.segment-item {
+  flex: 1;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: var(--tx-radius-pill);
+  background: var(--tx-bg-subtle);
+  cursor: pointer;
+
+  &[data-state='completed'] {
+    background: var(--tx-brand-green);
+  }
+
+  &[data-state='skipped'] {
+    background: var(--tx-brand-amber);
+  }
+
+  &[data-state='active'] {
+    background: var(--tx-brand-blue);
+  }
+
+  &:focus-visible {
+    @include mixins.focus-ring;
+  }
+}

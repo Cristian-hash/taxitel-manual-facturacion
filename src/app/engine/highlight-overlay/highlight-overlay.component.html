@@ -1,0 +1,21 @@
+<div class="highlight-layer" aria-hidden="true">
+  @for (item of renderedHighlights(); track item.id) {
+    <div
+      class="hl-item"
+      [class]="item.colorClass"
+      [attr.data-highlight-id]="item.id"
+      [attr.data-kind]="item.effectiveKind"
+      [style.left]="item.styles.left"
+      [style.top]="item.styles.top"
+      [style.width]="item.styles.width"
+      [style.height]="item.styles.height"
+    >
+      @if (item.badgeNumber !== undefined) {
+        <span class="hl-badge">{{ item.badgeNumber }}</span>
+      }
+      @if (item.label) {
+        <span class="hl-label">{{ item.label }}</span>
+      }
+    </div>
+  }
+</div>

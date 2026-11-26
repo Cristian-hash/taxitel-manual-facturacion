@@ -1,5 +1,15 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  viewChild,
+} from '@angular/core';
 import { TourStep } from '../../core/models';
 import { TargetRectPx, TourFeedback, ViewportRect } from '../tour.types';
 import { TooltipSize, computeTooltipPosition } from './tooltip-position';
@@ -13,6 +23,27 @@ const DEFAULT_CENTER_RECT: TargetRectPx = {
   bottom: 0,
 };
 
+function isEditableTarget(target: EventTarget | null): boolean {
+  const el = target as { tagName?: string; isContentEditable?: boolean } | null;
+  if (!el) return false;
+  if (el.isContentEditable) return true;
+  const tag = el.tagName?.toUpperCase() ?? '';
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+}
+
+function isInteractiveControl(target: EventTarget | null): boolean {
+  const el = target as {
+    tagName?: string;
+    isContentEditable?: boolean;
+    getAttribute?: (name: string) => string | null;
+  } | null;
+  if (!el) return false;
+  if (isEditableTarget(target)) return true;
+  const tag = el.tagName?.toUpperCase() ?? '';
+  if (tag === 'BUTTON' || tag === 'A') return true;
+  return el.getAttribute?.('role') === 'button';
+}
+
 @Component({
   selector: 'app-tour-tooltip',
   standalone: true,
@@ -25,6 +56,8 @@ const DEFAULT_CENTER_RECT: TargetRectPx = {
 })
 export class TourTooltipComponent {
   private readonly doc = inject(DOCUMENT);
+
+  readonly dialogEl = viewChild<ElementRef<HTMLElement>>('dialogEl');
 
   readonly step = input.required<TourStep>();
   readonly stepIndex = input<number>(0);
@@ -42,6 +75,20 @@ export class TourTooltipComponent {
   readonly skipClicked = output<void>();
   readonly closeClicked = output<void>();
 
+  readonly effectiveViewport = computed<ViewportRect>(() => {
+    const custom = this.viewport();
+    if (custom) {
+      return custom;
+    }
+    const win = this.doc.defaultView;
+    return {
+      width: win?.innerWidth ?? 1280,
+      height: win?.innerHeight ?? 720,
+    };
+  });
+
+  readonly maxHeightPx = computed(() => Math.max(160, this.effectiveViewport().height - 24));
+
   readonly modalityLabel = computed(() => {
     switch (this.step().modality) {
       case 'PRACTICO':
@@ -56,11 +103,7 @@ export class TourTooltipComponent {
   readonly isLastStep = computed(() => this.stepIndex() >= this.totalSteps() - 1);
 
   readonly position = computed(() => {
-    const win = this.doc.defaultView;
-    const vp: ViewportRect = this.viewport() ?? {
-      width: win?.innerWidth ?? 1280,
-      height: win?.innerHeight ?? 720,
-    };
+    const vp = this.effectiveViewport();
     const rect = this.targetRect() ?? DEFAULT_CENTER_RECT;
     const isStageCenter = this.step().target.kind === 'stage-center' || this.targetRect() === null;
     return computeTooltipPosition(
@@ -72,11 +115,43 @@ export class TourTooltipComponent {
     );
   });
 
+  constructor() {
+    effect(() => {
+      this.step().id;
+      const dialog = this.dialogEl()?.nativeElement;
+      if (!dialog) {
+        return;
+      }
+      queueMicrotask(() => {
+        dialog.focus({ preventScroll: true });
+      });
+    });
+  }
+
   onKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       event.preventDefault();
       this.closeClicked.emit();
-    } else if (event.key === 'ArrowRight' && this.canGoNext()) {
+      return;
+    }
+
+    if (event.key === 'Enter') {
+      if (
+        this.step().modality === 'EXPLICATIVO' &&
+        this.canGoNext() &&
+        !isInteractiveControl(event.target)
+      ) {
+        event.preventDefault();
+        this.nextClicked.emit();
+      }
+      return;
+    }
+
+    if (isEditableTarget(event.target)) {
+      return;
+    }
+
+    if (event.key === 'ArrowRight' && this.canGoNext()) {
       event.preventDefault();
       this.nextClicked.emit();
     } else if (event.key === 'ArrowLeft' && this.canGoPrev()) {

@@ -131,4 +131,61 @@ describe('TourTargetResolverService', () => {
     expect(updates).toEqual([50]);
     cleanup();
   });
+
+  it('detects target appearing asynchronously after render and cleans up MutationObserver', async () => {
+    const results: boolean[] = [];
+    const cleanup = service.observeTarget({ kind: 'dom-selector', tourId: 'late-btn' }, (res) => {
+      results.push(res.found);
+    });
+
+    expect(results).toEqual([false]);
+
+    const lateEl = doc.createElement('button');
+    lateEl.setAttribute('data-tour-id', 'late-btn');
+    vi.spyOn(lateEl, 'getBoundingClientRect').mockReturnValue({
+      left: 30,
+      top: 40,
+      width: 100,
+      height: 36,
+      right: 130,
+      bottom: 76,
+      x: 30,
+      y: 40,
+      toJSON: () => ({}),
+    });
+    doc.body.appendChild(lateEl);
+
+    await Promise.resolve();
+    expect(results).toEqual([false, true]);
+    cleanup();
+  });
+
+  it('uses scrollIntoView behavior "auto" when prefers-reduced-motion matches', () => {
+    const win = doc.defaultView;
+    if (win) {
+      Object.defineProperty(win, 'matchMedia', {
+        configurable: true,
+        writable: true,
+        value: vi.fn().mockReturnValue({ matches: true }),
+      });
+    }
+
+    const el = doc.createElement('button');
+    const scrollMock = vi.fn();
+    el.scrollIntoView = scrollMock;
+
+    service.ensureVisible({
+      found: true,
+      targetKind: 'dom-selector',
+      element: el,
+      rectPx: { left: 10, top: 900, width: 100, height: 40, right: 110, bottom: 940 },
+      scrollNeeded: true,
+    });
+
+    expect(scrollMock).toHaveBeenCalledWith({
+      behavior: 'auto',
+      block: 'center',
+      inline: 'nearest',
+    });
+  });
 });

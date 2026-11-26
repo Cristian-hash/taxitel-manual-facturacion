@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { TestBed } from '@angular/core/testing';
 import { vi } from 'vitest';
 import { TourStep } from '../../core/models';
@@ -124,5 +125,50 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
 
     (host.querySelector('.btn-ghost') as HTMLButtonElement).click();
     expect(onSkip).toHaveBeenCalledTimes(1);
+  });
+
+  it('sets adaptive max-height, focuses dialog on step change, handles Enter on EXPLICATIVO without conflicting with buttons', async () => {
+    const doc = TestBed.inject(DOCUMENT);
+    const fixture = TestBed.createComponent(TourTooltipComponent);
+    const onNext = vi.fn();
+    const onPrev = vi.fn();
+    fixture.componentInstance.nextClicked.subscribe(onNext);
+    fixture.componentInstance.prevClicked.subscribe(onPrev);
+
+    const explanatoryStep: TourStep = {
+      ...sampleStep,
+      id: 'step-exp',
+      modality: 'EXPLICATIVO',
+    };
+
+    fixture.componentRef.setInput('step', explanatoryStep);
+    fixture.componentRef.setInput('canGoPrev', true);
+    fixture.componentRef.setInput('canGoNext', true);
+    fixture.componentRef.setInput('viewport', { width: 1024, height: 420 });
+    fixture.detectChanges();
+    await Promise.resolve();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const dialog = host.querySelector('.tour-tooltip') as HTMLElement;
+    expect(dialog.style.maxHeight).toBe('396px');
+    expect(doc.activeElement).toBe(dialog);
+
+    // Enter sobre el diálogo en paso EXPLICATIVO avanza
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(onNext).toHaveBeenCalledTimes(1);
+
+    // Enter sobre un botón interno ("Anterior") NO dispara nextClicked
+    const prevBtn = host.querySelector('.btn-secondary') as HTMLButtonElement;
+    prevBtn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(onNext).toHaveBeenCalledTimes(1);
+
+    // Cambio a paso PRACTICO vuelve a enfocar el diálogo y desactiva Enter para avanzar
+    fixture.componentRef.setInput('step', { ...sampleStep, id: 'step-prac-2', modality: 'PRACTICO' });
+    fixture.detectChanges();
+    await Promise.resolve();
+    expect(doc.activeElement).toBe(dialog);
+
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(onNext).toHaveBeenCalledTimes(1);
   });
 });

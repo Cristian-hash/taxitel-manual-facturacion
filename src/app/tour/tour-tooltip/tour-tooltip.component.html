@@ -1,4 +1,5 @@
 <section
+  #dialogEl
   class="tour-tooltip"
   [class.is-sheet]="position().isSheet"
   role="dialog"
@@ -8,6 +9,7 @@
   [style.left.px]="position().left"
   [style.top.px]="position().top"
   [style.max-width.px]="tooltipSize().width"
+  [style.max-height.px]="maxHeightPx()"
   tabindex="-1"
 >
   <header class="tooltip-head">

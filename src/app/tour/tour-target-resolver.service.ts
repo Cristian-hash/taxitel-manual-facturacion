@@ -141,41 +141,75 @@ export class TourTargetResolverService {
   observeTarget(target: TourTarget, onUpdate: (resolved: ResolvedTarget) => void): () => void {
     const win = this.doc.defaultView;
     let rafId: number | null = null;
-
-    const initial = this.resolveTarget(target);
-    onUpdate(initial);
+    let disposed = false;
+    let resizeObserver: ResizeObserver | null = null;
+    let mutationObserver: MutationObserver | null = null;
 
     const scheduleUpdate = () => {
+      if (disposed) {
+        return;
+      }
       if (typeof win?.requestAnimationFrame === 'function') {
         if (rafId !== null) {
           win.cancelAnimationFrame(rafId);
         }
         rafId = win.requestAnimationFrame(() => {
           rafId = null;
-          onUpdate(this.resolveTarget(target));
+          if (!disposed) {
+            onUpdate(this.resolveTarget(target));
+          }
         });
       } else {
         onUpdate(this.resolveTarget(target));
       }
     };
 
-    const resizeObserver =
-      typeof ResizeObserver !== 'undefined' && initial.element
-        ? new ResizeObserver(() => scheduleUpdate())
-        : null;
+    const attachResizeObserver = (el: HTMLElement | null) => {
+      resizeObserver?.disconnect();
+      resizeObserver = null;
+      if (!disposed && el && typeof ResizeObserver !== 'undefined') {
+        resizeObserver = new ResizeObserver(() => scheduleUpdate());
+        resizeObserver.observe(el);
+      }
+    };
 
-    if (resizeObserver && initial.element) {
-      resizeObserver.observe(initial.element);
+    const initial = this.resolveTarget(target);
+    onUpdate(initial);
+
+    if (initial.found && initial.element) {
+      attachResizeObserver(initial.element);
+    } else if (
+      target.kind !== 'stage-center' &&
+      typeof MutationObserver !== 'undefined' &&
+      this.doc.body
+    ) {
+      mutationObserver = new MutationObserver(() => {
+        if (disposed) {
+          return;
+        }
+        const resolved = this.resolveTarget(target);
+        if (resolved.found && resolved.element) {
+          mutationObserver?.disconnect();
+          mutationObserver = null;
+          attachResizeObserver(resolved.element);
+          onUpdate(resolved);
+        }
+      });
+      mutationObserver.observe(this.doc.body, { childList: true, subtree: true });
     }
 
     win?.addEventListener('resize', scheduleUpdate, { passive: true });
     win?.addEventListener('scroll', scheduleUpdate, { passive: true, capture: true });
 
     return () => {
+      disposed = true;
       if (rafId !== null && typeof win?.cancelAnimationFrame === 'function') {
         win.cancelAnimationFrame(rafId);
       }
+      mutationObserver?.disconnect();
+      mutationObserver = null;
       resizeObserver?.disconnect();
+      resizeObserver = null;
       win?.removeEventListener('resize', scheduleUpdate);
       win?.removeEventListener('scroll', scheduleUpdate, { capture: true });
     };

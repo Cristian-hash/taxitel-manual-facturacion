@@ -155,4 +155,39 @@ describe('TourEngineService', () => {
     expect(service.status()).toBe('idle');
     expect(service.currentTour()).toBeNull();
   });
+
+  it('enforces defensive guards on locked next(), disallowed skipStep(), out-of-range goToStep() and idle finish()', () => {
+    const events: TourStepChangeEvent[] = [];
+    const sub = service.stepChanged$.subscribe((e) => events.push(e));
+
+    // finish() y goToStep() cuando está en idle no hacen nada
+    service.finish();
+    expect(service.status()).toBe('idle');
+    service.goToStep(0);
+    expect(service.status()).toBe('idle');
+
+    // Inicia en paso 1 (PRACTICO, allowSkip: true) -> next() bloqueado no avanza
+    service.start(tourConfig, 1);
+    expect(events.length).toBe(1);
+    service.next();
+    expect(service.currentStepIndex()).toBe(1);
+    expect(events.length).toBe(1);
+
+    // Ir a paso 2 (CONDICIONAL, allowSkip: false) -> skipStep() no omite ni avanza
+    service.goToStep(2);
+    expect(events.length).toBe(2);
+    service.skipStep();
+    expect(service.currentStepIndex()).toBe(2);
+    expect(service.stepOutcomes()[2]).toBe('pending');
+    expect(service.status()).toBe('running');
+
+    // goToStep fuera de rango o no entero es ignorado
+    service.goToStep(-1);
+    service.goToStep(99);
+    service.goToStep(1.5);
+    expect(service.currentStepIndex()).toBe(2);
+    expect(events.length).toBe(2);
+
+    sub.unsubscribe();
+  });
 });

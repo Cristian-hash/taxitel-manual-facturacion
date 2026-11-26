@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 7 — Fase 1 completada hasta Puerta `P1`)
+> **Última actualización:** 2026-11-26 (Ejecución 8 — Puerta `P1` aprobada y preparación `T2.1` con verificación SHA-256 de los 4 PDF; extracción detenida por política `DA-26`)
 
 ---
 
@@ -8,11 +8,11 @@
 
 | Campo | Valor actual verificado (2026-11-26) |
 |---|---|
-| **Fase actual** | **Fase 1 completada — En Puerta de Validación `P1`** |
-| **Sub-fase** | Tareas `T1.1` a `T1.4` completadas (Fase 2 aún **NO** iniciada) |
+| **Fase actual** | **Fase 2 en preparación (`T2.1` completada; `T2.2`–`T2.4` detenidas por política de imágenes `DA-26`)** |
+| **Sub-fase** | Puerta `P1` aprobada (`4e005a7`); verificación SHA-256 de los 4 PDF completada en solo lectura; pendiente autorización de tratamiento de imágenes antes de extraer/recortar/convertir |
 | **Versión de arquitectura vigente** | **`v2.3`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
-| **Estado del proyecto** | 🚧 **PUERTA `P1` ALCANZADA (PENDIENTE DE APROBACIÓN) — Núcleo `core/`, servicios, tokens SCSS, shell y rutas lazy-loaded verificados** |
+| **Estado del proyecto** | ⏸️ **FASE 2 DETENIDA TRAS `T2.1` — A espera de autorización de política de tratamiento de imágenes (`DA-26`)** |
 | **Estado de aprobación** | ✅ **`DA-32` autorizada para implementación local por fases** (despliegue externo y publicación continúan bloqueados por `DA-03` y `DA-26`; `DA-08` mantiene PDFs locales excluidos en `.gitignore`) |
 | **Arquitecto y Planificador actual** | **Gemini 4 Neon** (sobre arquitectura base v2.1–v2.2 de Gemini 4 Argon y v1.0–v2.0 de Claude Opus) |
 | **Ejecutor actual** | **Gemini 4 Hydrogen** |
@@ -132,7 +132,12 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 - [x] **`T1.1` (Contratos TypeScript):** implementados los 16 contratos en los 10 archivos de `src/app/core/models/` + `index.ts` + `models.spec.ts` (`3` tests en verde; `0` usos de `any`; `npm run build` correcto).
 - [x] **`T1.2` (`ContentService` y catálogo inicial):** implementados `src/app/core/services/content.service.ts` (caché en memoria con `shareReplay(1)` y limpieza de caché en errores), `content.service.spec.ts` (`5` tests con `provideHttpClientTesting()`, incluyendo HTTP `404` y reintento), `src/app/app.config.ts` (`provideZonelessChangeDetection()`, `provideRouter(..., withComponentInputBinding())`, `provideHttpClient()`) y `public/content/modules.json` (`4` módulos, `19` procedimientos, `41` pasos).
 - [x] **`T1.3` (`ProgressService` y `LocalStorageProgressStore`):** implementados `src/app/core/services/progress.service.ts` (`PROGRESS_STORE`, `taxitel.progress.v1`, respaldo en memoria ante JSON corrupto, esquema inválido y `QuotaExceededError`) y `progress.service.spec.ts` (`6` tests en verde). Verificado aislamiento estricto de `localStorage`.
-- [x] **`T1.4` (Tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy):** creados `src/styles/_tokens.scss` (shell + temas `light`/`dark` de `§8.4`), `src/styles/_mixins.scss`, `src/styles.scss`, `src/app/layout/shell/`, `src/app/features/home/`, `src/app/features/module-list/`, placeholders de ruta en `features/training/` y `features/exploration/`, `src/app/app.routes.ts` y pruebas (`shell.component.spec.ts`, `home.component.spec.ts`, `module-list.component.spec.ts`, `app.component.spec.ts`, `app.routes.spec.ts`). Suite completa: `8` archivos / `23` tests en verde con Vitest y `npm run build` con 4 chunks lazy separados (`home-component`, `module-list-component`, `training-placeholder-component`, `exploration-placeholder-component`).
+- [x] **`T1.4` (Tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy):** creados `src/styles/_tokens.scss` (shell + temas `light`/`dark` de `§8.4`), `src/styles/_mixins.scss`, `src/styles.scss`, `src/app/layout/shell/`, `src/app/features/home/`, `src/app/features/module-list/`, placeholders de ruta en `features/training/` y `features/exploration/`, `src/app/app.routes.ts` y pruebas (`shell.component.spec.ts`, `home.component.spec.ts`, `module-list.component.spec.ts`, `app.component.spec.ts`, `app.routes.spec.ts`). Suite completa: `8` archivos / `23` tests en verde con Vitest y `npm run build` con 4 chunks lazy separados (`home-component`, `module-list-component`, `training-placeholder-component`, `exploration-placeholder-component`). Commit local `4e005a7`.
+
+### Ejecución 8 — 2026-11-26 — Aprobación de `P1` y preparación de Fase 2 (`T2.1`, sin extracción de capturas)
+- [x] **Evidencias de commit `4e005a7` y exclusión de PDFs:** verificados `41` archivos modificados (`+3225 / -376`), `git ls-files "*.pdf"` en `0`, `.gitignore` bloqueando `content-source/pdf/*.pdf`, `23/23` tests en verde y `npm run build` consistente sobre el árbol limpio sin remoto.
+- [x] **`T2.1` (`sources.config.mjs` y `verify.mjs --sources-only`):** implementada la verificación en solo lectura de los 4 PDF originales contra `ARQUITECTURA_BASE.md` §2.1 (`4/4` PDF, `51` páginas, `3 330 117` bytes, SHA-256 100 % verificados).
+- [x] **Parada obligatoria por `DA-26`:** no se copiaron los PDF a `content-source/pdf/`, ni se extrajeron, recortaron ni convirtieron capturas con datos reales/operativos en espera de autorización expresa del Responsable Técnico.
 
 ---
 
@@ -140,7 +145,8 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 - [x] **Autorización de implementación local (`DA-32`)** — *Aprobada por el Responsable Técnico el 2026-11-25 (`DA-08` no bloqueante con exclusión local en `.gitignore`)*.
 - [x] **Fase 0 (`T0.1`–`T0.4`, Puerta `P0`):** Verificación de entorno, limpieza de raíz (`T0.2`), creación del proyecto Angular `22.3.0` Zoneless + SCSS + Vitest (`T0.3`), configuración base de Git + `wrangler.jsonc` (`T0.4`). **✅ Puerta `P0` aprobada el 2026-11-26.**
-- [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded. **🚧 Puerta `P1` alcanzada el 2026-11-26 — pendiente de aprobación para pasar a Fase 2.**
+- [x] **Fase 1 (`T1.1`–`T1.4`, Puerta `P1`):** Implementación de los 16 contratos TypeScript, `ContentService`, `ProgressService` (`LocalStorageProgressStore`), tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent` y rutas lazy-loaded (`4e005a7`). **✅ Puerta `P1` aprobada el 2026-11-26.**
+- [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** `T2.1` (`verify.mjs --sources-only`) completada en solo lectura; **`T2.2`–`T2.4` detenidas en espera de autorización de política de tratamiento de imágenes (`DA-26`)**.
 - [ ] **Fase 2 (`T2.1`–`T2.4`, Puerta `P2`):** Ejecución del pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) generando maestras PNG, recortes de páginas aplanadas, imágenes `.webp`, `manifest.json` y `review/index.html`.
 - [ ] **Fase 3 (`T3.1`–`T3.4`, Puerta `P3`):** Implementación del motor visual `src/app/engine/` y del motor reutilizable *Interactive Product Tour* `src/app/tour/`.
 - [ ] **Fase 4 (`T4.1`–`T4.3`, Puerta `P4`):** Implementación del Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`) y carga completa de `parte1/module.json` (6 procedimientos, 12 pasos) y `parte2/module.json` (5 procedimientos, 11 pasos).
@@ -164,12 +170,12 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `src/app/layout/shell/`, `features/` y `app.routes.ts` | ✅ **Fase 1 (`T1.4`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, placeholders de ruta y enrutado *lazy-loaded* |
 | `public/content/modules.json` y `public/robots.txt` | ✅ **Fase 0–1 (`T0.3`, `T1.2`)** | Índice base de los 4 módulos (`19` procedimientos, `41` pasos) y directiva anti-indexación `Disallow: /` |
 | `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fase 0 (`T0.4`)** | Configuración de activos estáticos para Cloudflare, exclusiones locales de privacidad y documentación permanente |
-| `tools/pdf-extract/` | ✅ **Fase 0 (`T0.2`)** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
+| `tools/pdf-extract/` | ✅ **Fase 0 + `T2.1`** | Módulo aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `sources.config.mjs`, `verify.mjs`, `extract-pdf.mjs`, `render-pages.mjs`) |
 | `docs/scratch/parte1_texto.txt` y `parte1_pages/` | ⚠️ **Temporal local (ignorado en Git)** | Recursos locales de análisis de PARTE 1 excluidos mediante `.gitignore` |
 
 ---
 
 ## 9. Próximo Paso Recomendado e Instrucciones de Continuación
 
-1. **Validación de la Puerta `P1` por el Responsable Técnico:** revisar el informe de la Fase 1 (`core/models/`, `ContentService`, `ProgressService`, tokens SCSS, `ShellComponent`, `HomeComponent`, `ModuleListComponent`, rutas lazy-loaded y resultados de pruebas/build) y autorizar el inicio de la **Fase 2 (`T2.1` a `T2.4`)**.
-2. **Inicio de Fase 2 (cuando `P1` sea validada):** implementar el pipeline `tools/pdf-extract/` (`verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`) y generar maestras PNG, recortes, archivos `.webp`, `content-source/manifest.json` y la hoja `content-source/review/index.html`, deteniéndose en la **Puerta `P2`**.
+1. **Decisión del Responsable Técnico sobre política de tratamiento de imágenes (`DA-26`):** autorizar la política para extraer maestras PNG, recortes y archivos `.webp` (conservando fidelidad literal al PDF bajo acceso autenticado o autorizando enmienda de censura/desenfoque de PII), definir si `content-source/` queda excluido en `.gitignore` y el valor inicial de `useAnonymizedNamesInSimulator`.
+2. **Ejecución de `T2.2`–`T2.4` (tras autorización):** implementar `extract.mjs`, `optimize.mjs` y `validate-content.mjs`, generar maestras/WebP y `content-source/review/index.html`, y validar la **Puerta `P2`** antes de iniciar la **Fase 3**.

@@ -5,7 +5,9 @@
   "description": "Herramientas locales de extracción y optimización de capturas desde los PDF originales de Taxitel (aisladas del bundle Angular).",
   "type": "module",
   "scripts": {
-    "test": "node check-tools.mjs"
+    "test": "node check-tools.mjs",
+    "verify:sources": "node verify.mjs --sources-only",
+    "verify:all": "node verify.mjs --all"
   },
   "dependencies": {
     "mupdf": "^1.28.6",

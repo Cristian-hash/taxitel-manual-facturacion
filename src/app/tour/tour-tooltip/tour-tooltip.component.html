@@ -48,9 +48,11 @@
       </div>
     }
 
-    <p class="tooltip-source">
-      Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
-    </p>
+    @if (showSource()) {
+      <p class="tooltip-source">
+        Fuente: {{ step().source.document }}, pág. {{ step().source.page }}
+      </p>
+    }
   </div>
 
   <footer class="tooltip-actions">
@@ -66,7 +68,7 @@
     <div class="actions-right">
       @if (canSkip()) {
         <button type="button" class="btn-ghost" (click)="skipClicked.emit()">
-          Omitir práctica
+          Omitir
         </button>
       }
       <button

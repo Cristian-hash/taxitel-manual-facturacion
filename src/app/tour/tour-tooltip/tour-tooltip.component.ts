@@ -73,6 +73,7 @@ export class TourTooltipComponent {
   readonly feedback = input<TourFeedback | null>(null);
   readonly viewport = input<ViewportRect | null>(null);
   readonly tooltipSize = input<TooltipSize>({ width: 340, height: 260 });
+  readonly showSource = input<boolean>(true);
 
   private readonly measuredSize = signal<TooltipSize | null>(null);
   private readonly windowViewport = signal<ViewportRect>(this.readWindowViewport());
@@ -105,11 +106,11 @@ export class TourTooltipComponent {
   readonly modalityLabel = computed(() => {
     switch (this.step().modality) {
       case 'PRACTICO':
-        return 'Práctica guiada';
+        return 'Tu turno';
       case 'CONDICIONAL':
-        return 'Misión interactiva';
+        return 'Misión';
       default:
-        return 'Explicación';
+        return 'Observa';
     }
   });
 

@@ -58,9 +58,15 @@ export class TourEngineService {
     () => this._status() === 'running' && this._currentStepIndex() > 0
   );
 
-  readonly canGoNext = computed<boolean>(
-    () => this._status() === 'running' && this.currentStep() !== null && this.isCurrentStepUnlocked()
-  );
+  readonly canGoNext = computed<boolean>(() => {
+    if (this._status() !== 'running' || this.currentStep() === null) {
+      return false;
+    }
+    if (this._currentTour()?.allowFreeAdvance) {
+      return true;
+    }
+    return this.isCurrentStepUnlocked();
+  });
 
   readonly canSkip = computed<boolean>(() => {
     const step = this.currentStep();
@@ -197,11 +203,15 @@ export class TourEngineService {
 
     if (this.actionHandler.validatePracticalAction(step, action)) {
       this.setOutcomeAt(this._currentStepIndex(), 'completed');
-      this._lastFeedback.set({
-        kind: 'success',
-        message: step.successMessage ?? 'Acción correcta. Pulsa Siguiente para continuar.',
-        timestamp: Date.now(),
-      });
+      this._lastFeedback.set(
+        step.successMessage
+          ? {
+              kind: 'success',
+              message: step.successMessage,
+              timestamp: Date.now(),
+            }
+          : null
+      );
       return true;
     }
 
@@ -227,11 +237,15 @@ export class TourEngineService {
 
     if (this.actionHandler.evaluateCondition(step.condition, context)) {
       this.setOutcomeAt(this._currentStepIndex(), 'completed');
-      this._lastFeedback.set({
-        kind: 'success',
-        message: step.successMessage ?? 'Objetivo cumplido. Ya puedes continuar.',
-        timestamp: Date.now(),
-      });
+      this._lastFeedback.set(
+        step.successMessage
+          ? {
+              kind: 'success',
+              message: step.successMessage,
+              timestamp: Date.now(),
+            }
+          : null
+      );
       return true;
     }
 

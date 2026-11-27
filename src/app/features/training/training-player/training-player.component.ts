@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -54,6 +55,7 @@ const VALID_MODULE_IDS: ReadonlySet<string> = new Set([
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TrainingPlayerComponent {
+  private readonly doc = inject(DOCUMENT);
   private readonly contentService = inject(ContentService);
   private readonly progressService = inject(ProgressService);
   private readonly targetResolver = inject(TourTargetResolverService);
@@ -61,6 +63,7 @@ export class TrainingPlayerComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly tourEngine = inject(TourEngineService);
+  readonly isWideViewport = signal<boolean>(this.readIsWide());
 
   readonly moduleId = input<string>('parte1');
   readonly stepIndex = input<string>('1');
@@ -189,7 +192,7 @@ export class TrainingPlayerComponent {
             ) {
               startIdx = Math.max(0, Math.min(mod.steps.length - 1, maxAllowed));
               this.da09Notice.set(
-                'Paso restringido por secuencia progresiva (DA-09). Completa u omite los pasos previos para desbloquearlo.'
+                'Primero completa los pasos anteriores.'
               );
               void this.router.navigate(
                 ['/capacitacion', mod.id, 'paso', startIdx + 1],
@@ -247,7 +250,7 @@ export class TrainingPlayerComponent {
       ) {
         const fallbackIdx = Math.max(0, Math.min(mod.steps.length - 1, maxAllowed));
         this.da09Notice.set(
-          'Paso restringido por secuencia progresiva (DA-09). Completa u omite los pasos previos para desbloquearlo.'
+          'Primero completa los pasos anteriores.'
         );
         void this.router.navigate(
           ['/capacitacion', mod.id, 'paso', fallbackIdx + 1],
@@ -340,7 +343,7 @@ export class TrainingPlayerComponent {
       !isStepAccessible(targetZeroBasedIndex, maxAllowed, completed)
     ) {
       this.da09Notice.set(
-        'Paso restringido por secuencia progresiva (DA-09). Completa u omite los pasos previos para desbloquearlo.'
+        'Primero completa los pasos anteriores.'
       );
       return;
     }
@@ -368,5 +371,10 @@ export class TrainingPlayerComponent {
       return;
     }
     this.tourEngine.goToStep(zeroBasedIndex);
+  }
+
+  private readIsWide(): boolean {
+    const mq = this.doc?.defaultView?.matchMedia?.('(min-width: 1024px)');
+    return mq ? mq.matches : true;
   }
 }

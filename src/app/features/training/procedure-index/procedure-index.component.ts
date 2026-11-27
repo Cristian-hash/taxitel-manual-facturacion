@@ -32,6 +32,7 @@ export class ProcedureIndexComponent {
   readonly skippedStepIds = input<ReadonlySet<string>>(new Set<string>());
   readonly maxAllowedStepIndex = input<number>(0);
   readonly moduleCompleted = input<boolean>(false);
+  readonly expanded = input<boolean>(true);
 
   readonly stepSelected = output<number>();
 

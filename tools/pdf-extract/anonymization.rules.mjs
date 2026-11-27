@@ -25,6 +25,7 @@ function r(category, x, y, width, height, fill, textColor, label, opts = {}) {
     textColor,
     label,
     fontSize: opts.fontSize ?? Math.max(9, Math.min(14, Math.floor(height * 0.56))),
+    fontWeight: opts.fontWeight ?? 'bold',
     rx: opts.rx ?? 4,
     align: opts.align ?? 'start',
   };
@@ -67,19 +68,9 @@ export const ANONYMIZATION_RULES = {
     regions: [],
   },
   'p1-pg06-lista-viajes': {
-    status: 'anonymized',
-    notes: 'Anonimiza zona superior y direcciones/empresas de ambas tarjetas conservando distancias, estrellas y tarifas.',
-    regions: [
-      r('zona', 68, 6, 355, 36, GREEN_HDR, '#ffffff', 'ZONA DEMO', { fontSize: 16, align: 'center' }),
-      r('direccion', 68, 148, 350, 28, LIGHT_BG, '#15803d', 'ORIGEN DEMO 1', { fontSize: 13 }),
-      r('direccion', 36, 178, 250, 26, LIGHT_BG, '#475569', '[ REFERENCIA DEMO 1 ]', { fontSize: 12 }),
-      r('direccion', 68, 214, 345, 28, LIGHT_BG, '#1e293b', 'DESTINO DEMO 1', { fontSize: 13 }),
-      r('direccion', 36, 244, 250, 26, LIGHT_BG, '#475569', '[ REFERENCIA DESTINO 1 ]', { fontSize: 12 }),
-      r('direccion', 68, 404, 355, 30, LIGHT_BG, '#15803d', 'ORIGEN DEMO 2', { fontSize: 13 }),
-      r('direccion', 36, 434, 270, 28, LIGHT_BG, '#475569', '[ REFERENCIA DEMO 2 ]', { fontSize: 12 }),
-      r('direccion', 68, 470, 375, 32, LIGHT_BG, '#1e293b', 'DESTINO DEMO 2', { fontSize: 13 }),
-      r('direccion', 36, 502, 320, 28, LIGHT_BG, '#475569', '[ REFERENCIA DESTINO 2 ]', { fontSize: 12 }),
-    ],
+    status: 'clean',
+    notes: 'Conserva lugares reales del ejemplo PDF (Semirural Pachacutec, Gremcor, Notaria Caballero, Av. Nicolas de Pierola 2, Casa Andina) por autorización del 2026-11-27.',
+    regions: [],
   },
   'p1-pg07-dlg-calle': {
     status: 'clean',
@@ -92,11 +83,9 @@ export const ANONYMIZATION_RULES = {
     regions: [],
   },
   'p1-pg09-calle-en-curso': {
-    status: 'anonymized',
-    notes: 'Anonimiza la ubicación específica de recogida conservando A50, Chat Base y FINALIZAR.',
-    regions: [
-      r('direccion', 64, 114, 350, 40, LIGHT_BG, '#1e293b', 'UBICACIÓN DEMO', { fontSize: 16 }),
-    ],
+    status: 'clean',
+    notes: 'Conserva la zona real del ejemplo PDF (Semirural Pachacutec) por autorización del 2026-11-27.',
+    regions: [],
   },
   'p1-pg10-precio-sugerido': {
     status: 'clean',
@@ -150,28 +139,23 @@ export const ANONYMIZATION_RULES = {
   },
   'p2-pg04-distancias': {
     status: 'anonymized',
-    notes: 'Anonimiza zona, dirección y referencia de origen en lámina didáctica conservando flechas explicativas y distancias.',
+    notes: 'Conserva lugares reales del ejemplo PDF (Semirural Pachacutec, Junin Mz.5 - Lt.1, Aeropuerto de Arequipa) y ajusta distancia de origen a 75 mtrs.',
     regions: [
-      r('zona', 110, 12, 480, 56, GREEN_HDR, '#ffffff', 'ZONA DEMO', { fontSize: 22, align: 'center' }),
-      r('direccion', 100, 212, 340, 44, LIGHT_BG, '#15803d', 'ORIGEN DEMO', { fontSize: 20 }),
-      r('direccion', 48, 258, 390, 44, LIGHT_BG, '#475569', '[ ZONA ORIGEN DEMO ]', { fontSize: 18 }),
+      r('distancia', 520, 264, 98, 34, LIGHT_BG, '#1e293b', '75 mtrs.', { fontSize: 22, align: 'center', rx: 0, fontWeight: 'normal' }),
     ],
   },
   'p2-pg05-oferta-card': {
     status: 'anonymized',
-    notes: 'Anonimiza zona superior y dirección/referencia de recogida en tarjeta de oferta.',
+    notes: 'Conserva lugares reales del ejemplo PDF (Semirural Pachacutec, Junin 405, Aeropuerto de Arequipa) y ajusta distancia de origen a 75 mtrs.',
     regions: [
-      r('zona', 45, 4, 215, 24, GREEN_HDR, '#ffffff', 'ZONA DEMO', { fontSize: 12, align: 'center' }),
-      r('direccion', 42, 90, 170, 22, LIGHT_BG, '#15803d', 'DIRECCIÓN DEMO', { fontSize: 11 }),
-      r('direccion', 22, 112, 185, 20, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 10 }),
+      r('distancia', 216, 111, 52, 20, LIGHT_BG, '#1e293b', '75 mtrs.', { fontSize: 11, align: 'center', rx: 0, fontWeight: 'normal' }),
     ],
   },
   'p2-pg05-datos-servicio': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección/referencia de recogida y etiquetas geográficas identificables en mapa manteniendo marcadores, −/+ y ACEPTAR.',
+    notes: 'Conserva origen/destino reales del ejemplo PDF (Junin Mz.5 - Lt.1, Aeropuerto de Arequipa), ajusta distancia de origen a 75 mtrs. y mantiene anonimizadas las etiquetas privadas del mapa.',
     regions: [
-      r('direccion', 34, 68, 175, 22, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 11 }),
-      r('direccion', 20, 90, 175, 22, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 10 }),
+      r('distancia', 102, 305, 46, 18, LIGHT_BG, '#1e293b', '75 mtrs.', { fontSize: 11, align: 'center', rx: 2, fontWeight: 'normal' }),
       r('mapa', 54, 180, 74, 14, MAP_GRAY, '#475569', '', { rx: 2 }),
       r('mapa', 82, 196, 62, 42, MAP_GRAY, '#475569', '', { rx: 2 }),
       r('mapa', 198, 208, 52, 24, MAP_GRAY, '#475569', '', { rx: 2 }),
@@ -196,40 +180,32 @@ export const ANONYMIZATION_RULES = {
   },
   'p2-pg07-en-sitio': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía de perfil y nombre del cliente conservando EN SITIO y barra de servicio.',
+    notes: 'Conserva dirección real del ejemplo PDF (Junin Mz.5 - Lt.1 / Semirural Pachacutec) y anonimiza fotografía y nombre del cliente.',
     regions: [
-      r('direccion', 26, 68, 180, 26, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 12 }),
-      r('direccion', 26, 94, 180, 20, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 10 }),
       r('fotografia', 4, 384, 52, 52, '#cbd5e1', '#1e293b', 'PD', { fontSize: 13, align: 'center', rx: 26 }),
       r('nombre', 56, 396, 130, 24, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 12 }),
     ],
   },
   'p2-pg08-origen-a50': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía y nombre del pasajero conservando recuadro rojo en A50.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre del pasajero conservando recuadro rojo en A50.',
     regions: [
-      r('direccion', 24, 62, 160, 24, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 11 }),
-      r('direccion', 24, 86, 160, 18, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 9 }),
       r('fotografia', 4, 346, 48, 48, '#cbd5e1', '#1e293b', 'PD', { fontSize: 12, align: 'center', rx: 24 }),
       r('nombre', 52, 356, 120, 22, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 11 }),
     ],
   },
   'p2-pg08-origen-dlg-alerta': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía y nombre visibles detrás del modal de alerta.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre visibles detrás del modal de alerta.',
     regions: [
-      r('direccion', 24, 62, 160, 24, '#737373', '#f1f5f9', 'ORIGEN DEMO', { fontSize: 11 }),
-      r('direccion', 24, 86, 160, 18, '#737373', '#cbd5e1', '[ ZONA DEMO ]', { fontSize: 9 }),
       r('fotografia', 4, 346, 48, 48, '#64748b', '#f8fafc', 'PD', { fontSize: 12, align: 'center', rx: 24 }),
       r('nombre', 52, 356, 120, 22, '#737373', '#f1f5f9', 'PASAJERO DEMO', { fontSize: 11 }),
     ],
   },
   'p2-pg09-origen-chat': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía y nombre conservando recuadro rojo en Chat Base.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre conservando recuadro rojo en Chat Base.',
     regions: [
-      r('direccion', 24, 62, 160, 24, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 11 }),
-      r('direccion', 24, 86, 160, 18, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 9 }),
       r('fotografia', 4, 344, 48, 48, '#cbd5e1', '#1e293b', 'PD', { fontSize: 12, align: 'center', rx: 24 }),
       r('nombre', 52, 354, 120, 22, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 11 }),
     ],
@@ -249,30 +225,24 @@ export const ANONYMIZATION_RULES = {
   },
   'p2-pg10-origen-info': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía y nombre conservando recuadro rojo en Información.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre conservando recuadro rojo en Información.',
     regions: [
-      r('direccion', 24, 62, 160, 24, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 11 }),
-      r('direccion', 24, 86, 160, 18, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 9 }),
       r('fotografia', 4, 346, 48, 48, '#cbd5e1', '#1e293b', 'PD', { fontSize: 12, align: 'center', rx: 24 }),
       r('nombre', 52, 356, 120, 22, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 11 }),
     ],
   },
   'p2-pg10-info-viaje': {
     status: 'anonymized',
-    notes: 'Anonimiza fotografía, nombre completo del pasajero y dirección de origen conservando Cancelar viaje.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre completo del pasajero conservando Cancelar viaje.',
     regions: [
       r('fotografia', 20, 124, 54, 54, '#cbd5e1', '#1e293b', 'PD', { fontSize: 13, align: 'center', rx: 27 }),
       r('nombre', 78, 128, 148, 30, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 11 }),
-      r('direccion', 40, 234, 150, 20, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 10 }),
-      r('direccion', 40, 254, 150, 22, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 9 }),
     ],
   },
   'p2-pg11-iniciar-servicio': {
     status: 'anonymized',
-    notes: 'Anonimiza dirección de origen, fotografía y nombre conservando botón INICIAR SERVICIO.',
+    notes: 'Conserva dirección real del ejemplo PDF y anonimiza fotografía y nombre conservando botón INICIAR SERVICIO.',
     regions: [
-      r('direccion', 26, 68, 180, 26, LIGHT_BG, '#1e293b', 'ORIGEN DEMO', { fontSize: 12 }),
-      r('direccion', 26, 94, 180, 24, LIGHT_BG, '#475569', '[ ZONA DEMO ]', { fontSize: 10 }),
       r('fotografia', 4, 384, 52, 52, '#cbd5e1', '#1e293b', 'PD', { fontSize: 13, align: 'center', rx: 26 }),
       r('nombre', 56, 394, 135, 32, LIGHT_BG, '#1e293b', 'PASAJERO DEMO', { fontSize: 12 }),
     ],

@@ -80,12 +80,14 @@ describe('training-player.helpers (DA-09 & TourConfig mapper)', () => {
     const tour = mapTrainingModuleToTourConfig(sampleModule);
     expect(tour.id).toBe('training-parte1');
     expect(tour.scope).toBe('training-captures');
+    expect(tour.allowFreeAdvance).toBe(true);
     expect(tour.steps.length).toBe(4);
     expect(tour.steps[0].target).toEqual({
       kind: 'capture-rect',
       captureId: 'img-1',
       rect: { x: 15, y: 75, w: 70, h: 12 },
     });
+    expect(tour.steps[0].allowSkip).toBe(false);
     expect(tour.steps[0].expectedAction).toEqual({ targetId: 'hs-1' });
     expect(tour.steps[1].target).toEqual({
       kind: 'capture-rect',

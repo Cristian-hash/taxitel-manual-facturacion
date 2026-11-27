@@ -243,9 +243,10 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
 
   it('keeps actions pinned outside scrollable .tooltip-content and respects prefers-reduced-motion on feedback', async () => {
     const doc = TestBed.inject(DOCUMENT);
-    const win = doc.defaultView;
-    const matchMediaSpy = win
-      ? vi.spyOn(win, 'matchMedia').mockReturnValue({
+    const win = doc.defaultView as (Window & { matchMedia?: typeof window.matchMedia }) | null;
+    const originalMatchMedia = win?.matchMedia;
+    if (win) {
+      win.matchMedia = vi.fn().mockReturnValue({
         matches: true,
         media: '(prefers-reduced-motion: reduce)',
         onchange: null,
@@ -254,38 +255,43 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),
-      } as unknown as MediaQueryList)
-      : null;
+      } as unknown as MediaQueryList);
+    }
 
-    const fixture = TestBed.createComponent(TourTooltipComponent);
-    fixture.componentRef.setInput('step', sampleStep);
-    fixture.componentRef.setInput('canGoNext', true);
-    fixture.componentRef.setInput('viewport', { width: 360, height: 740 });
-    fixture.detectChanges();
+    try {
+      const fixture = TestBed.createComponent(TourTooltipComponent);
+      fixture.componentRef.setInput('step', sampleStep);
+      fixture.componentRef.setInput('canGoNext', true);
+      fixture.componentRef.setInput('viewport', { width: 360, height: 740 });
+      fixture.detectChanges();
 
-    const host = fixture.nativeElement as HTMLElement;
-    const content = host.querySelector('.tooltip-content') as HTMLElement;
-    const actions = host.querySelector('.tooltip-actions') as HTMLElement;
-    const nextBtn = host.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
+      const host = fixture.nativeElement as HTMLElement;
+      const content = host.querySelector('.tooltip-content') as HTMLElement;
+      const actions = host.querySelector('.tooltip-actions') as HTMLElement;
+      const nextBtn = host.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
 
-    expect(content).toBeTruthy();
-    expect(actions).toBeTruthy();
-    expect(content.contains(nextBtn)).toBe(false);
+      expect(content).toBeTruthy();
+      expect(actions).toBeTruthy();
+      expect(content.contains(nextBtn)).toBe(false);
 
-    Object.defineProperty(content, 'scrollHeight', { value: 320, configurable: true });
-    Object.defineProperty(content, 'clientHeight', { value: 180, configurable: true });
-    const scrollToSpy = vi.fn();
-    content.scrollTo = scrollToSpy;
+      Object.defineProperty(content, 'scrollHeight', { value: 320, configurable: true });
+      Object.defineProperty(content, 'clientHeight', { value: 180, configurable: true });
+      const scrollToSpy = vi.fn();
+      content.scrollTo = scrollToSpy;
 
-    fixture.componentRef.setInput('feedback', {
-      kind: 'success',
-      message: '¡Correcto! Muy bien.',
-      timestamp: 2,
-    });
-    fixture.detectChanges();
-    await Promise.resolve();
+      fixture.componentRef.setInput('feedback', {
+        kind: 'success',
+        message: '¡Correcto! Muy bien.',
+        timestamp: 2,
+      });
+      fixture.detectChanges();
+      await Promise.resolve();
 
-    expect(scrollToSpy).toHaveBeenCalledWith({ top: 320, behavior: 'auto' });
-    matchMediaSpy?.mockRestore();
+      expect(scrollToSpy).toHaveBeenCalledWith({ top: 320, behavior: 'auto' });
+    } finally {
+      if (win) {
+        win.matchMedia = originalMatchMedia as typeof window.matchMedia;
+      }
+    }
   });
 });

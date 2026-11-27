@@ -81,6 +81,9 @@
   color: var(--tx-text-secondary);
   border-radius: var(--tx-radius-sm);
   cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.1rem;
   padding: 2px 6px;
 
   &:focus-visible {
@@ -90,21 +93,21 @@
 
 .tooltip-title {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 
 .tooltip-body {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  line-height: 1.5;
   color: var(--tx-text-primary);
 }
 
 .tooltip-tips {
   margin: 0;
   padding-left: 18px;
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   color: var(--tx-text-secondary);
   display: grid;
   gap: 4px;
@@ -113,7 +116,7 @@
 .tooltip-feedback {
   padding: 8px 10px;
   border-radius: var(--tx-radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.92rem;
   font-weight: 600;
   background: var(--tx-bg-subtle);
   color: var(--tx-text-primary);
@@ -143,6 +146,7 @@
 .tooltip-actions {
   flex-shrink: 0;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
@@ -159,8 +163,9 @@
 .btn-secondary,
 .btn-ghost {
   border-radius: var(--tx-radius-sm);
-  padding: 7px 12px;
-  font-size: 0.84rem;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
   font-weight: 700;
   cursor: pointer;
 

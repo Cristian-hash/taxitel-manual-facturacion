@@ -2,7 +2,7 @@
   "id": "parte2",
   "schemaVersion": 2,
   "title": "Realizar un Viaje por Aplicativo",
-  "description": "Aprende a recibir solicitudes en estado Disponible, interpretar la regla de las dos distancias, negociar tu tarifa, llegar al punto de recojo, usar las herramientas de viaje y finalizar el servicio.",
+  "description": "Aprende a recibir un pedido, dar tu precio, recoger al pasajero y terminar el viaje.",
   "source": {
     "document": "Parte_2_ok.pdf",
     "page": 1,
@@ -12,36 +12,36 @@
     {
       "id": "p2-proc-disponible",
       "order": 1,
-      "title": "Ponerse en Disponible y recibir solicitudes",
-      "summary": "Activar el estado Disponible y reconocer cómo llegan las ofertas de viaje en la lista.",
+      "title": "Recibir pedidos",
+      "summary": "Ponte Disponible y mira los pedidos que llegan.",
       "stepIds": ["p2-s01", "p2-s02"]
     },
     {
       "id": "p2-proc-distancias",
       "order": 2,
-      "title": "Interpretar las dos distancias de la oferta",
-      "summary": "Distinguir la distancia hacia el pasajero de la distancia del trayecto hacia el destino.",
+      "title": "Entender las dos distancias",
+      "summary": "Aprende a leer cuánto falta hasta el pasajero y hasta el destino.",
       "stepIds": ["p2-s03"]
     },
     {
       "id": "p2-proc-cotizar",
       "order": 3,
-      "title": "Cotizar tarifa y esperar respuesta",
-      "summary": "Ajustar el monto con − / + en Datos del servicio, pulsar ACEPTAR y esperar confirmación.",
+      "title": "Dar tu precio",
+      "summary": "Ajusta el precio, envíalo y espera la respuesta.",
       "stepIds": ["p2-s04", "p2-s05"]
     },
     {
       "id": "p2-proc-origen",
       "order": 4,
-      "title": "Llegada al origen (EN SITIO) y barra de viaje",
-      "summary": "Confirmar llegada en sitio y conocer A50, Chat Base e Información / Cancelar viaje.",
+      "title": "Llegar donde el pasajero",
+      "summary": "Avisa que llegaste y conoce los botones del viaje.",
       "stepIds": ["p2-s06", "p2-s07", "p2-s08", "p2-s09"]
     },
     {
       "id": "p2-proc-ejecucion",
       "order": 5,
-      "title": "Iniciar viaje con el pasajero y finalizar",
-      "summary": "Presionar INICIAR SERVICIO cuando el diamante aborde la unidad y FINALIZAR en destino.",
+      "title": "Hacer y terminar el viaje",
+      "summary": "Inicia el viaje cuando el pasajero suba y termínalo en el destino.",
       "stepIds": ["p2-s10", "p2-s11"]
     }
   ],
@@ -51,11 +51,9 @@
       "order": 1,
       "procedureId": "p2-proc-disponible",
       "modality": "PRACTICO",
-      "title": "Activar el estado Disponible",
-      "instruction": "Cuando desees recibir servicios a través del aplicativo, abre Cambiar estado y toca 'Disponible'.",
-      "tips": [
-        "La flecha roja señala la opción con el ícono verde del enchufe."
-      ],
+      "title": "Ponerte Disponible",
+      "instruction": "Toca Disponible para recibir pedidos.",
+      "tips": [],
       "businessRuleIds": ["RN-03"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -96,11 +94,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca la opción 'Disponible' en el diálogo Cambiar estado.",
+        "prompt": "Toca Disponible para recibir pedidos.",
         "targetHotspotId": "hs-p2-s01-disponible",
         "successMessage": "¡Listo! Ya estás conectado en Disponible para recibir ofertas.",
-        "errorMessage": "Toca el recuadro de 'Disponible' señalado con la flecha roja.",
-        "allowSkip": true
+        "errorMessage": "Toca la opción Disponible (ícono verde).",
+        "allowSkip": false
       },
       "simulatorScreenId": "dlg-cambiar-estado"
     },
@@ -109,10 +107,10 @@
       "order": 2,
       "procedureId": "p2-proc-disponible",
       "modality": "EXPLICATIVO",
-      "title": "Visualizar las solicitudes entrantes",
-      "instruction": "En Disponible podrás visualizar en pantalla las solicitudes de servicio conforme llegan de los pasajeros.",
+      "title": "Ver los pedidos",
+      "instruction": "Los pedidos de los pasajeros aparecen aquí, uno debajo de otro.",
       "tips": [
-        "Cada tarjeta muestra antigüedad, origen, destino, distancias, estrellas del cliente y monto."
+        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
       ],
       "businessRuleIds": ["RN-06", "RN-11"],
       "source": {
@@ -166,10 +164,10 @@
       "order": 3,
       "procedureId": "p2-proc-distancias",
       "modality": "EXPLICATIVO",
-      "title": "PUNTO IMPORTANTE: Regla de las dos distancias",
-      "instruction": "Antes de cotizar, distingue siempre los dos valores de distancia de la tarjeta: (1) la distancia superior junto al origen es desde tu unidad hasta el cliente; (2) la distancia inferior junto al destino es desde el punto de recojo hasta el destino final.",
+      "title": "Importante: las dos distancias",
+      "instruction": "Cada pedido tiene dos distancias. La de arriba es hasta el pasajero. La de abajo es el viaje hasta el destino.",
       "tips": [
-        "En la lámina de ejemplo: 0 mtrs. es la distancia de tu vehículo al cliente y 7.3 Kms. es el recorrido del cliente hacia el aeropuerto."
+        "Ejemplo: 75 m hasta el pasajero y 7.3 km hasta el aeropuerto."
       ],
       "businessRuleIds": ["RN-10", "RN-11"],
       "source": {
@@ -230,12 +228,9 @@
       "order": 4,
       "procedureId": "p2-proc-cotizar",
       "modality": "PRACTICO",
-      "title": "Datos del servicio y negociación con − / +",
-      "instruction": "Al tocar una oferta entras a 'Datos del servicio'. Revisa el mapa y la distancia de recojo, ajusta tu tarifa usando los botones 'menos' (−) y 'más' (+) y toca ACEPTAR para enviar tu propuesta.",
-      "tips": [
-        "En el ejemplo se sube la propuesta a S/ 21.50 antes de enviarla.",
-        "Puedes tocar + o − las veces necesarias antes de presionar ACEPTAR."
-      ],
+      "title": "Dar tu precio",
+      "instruction": "Ajusta el precio con − y +, y toca ACEPTAR.",
+      "tips": [],
       "businessRuleIds": ["RN-06", "RN-07", "RN-10"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -307,11 +302,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón verde 'ACEPTAR' al pie de Datos del servicio.",
+        "prompt": "Ajusta el precio con − y +, y toca ACEPTAR.",
         "targetHotspotId": "hs-p2-s04-aceptar",
         "successMessage": "¡Correcto! Tu propuesta fue enviada al pasajero.",
-        "errorMessage": "Toca la barra verde 'ACEPTAR' en la parte inferior de la segunda captura.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón verde ACEPTAR, abajo.",
+        "allowSkip": false
       },
       "simulatorScreenId": "datos-servicio"
     },
@@ -320,10 +315,10 @@
       "order": 5,
       "procedureId": "p2-proc-cotizar",
       "modality": "EXPLICATIVO",
-      "title": "Esperando respuesta del cliente",
-      "instruction": "Tras enviar tu precio aparece el mapa con la barra de tiempo y el mensaje 'Esperando respuesta del cliente...'. Además muestra cuántos conductores están cotizando ese viaje.",
+      "title": "Esperar la respuesta",
+      "instruction": "Espera a que el pasajero acepte tu precio.",
       "tips": [
-        "Si deseas desistir antes de que responda el cliente, puedes tocar el botón rojo 'Cancelar' en la esquina superior derecha."
+        "Si ya no quieres el viaje, toca Cancelar, arriba a la derecha."
       ],
       "businessRuleIds": ["RN-08", "RN-09"],
       "source": {
@@ -364,10 +359,10 @@
       "order": 6,
       "procedureId": "p2-proc-origen",
       "modality": "PRACTICO",
-      "title": "Confirmar llegada en el punto (EN SITIO)",
-      "instruction": "Una vez aceptado el viaje te diriges al punto de recogida usando Waze o Google Maps arriba a la derecha. Cuando llegues físicamente al lugar, presiona el botón azul 'EN SITIO'.",
+      "title": "Avisar que llegaste",
+      "instruction": "Cuando llegues donde el pasajero, toca EN SITIO.",
       "tips": [
-        "Observa si aparece la etiqueta con huella 'SERVICIO PET FRIENDLY', el método de pago (YAPE o EFECTIVO) y el botón telefónico azul para llamar al cliente."
+        "Para llegar, usa Waze o Google Maps (arriba a la derecha)."
       ],
       "businessRuleIds": ["RN-12", "RN-24", "RN-25", "RN-26", "RN-27"],
       "source": {
@@ -409,11 +404,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón azul 'EN SITIO' para avisar que ya estás en el punto de recogida.",
+        "prompt": "Cuando llegues donde el pasajero, toca EN SITIO.",
         "targetHotspotId": "hs-p2-s06-en-sitio",
         "successMessage": "¡Correcto! El pasajero sabe que llegaste al punto.",
-        "errorMessage": "Toca el botón azul inferior 'EN SITIO'.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón azul EN SITIO, abajo.",
+        "allowSkip": false
       },
       "simulatorScreenId": "viaje-origen"
     },
@@ -422,11 +417,9 @@
       "order": 7,
       "procedureId": "p2-proc-origen",
       "modality": "PRACTICO",
-      "title": "Botón A50 (Emergencia durante el viaje)",
-      "instruction": "En la barra intermedia de servicio cuentas con tres herramientas. La primera es 'A50': al tocarla despliega el diálogo de alerta de emergencia hacia la central.",
-      "tips": [
-        "Úsalo únicamente ante una emergencia o situación de peligro real."
-      ],
+      "title": "Botón A50 (emergencia)",
+      "instruction": "Si estás en peligro durante el viaje, toca A50.",
+      "tips": [],
       "businessRuleIds": ["RN-18", "RN-19"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -483,11 +476,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón 'A50' enmarcado en rojo en la primera captura.",
+        "prompt": "Si estás en peligro durante el viaje, toca A50.",
         "targetHotspotId": "hs-p2-s07-a50",
         "successMessage": "¡Bien! A50 abre el diálogo de alerta de emergencia durante el servicio.",
-        "errorMessage": "Toca el botón 'A50' a la izquierda de la barra intermedia.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón A50, a la izquierda.",
+        "allowSkip": false
       },
       "simulatorScreenId": "dlg-alerta"
     },
@@ -496,11 +489,9 @@
       "order": 8,
       "procedureId": "p2-proc-origen",
       "modality": "PRACTICO",
-      "title": "Botón Chat Base durante el viaje",
-      "instruction": "La herramienta central 'Chat Base' abre directamente la bandeja de Mensajes para comunicarte con la operadora sin perder tu viaje en curso.",
-      "tips": [
-        "Te permite consultar rápidamente si surge algún inconveniente en el recojo o ruta."
-      ],
+      "title": "Botón Chat Base",
+      "instruction": "Para escribir a la operadora durante el viaje, toca Chat Base.",
+      "tips": [],
       "businessRuleIds": ["RN-20", "RN-28"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -557,11 +548,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca 'Chat Base' en el centro de la barra intermedia.",
+        "prompt": "Para escribir a la operadora durante el viaje, toca Chat Base.",
         "targetHotspotId": "hs-p2-s08-chat",
         "successMessage": "¡Correcto! Chat Base conecta directo con los mensajes de la operadora.",
-        "errorMessage": "Toca el botón central 'Chat Base' señalado en rojo.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón Chat Base, al centro.",
+        "allowSkip": false
       },
       "simulatorScreenId": "mensajes"
     },
@@ -570,10 +561,10 @@
       "order": 9,
       "procedureId": "p2-proc-origen",
       "modality": "PRACTICO",
-      "title": "Información del viaje y Cancelar viaje",
-      "instruction": "El tercer botón 'Información' abre el detalle completo del servicio (pasajero, origen, destino y tarifa). Allí encontrarás también el botón rojo 'Cancelar viaje ✕' si necesitas anular el servicio.",
+      "title": "Botón Información",
+      "instruction": "Para ver los datos del viaje, toca Información.",
       "tips": [
-        "Desde 'Información del viaje' también tienes un acceso directo para llamar al cliente."
+        "Ahí también puedes cancelar el viaje."
       ],
       "businessRuleIds": ["RN-21", "RN-27"],
       "source": {
@@ -639,11 +630,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón 'Información' a la derecha de la barra intermedia.",
+        "prompt": "Para ver los datos del viaje, toca Información.",
         "targetHotspotId": "hs-p2-s09-info",
         "successMessage": "¡Excelente! Aquí ves el detalle completo y la opción Cancelar viaje.",
-        "errorMessage": "Toca 'Información' en el recuadro rojo a la derecha de la barra intermedia.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón Información, a la derecha.",
+        "allowSkip": false
       },
       "simulatorScreenId": "info-viaje"
     },
@@ -652,11 +643,9 @@
       "order": 10,
       "procedureId": "p2-proc-ejecucion",
       "modality": "PRACTICO",
-      "title": "INICIAR SERVICIO con el pasajero a bordo",
-      "instruction": "Tras pulsar EN SITIO aparecerá el botón verde 'INICIAR SERVICIO'. Presiónalo únicamente cuando nuestro diamante (cliente) ya haya subido a la unidad y te indique 'Vamos a nuestro destino'.",
-      "tips": [
-        "No inicies el servicio antes de que el pasajero aborde el vehículo."
-      ],
+      "title": "Iniciar el viaje",
+      "instruction": "Cuando el pasajero suba al auto, toca INICIAR SERVICIO.",
+      "tips": [],
       "businessRuleIds": ["RN-13"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -697,11 +686,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón verde 'INICIAR SERVICIO' cuando el pasajero esté en la unidad.",
+        "prompt": "Cuando el pasajero suba al auto, toca INICIAR SERVICIO.",
         "targetHotspotId": "hs-p2-s10-iniciar",
         "successMessage": "¡Viaje iniciado! Ahora el encabezado cambia hacia el Destino.",
-        "errorMessage": "Toca el botón verde inferior 'INICIAR SERVICIO'.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón verde INICIAR SERVICIO, abajo.",
+        "allowSkip": false
       },
       "simulatorScreenId": "viaje-origen"
     },
@@ -710,11 +699,9 @@
       "order": 11,
       "procedureId": "p2-proc-ejecucion",
       "modality": "PRACTICO",
-      "title": "FINALIZAR el viaje al llegar al destino",
-      "instruction": "La pantalla muestra ahora el encabezado 'Destino:' con la dirección final. Una vez que llegues al punto de destino con tu pasajero, presiona el botón rojo 'FINALIZAR'.",
-      "tips": [
-        "Con esto concluye el flujo principal de un viaje por aplicativo."
-      ],
+      "title": "Terminar el viaje",
+      "instruction": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+      "tips": [],
       "businessRuleIds": ["RN-14", "RN-17"],
       "source": {
         "document": "Parte_2_ok.pdf",
@@ -755,11 +742,11 @@
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón rojo 'FINALIZAR' para concluir el viaje.",
+        "prompt": "Al llegar al destino, toca el botón rojo FINALIZAR.",
         "targetHotspotId": "hs-p2-s11-finalizar",
         "successMessage": "¡Excelente! Completaste el Módulo 2 de Viaje por Aplicativo.",
-        "errorMessage": "Toca el botón rojo inferior 'FINALIZAR'.",
-        "allowSkip": true
+        "errorMessage": "Toca el botón rojo FINALIZAR, abajo.",
+        "allowSkip": false
       },
       "simulatorScreenId": "viaje-destino"
     }

@@ -132,7 +132,9 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
 
     const hostEl = harness.routeNativeElement as HTMLElement;
     expect(tourEngine.currentStepIndex()).toBe(0);
-    expect(hostEl.querySelector('.notice-banner')?.textContent).toContain('DA-09');
+    expect(hostEl.querySelector('.notice-banner')?.textContent).toContain(
+      'Primero completa los pasos anteriores'
+    );
 
     // Índice lateral deshabilita pasos 2 y 3 inicialmente
     const btnStep3 = hostEl.querySelector('[data-step-id="s3"]') as HTMLButtonElement;
@@ -207,6 +209,32 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     await harness.fixture.whenStable();
     harness.fixture.detectChanges();
     expect((harness.routeNativeElement as HTMLElement).querySelector('.state-card--error')).not.toBeNull();
+    httpTesting.verify();
+  });
+
+  it('enables Next from the start on practical steps, preserves visual highlights/hotspots and advances freely', async () => {
+    const httpTesting = TestBed.inject(HttpTestingController);
+    const progress = TestBed.inject(ProgressService);
+    const tourEngine = TestBed.inject(TourEngineService);
+
+    const harness = await RouterTestingHarness.create('/capacitacion/parte1/paso/1');
+    httpTesting.expectOne('/content/parte1/module.json').flush(sampleModule);
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    const hostEl = harness.routeNativeElement as HTMLElement;
+    const nextBtn = hostEl.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
+    expect(nextBtn).toBeTruthy();
+    expect(nextBtn.disabled).toBe(false);
+    expect(hostEl.querySelector('[data-hotspot-id="hs-conductor"]')).toBeTruthy();
+    expect(hostEl.querySelector('[data-highlight-id="hl-1"]')).toBeTruthy();
+
+    nextBtn.click();
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    expect(tourEngine.currentStepIndex()).toBe(1);
+    expect(progress.getModuleProgress('parte1').completedStepIds).toContain('s1');
     httpTesting.verify();
   });
 });

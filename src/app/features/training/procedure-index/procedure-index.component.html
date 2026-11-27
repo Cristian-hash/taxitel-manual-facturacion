@@ -1,11 +1,11 @@
 <nav class="proc-index-card" aria-label="Índice de procedimientos">
-  <details class="proc-accordion" open>
+  <details class="proc-accordion" [open]="expanded()">
     <summary class="proc-summary">
-      <span>Procedimientos del módulo</span>
+      <span>Ver todos los pasos</span>
       @if (moduleCompleted()) {
-        <span class="badge-free">Revisión libre</span>
+        <span class="badge-free">Repaso libre</span>
       } @else {
-        <span class="badge-seq">Progresivo (DA-09)</span>
+        <span class="badge-seq">En orden</span>
       }
     </summary>
 

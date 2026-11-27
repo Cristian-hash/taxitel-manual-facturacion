@@ -58,5 +58,6 @@ export interface TourConfig {
   readonly description: string;
   readonly scope: TourScope;
   readonly initialSimulatorScenarioId?: string;
+  readonly allowFreeAdvance?: boolean;
   readonly steps: readonly TourStep[];
 }

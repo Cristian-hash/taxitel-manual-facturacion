@@ -190,4 +190,33 @@ describe('TourEngineService', () => {
 
     sub.unsubscribe();
   });
+
+  it('does not emit success feedback when the step has no successMessage', () => {
+    const configWithoutSuccess: TourConfig = {
+      ...tourConfig,
+      steps: tourConfig.steps.map((s) =>
+        s.id === 's-prac' ? { ...s, successMessage: undefined } : s
+      ),
+    };
+
+    service.start(configWithoutSuccess, 1);
+    expect(
+      service.submitAction({
+        targetId: 'btn-en-sitio',
+        actionType: 'ARRIVE_AT_PICKUP_EN_SITIO',
+      })
+    ).toBe(true);
+    expect(service.isCurrentStepUnlocked()).toBe(true);
+    expect(service.lastFeedback()).toBeNull();
+  });
+
+  it('allows advancing from initial step without submitAction when allowFreeAdvance is true', () => {
+    service.start({ ...tourConfig, allowFreeAdvance: true }, 1);
+    expect(service.canGoNext()).toBe(true);
+    expect(service.isCurrentStepUnlocked()).toBe(false);
+
+    service.next();
+    expect(service.stepOutcomes()[1]).toBe('completed');
+    expect(service.currentStepIndex()).toBe(2);
+  });
 });

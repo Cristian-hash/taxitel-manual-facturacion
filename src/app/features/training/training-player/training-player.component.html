@@ -1,16 +1,16 @@
 <section class="player-shell">
   @if (loading()) {
-    <div class="state-card" role="status">Cargando contenido del módulo...</div>
+    <div class="state-card" role="status">Cargando...</div>
   } @else if (loadError(); as err) {
     <div class="state-card state-card--error" role="alert">
       <h2>Módulo no disponible</h2>
       <p>{{ err }}</p>
-      <a class="back-link" routerLink="/modulos">← Volver al catálogo de módulos</a>
+      <a class="back-link" routerLink="/modulos">← Volver a módulos</a>
     </div>
   } @else if (loadedModule(); as mod) {
     <header class="player-header">
       <div class="header-top">
-        <a class="back-link" routerLink="/modulos">← Catálogo</a>
+        <a class="back-link" routerLink="/modulos">← Módulos</a>
         <div class="header-actions">
           @if (isTourCompleted()) {
             <button type="button" class="control-btn" (click)="onRestart()">
@@ -25,7 +25,6 @@
       </div>
 
       <h1 class="module-title">{{ mod.title }}</h1>
-      <p class="module-desc">{{ mod.description }}</p>
 
       <app-tour-progress
         [title]="mod.title"
@@ -47,18 +46,18 @@
     @if (isTourCompleted()) {
       <div class="completion-banner" role="status">
         <div>
-          <strong>Módulo completado.</strong> Ya tienes habilitada la navegación libre por todos los pasos (DA-09).
+          <strong>¡Módulo terminado!</strong> Ya puedes repasar cualquier paso.
         </div>
         <div class="completion-actions">
           <button type="button" class="control-btn control-btn--primary" (click)="onReviewStep(0)">
-            Revisar paso 1
+            Repasar desde el paso 1
           </button>
-          <a class="back-link" routerLink="/modulos">Ir al catálogo</a>
+          <a class="back-link" routerLink="/modulos">Volver a módulos</a>
         </div>
       </div>
     } @else if (isTourPaused()) {
       <div class="paused-banner" role="status">
-        <span>Guía en pausa: puedes examinar la captura libremente.</span>
+        <span>Guía en pausa. Puedes mirar la imagen con calma.</span>
         <button type="button" class="control-btn control-btn--primary" (click)="onTogglePause()">
           Reanudar guía
         </button>
@@ -75,32 +74,19 @@
           [skippedStepIds]="skippedStepIdsSet()"
           [maxAllowedStepIndex]="maxAllowedStepIndex()"
           [moduleCompleted]="moduleCompleted()"
+          [expanded]="isWideViewport()"
           (stepSelected)="onSelectStep($event)"
         />
       </aside>
 
       <main class="player-stage">
         @if (activeStep(); as step) {
-          <div class="step-meta-card">
-            <div class="step-meta-top">
-              <span class="modality-badge" [attr.data-modality]="step.modality">
-                {{ step.modality }}
-              </span>
-              <span class="source-tag">
-                Fuente: {{ step.source.document }}, pág. {{ step.source.page }}
-              </span>
+          @if (tourEngine.status() !== 'running') {
+            <div class="step-meta-card">
+              <h2 class="step-heading">{{ step.order }}. {{ step.title }}</h2>
+              <p class="step-instruction">{{ step.instruction }}</p>
             </div>
-            <h2 class="step-heading">{{ step.order }}. {{ step.title }}</h2>
-            <p class="step-instruction">{{ step.instruction }}</p>
-
-            @if (step.businessRuleIds.length > 0) {
-              <div class="rule-tags">
-                @for (rn of step.businessRuleIds; track $index) {
-                  <span class="rule-tag">{{ rn }}</span>
-                }
-              </div>
-            }
-          </div>
+          }
 
           <app-capture-stage
             [captures]="step.captures"
@@ -127,8 +113,9 @@
         [targetRect]="resolvedTarget()?.found ? resolvedTarget()!.rectPx : null"
         [canGoPrev]="tourEngine.canGoPrev()"
         [canGoNext]="tourEngine.canGoNext()"
-        [canSkip]="tourEngine.canSkip()"
+        [canSkip]="false"
         [feedback]="tourEngine.lastFeedback()"
+        [showSource]="false"
         (prevClicked)="tourEngine.prev()"
         (nextClicked)="tourEngine.next()"
         (skipClicked)="tourEngine.skipStep()"

@@ -50,12 +50,11 @@ export function mapTrainingModuleToTourConfig(module: TrainingModule): TourConfi
     tips: step.tips,
     target: resolveStepTarget(step),
     preferredPlacement: 'auto',
-    allowSkip: step.practiceConfig?.allowSkip ?? false,
+    allowSkip: false,
     expectedAction:
       step.modality === 'PRACTICO' && step.practiceConfig
         ? { targetId: step.practiceConfig.targetHotspotId }
         : undefined,
-    successMessage: step.practiceConfig?.successMessage,
     errorMessage: step.practiceConfig?.errorMessage,
     source: step.source,
   }));
@@ -65,6 +64,7 @@ export function mapTrainingModuleToTourConfig(module: TrainingModule): TourConfi
     title: module.title,
     description: module.description,
     scope: 'training-captures',
+    allowFreeAdvance: true,
     steps,
   };
 }

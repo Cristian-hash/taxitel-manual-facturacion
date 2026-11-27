@@ -34,11 +34,12 @@ function buildAnonymizationOverlaySvg(width, height, regions) {
     }
 
     const fontSize = region.fontSize ?? 11;
+    const fontWeight = region.fontWeight ?? 'bold';
     const isCenter = region.align === 'center';
     const textX = isCenter ? region.x + region.width / 2 : region.x + 6;
     const textAnchor = isCenter ? 'middle' : 'start';
     const textY = region.y + region.height / 2 + fontSize * 0.34;
-    const textEl = `<text x="${textX}" y="${textY}" font-family="Arial,Helvetica,sans-serif" font-size="${fontSize}" font-weight="bold" fill="${region.textColor}" text-anchor="${textAnchor}">${escapeXml(region.label)}</text>`;
+    const textEl = `<text x="${textX}" y="${textY}" font-family="Arial,Helvetica,sans-serif" font-size="${fontSize}" font-weight="${fontWeight}" fill="${region.textColor}" text-anchor="${textAnchor}">${escapeXml(region.label)}</text>`;
     return `${rectEl}${textEl}`;
   });
 

@@ -188,4 +188,31 @@ describe('TourTargetResolverService', () => {
       inline: 'nearest',
     });
   });
+
+  it('reads visualViewport dimensions when available (virtual keyboard shrink)', () => {
+    const win = doc.defaultView as (Window & { visualViewport?: unknown }) | null;
+    const originalVV = win?.visualViewport;
+    if (win) {
+      Object.defineProperty(win, 'visualViewport', {
+        configurable: true,
+        value: {
+          width: 390,
+          height: 410,
+          addEventListener: vi.fn(),
+          removeEventListener: vi.fn(),
+        },
+      });
+    }
+
+    try {
+      expect(service.getViewport()).toEqual({ width: 390, height: 410 });
+    } finally {
+      if (win) {
+        Object.defineProperty(win, 'visualViewport', {
+          configurable: true,
+          value: originalVV,
+        });
+      }
+    }
+  });
 });

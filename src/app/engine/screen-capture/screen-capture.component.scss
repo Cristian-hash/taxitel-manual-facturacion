@@ -1,3 +1,5 @@
+@use '../../../styles/mixins' as mixins;
+
 :host {
   display: block;
   width: 100%;
@@ -8,7 +10,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .capture-stage {
@@ -18,6 +20,16 @@
   overflow: hidden;
   border-radius: 10px;
   background: var(--tx-bg-subtle);
+  scroll-margin-top: 64px;
+
+  &.is-portrait {
+    --tx-mobile-stage-max-h: clamp(340px, calc(100dvh - 210px), 640px);
+    width: min(100%, calc(var(--tx-mobile-stage-max-h) * var(--capture-ratio, 0.52)));
+
+    @include mixins.respond-from(tablet) {
+      width: 100%;
+    }
+  }
 }
 
 .capture-img {
@@ -26,10 +38,4 @@
   height: 100%;
   object-fit: contain;
   user-select: none;
-}
-
-.capture-caption {
-  font-size: 0.85rem;
-  color: var(--tx-text-secondary);
-  text-align: center;
 }

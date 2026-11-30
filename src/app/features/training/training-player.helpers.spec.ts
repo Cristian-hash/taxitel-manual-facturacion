@@ -89,6 +89,7 @@ describe('training-player.helpers (DA-09 & TourConfig mapper)', () => {
     });
     expect(tour.steps[0].allowSkip).toBe(false);
     expect(tour.steps[0].expectedAction).toEqual({ targetId: 'hs-1' });
+    expect(tour.steps[0].successMessage).toBeUndefined();
     expect(tour.steps[1].target).toEqual({
       kind: 'capture-rect',
       captureId: 'img-2',

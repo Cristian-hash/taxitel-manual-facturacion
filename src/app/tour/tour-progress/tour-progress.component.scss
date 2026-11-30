@@ -3,11 +3,16 @@
 .progress-shell {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 4px;
+  padding: 6px 10px;
   background: var(--tx-bg-surface);
   border: 1px solid var(--tx-border);
   border-radius: var(--tx-radius-md);
+
+  @include mixins.respond-from(tablet) {
+    gap: 8px;
+    padding: 10px 14px;
+  }
 }
 
 .progress-top {
@@ -39,14 +44,31 @@
 }
 
 .restart-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
   border: 1px solid var(--tx-border);
   background: var(--tx-bg-subtle);
   color: var(--tx-text-primary);
   border-radius: var(--tx-radius-sm);
-  padding: 4px 9px;
-  font-size: 0.78rem;
+  padding: 4px 10px;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+
+  @include mixins.respond-from(tablet) {
+    min-height: 40px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      background: var(--tx-border);
+    }
+  }
 
   &:focus-visible {
     @include mixins.focus-ring;
@@ -66,23 +88,25 @@
 
 .segment-item {
   flex: 1;
-  height: 8px;
-  padding: 0;
+  height: 24px;
+  padding: 8px 0;
   border: none;
   border-radius: var(--tx-radius-pill);
-  background: var(--tx-bg-subtle);
+  background-color: var(--tx-bg-subtle);
+  background-clip: content-box;
   cursor: pointer;
+  touch-action: manipulation;
 
   &[data-state='completed'] {
-    background: var(--tx-brand-green);
+    background-color: var(--tx-brand-green);
   }
 
   &[data-state='skipped'] {
-    background: var(--tx-brand-amber);
+    background-color: var(--tx-brand-amber);
   }
 
   &[data-state='active'] {
-    background: var(--tx-brand-blue);
+    background-color: var(--tx-brand-blue);
   }
 
   &:focus-visible {

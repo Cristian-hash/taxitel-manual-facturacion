@@ -87,9 +87,16 @@
   color: var(--tx-text-primary);
   font-size: 0.92rem;
   cursor: pointer;
+  touch-action: manipulation;
 
-  &:hover:not(:disabled) {
-    border-color: var(--tx-brand-blue);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) {
+      border-color: var(--tx-brand-blue);
+      background: var(--tx-bg-subtle);
+    }
+  }
+
+  &:active:not(:disabled) {
     background: var(--tx-bg-subtle);
   }
 

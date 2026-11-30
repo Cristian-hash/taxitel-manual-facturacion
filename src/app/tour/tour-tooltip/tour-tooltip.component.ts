@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { TourStep } from '../../core/models';
 import { TargetRectPx, TourFeedback, ViewportRect } from '../tour.types';
+import { listenViewportChanges, readEffectiveViewport } from '../viewport.utils';
 import { TooltipSize, computeTooltipPosition } from './tooltip-position';
 
 const DEFAULT_CENTER_RECT: TargetRectPx = {
@@ -131,11 +132,10 @@ export class TourTooltipComponent {
 
   constructor() {
     const win = this.doc.defaultView;
-    if (win) {
-      const onResize = () => this.windowViewport.set(this.readWindowViewport());
-      win.addEventListener('resize', onResize, { passive: true });
-      this.destroyRef.onDestroy(() => win.removeEventListener('resize', onResize));
-    }
+    const disposeViewport = listenViewportChanges(win, () =>
+      this.windowViewport.set(readEffectiveViewport(this.doc))
+    );
+    this.destroyRef.onDestroy(disposeViewport);
 
     effect((onCleanup) => {
       this.step().id;
@@ -244,10 +244,6 @@ export class TourTooltipComponent {
   }
 
   private readWindowViewport(): ViewportRect {
-    const win = this.doc.defaultView;
-    return {
-      width: win?.innerWidth ?? 1280,
-      height: win?.innerHeight ?? 720,
-    };
+    return readEffectiveViewport(this.doc);
   }
 }

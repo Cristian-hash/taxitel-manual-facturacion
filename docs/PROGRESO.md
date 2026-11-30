@@ -1,16 +1,16 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-11-26 (Ejecución 13 — Cierre formal de **Puerta `P4`** aprobado por el Responsable Técnico: `23` archivos / `57` tests en verde)
+> **Última actualización:** 2026-11-30 (Ejecución 14 — Optimización **Mobile First (Enmienda `CA-02`)** en Pasos 11–12, Inicio/Menú, motor visual y `tour/`: `23` archivos / `65` tests en verde y Chrome verificado en `320–1280 px`; **Puerta `P4`** aprobada y **Fase 5 no iniciada**)
 
 ---
 
 ## 1. Estado General del Proyecto
 
-| Campo | Valor actual verificado (2026-11-26) |
+| Campo | Valor actual verificado (2026-11-30) |
 |---|---|
-| **Fase actual** | **Fase 4 cerrada (`T4.1`–`T4.3` + ajuste responsive del tooltip) — ✅ Puerta `P4` aprobada el 2026-11-26** |
-| **Sub-fase** | Modo Capacitación (`TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`), `parte1/module.json` (`12` pasos), `parte2/module.json` (`11` pasos), tooltip *bottom-sheet* acotado en DOM con pie fijo, `DA-09` y verificación *responsive* en Chrome (`23` archivos / `57` tests en verde) |
-| **Versión de arquitectura vigente** | **`v2.3` + Enmienda `CA-01`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
+| **Fase actual** | **Fase 4 cerrada (`T4.1`–`T4.3` + Enmienda Mobile First `CA-02`) — ✅ Puerta `P4` aprobada el 2026-11-26** |
+| **Sub-fase** | Optimización **Mobile First (90 % celulares `320–430 px`)** sobre Pasos 11–12 (`p1-s11`, `p1-s12`), Inicio/Menú/Catálogo (`HomeComponent`, `ShellComponent`, `ModuleListComponent`), `PhoneFrameComponent` adaptativo sin doble bisel en `< 768 px`, selector por pestañas con auto-avance en `CaptureStageComponent`, captura limpia ampliada sin botón zoom ni etiquetas flotantes, hoja compacta del paso a paso y soporte `visualViewport` (`23` archivos / `65` tests en verde) |
+| **Versión de arquitectura vigente** | **`v2.3` + Enmiendas `CA-01` y `CA-02`** ([`docs/ARQUITECTURA_BASE.md`](ARQUITECTURA_BASE.md) y [`docs/ANONIMIZACION_IMAGENES.md`](ANONIMIZACION_IMAGENES.md)) |
 | **Respaldo histórico verificado** | **`v1.1`** ([`docs/historial/ARQUITECTURA_BASE_v1.1.md`](historial/ARQUITECTURA_BASE_v1.1.md) — 72 092 bytes, SHA-256: `3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`) |
 | **Estado del proyecto** | ✅ **PUERTA `P4` APROBADA — En espera de autorización explícita para iniciar Fase 5 (`T5.1`–`T5.3`)** |
 | **Estado de aprobación** | ✅ **`DA-32` y `DA-26` (Opción B) autorizadas** (`useAnonymizedNamesInSimulator = true`, `content-source/` y `.webp` excluidos de Git; `Cloudflare Access / DA-03` sigue obligatorio antes de publicar) |
@@ -186,6 +186,28 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
   - Chrome DevTools sobre `http://localhost:4200`: validados redirección `DA-09` (`/paso/8` → `/paso/1`), recálculo dinámico de `.outside-shield` tras `resize` en vivo, restauración de `"1 completados"` al recargar `/paso/2`, vista panorámica (`1451×746`), `0` overflow horizontal, `0` errores/warnings de consola y `0` peticiones fallidas. Mediciones móviles confirmadas antes y después del feedback: en `360×740`, `.tour-tooltip` acotado en `top: 419, bottom: 728` (`height: 309 <= 740`) con `.tooltip-content` desplazable (`286 > 194`) y `Siguiente` fijo clicable en `(288.68, 696.60)`; en `422×729` (`innerHeight: 730`), `.tour-tooltip` acotado en `top: 420, bottom: 718` (`height: 298 <= 730`) con `.tooltip-content` desplazable (`245 > 183`) y `Siguiente` fijo clicable en `(351.08, 686.60)`. En `768×1024` y `1280×800`, comportamiento flotante de escritorio preservado (`is-sheet: false`) dentro del viewport.
   - `node tools/pdf-extract/verify.mjs --all`, auditoría estática (`0` `any`, `0` cruces `engine/`↔`tour/`, `0` imports de `features/`, `0` imports de `progress-store` en `training/`) y respaldo `v1.1` intactos. **✅ Puerta `P4` aprobada formalmente el 2026-11-26** y registrada localmente en Git. **Fase 5 no iniciada**, en espera de autorización explícita.
 
+### Ejecución 14 — 2026-11-30 — Optimización Mobile First (90 % celulares, Pasos 11–12, Inicio/Menú y Enmienda `CA-02`)
+- [x] **Inspección y reordenamiento de Módulo 1 + mejoras previas sin commit:** reordenado `p1-s05` (`Ver los viajes`, pág. 6) ↔ `p1-s06` (`Elegir Servicio de Calle`, pág. 7) para mantener secuencia continua `1..12` en `public/content/parte1/module.json`, lenguaje cotidiano sin botón `Omitir`, avance libre entre pasos, nombres reales de lugares de Arequipa con `75 mtrs.` de origen y servidor LAN opcional (`start:lan`).
+- [x] **Reescritura y optimización de los Pasos 11 (`p1-s11` Mensajes con la central) y 12 (`p1-s12` Botón de emergencia):**
+  - Documentada en `ARQUITECTURA_BASE.md` (`§0.1 CA-02`) la discrepancia de numeración ("pasos 11 y 12" corresponden a `p1-s11` y `p1-s12` en `parte1/module.json`; la hoja de ruta técnica `§17` usa Fases `0–8` y Tareas `T0.1–T8.4`).
+  - Redacción directa móvil, coordenadas `rect` calibradas (`[6,85,28,14]` para `💬`; `[64,85,32,15]` para `⚠`), resaltados educativos añadidos en las capturas de resultado (`hl-p1-s11-escribir` en `p1-pg11-mensajes`, `hl-p1-s12-cancelar` y `hl-p1-s12-enviar` en `p1-pg12-dlg-alerta`) y mensajes claros de éxito y error propagados vía `training-player.helpers.ts` (`successMessage`).
+- [x] **Motor visual y recorrido guiado Mobile First (`engine/`, `tour/`, `training/`):**
+  - `PhoneFrameComponent`: diseño fluido sin bisel decorativo en `< 768 px` (evita "teléfono dentro de otro teléfono" en móviles manteniendo intacto el marco en tablet/escritorio).
+  - `ScreenCaptureComponent`: carga `decoding="async"` / `loading="lazy"` opcional, tope `1.3×` (`DA-24`) y mayor espacio vertical en móvil (`clamp(340px, calc(100dvh - 210px), 640px)`) sin botón `Ampliar` ni modal extra.
+  - `HighlightOverlayComponent` (sin etiquetas flotantes `.hl-label` sobre la imagen) y `HotspotLayerComponent` (área táctil ampliada `::after` de `8 px` + `touch-action: manipulation`).
+  - `CaptureStageComponent`: pestañas móviles (`role="tablist"`) en pasos multi-captura con cambio automático de la captura 1 a la captura 2 al tocar el hotspot activo; vista lado a lado conservada en `≥ 768 px`.
+  - `TourTooltipComponent`, `TourOverlayComponent` y `TourTargetResolverService`: soporte reactivo de `window.visualViewport` (`src/app/tour/viewport.utils.ts`) frente a teclados virtuales, hoja compacta (`max 195 px`) que cede protagonismo a la captura sin solaparla, botones de `≥ 44 px` en `320 px` y barra de progreso (`TourProgressComponent`) más compacta en móvil.
+- [x] **Simplificación de Inicio, Menú y Catálogo (`HomeComponent`, `ShellComponent`, `ModuleListComponent`):**
+  - `ShellComponent`: barra de navegación en cuadrícula de 3 columnas iguales (`Inicio`, `Módulos`, `Simulador`) con altura mínima `44 px` en móvil y badge compacto de avance; pie resumido en una línea.
+  - `HomeComponent`: portada limpia con CTA principal a todo lo ancho (`min-height: 52 px`), barra de avance compacta, acceso directo a módulos publicados (`Empieza directo`) y enlace discreto al simulador (sin siglas técnicas `H-E2` en portada).
+  - `ModuleListComponent`: tarjetas simplificadas sin tabla técnica de páginas PDF y bloque `Prácticas en el simulador` plegado por defecto (`<details>`).
+- [x] **Verificación ejecutada (distinción estricta entre pruebas automatizadas, navegador/emulador y dispositivo físico):**
+  - **Validación de contenido y activos (`Node.js`):** `npm run validate:content` OK (`4` módulos catalogados | `61` maestras intactas | `61` WebP verificadas | `2 module.json` validados); `node tools/pdf-extract/verify.mjs --all` OK (`4/4` PDF, `61` entradas intactas); SHA-256 de `docs/historial/ARQUITECTURA_BASE_v1.1.md` intacto (`3A64425F081C65417231832B66E6E66AD524F4D33308FB354A698EBB9FFBAE56`); `0` PDFs/PNGs/WebPs en `git ls-files`.
+  - **Pruebas unitarias (`Vitest` / `jsdom`):** `npx ng test --watch=false` → **`23` archivos / `65` tests en verde**.
+  - **Build de producción:** `npm run build` → **`275.66 kB`** (`74.89 kB` transferencia estimada inicial) + 4 chunks *lazy*.
+  - **Navegador en Chrome DevTools (emulador de viewports en PC, `http://localhost:4200`):** verificados `/`, `/modulos`, `/capacitacion/parte1/paso/1`, `/capacitacion/parte1/paso/11` y `/capacitacion/parte1/paso/12` en **`320×568`**, **`360×640`**, **`390×844`**, **`430×932`**, **`768×1024`** y **`1280×800`** con `0` overflow horizontal (`scrollWidth <= innerWidth`), botones `≥ 44 px`, `0` solapamiento sobre `💬` (`p1-s11`) y `⚠` (`p1-s12`), feedback de éxito visible, `0` botones `Ampliar` ni `.hl-label`, imagen móvil ampliada y hoja compacta, `0` errores de consola y `0` peticiones HTTP fallidas.
+  - **Dispositivos físicos reales (`Chrome para Android`, `Samsung Internet`, `Safari para iOS`) y red 3G/4G móvil:** ⏳ **Pendientes de prueba manual en teléfonos físicos** (las comprobaciones hasta ahora corresponden a Vitest + Chrome DevTools en escritorio). **Fase 5 no iniciada**, sin commit adicional aún.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -207,9 +229,9 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 
 | Ruta en el workspace | Estado | Descripción |
 |---|---|---|
-| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (`v2.3 + CA-01`)** | Documento maestro de arquitectura consolidada (21 secciones, `§0` a `§20` + Enmienda `CA-01`) |
+| `docs/ARQUITECTURA_BASE.md` | ✅ **Vigente (`v2.3 + CA-01 + CA-02`)** | Documento maestro de arquitectura consolidada (21 secciones, `§0` a `§20` + Enmiendas `CA-01` y `CA-02`) |
 | `docs/ANONIMIZACION_IMAGENES.md` | ✅ **Vigente (Fase 2)** | Política aplicada bajo `DA-26` Opción B: inventario de `61` maestras (`22` limpias, `39` anonimizadas) y criterios por categoría |
-| `docs/PROGRESO.md` | ✅ **Vigente (`v2.3 + CA-01`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` |
+| `docs/PROGRESO.md` | ✅ **Vigente (`v2.3 + CA-01 + CA-02`)** | Este documento de estado y seguimiento, sincronizado con `ARQUITECTURA_BASE.md` |
 | `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
 | `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fases 0–2 (`T0.3`, `T2.4`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless, SCSS y script `validate:content` |
 | `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |

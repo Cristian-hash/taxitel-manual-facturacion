@@ -23,6 +23,13 @@ function resolveStepTarget(step: Step): TourTarget {
   }
 
   for (const capture of step.captures) {
+    if (step.modality === 'EXPLICATIVO' && capture.width > capture.height) {
+      return {
+        kind: 'capture-rect',
+        captureId: capture.imageId,
+        rect: { x: 0, y: 0, w: 100, h: 100 },
+      };
+    }
     if (capture.highlights.length > 0) {
       return {
         kind: 'capture-rect',

@@ -1,6 +1,26 @@
+@if (hasMultipleCaptures()) {
+  <div class="capture-tabs" role="tablist" aria-label="Pantallas de este paso">
+    @for (capture of captures(); track capture.imageId) {
+      <button
+        type="button"
+        role="tab"
+        class="capture-tab"
+        [class.is-active]="activeCaptureIndex() === $index"
+        [attr.aria-selected]="activeCaptureIndex() === $index"
+        (click)="selectCapture($index)"
+      >
+        {{ captureTabLabel(capture, $index) }}
+      </button>
+    }
+  </div>
+}
+
 <div class="captures-grid" [attr.data-count]="captures().length">
   @for (capture of captures(); track capture.imageId) {
-    <div class="capture-slot">
+    <div
+      class="capture-slot"
+      [class.is-mobile-hidden]="hasMultipleCaptures() && activeCaptureIndex() !== $index"
+    >
       @if (isPortraitCapture(capture)) {
         <app-phone-frame
           [theme]="theme()"
@@ -12,6 +32,7 @@
             [interactive]="interactive()"
             [showHighlights]="showHighlights()"
             [activeHotspotId]="activeHotspotId()"
+            [lazy]="hasMultipleCaptures() && activeCaptureIndex() !== $index"
             (hotspotClicked)="onHotspotClicked($event)"
           />
         </app-phone-frame>
@@ -22,6 +43,7 @@
             [interactive]="interactive()"
             [showHighlights]="showHighlights()"
             [activeHotspotId]="activeHotspotId()"
+            [lazy]="hasMultipleCaptures() && activeCaptureIndex() !== $index"
             (hotspotClicked)="onHotspotClicked($event)"
           />
         </div>

@@ -9,15 +9,31 @@
 .player-shell {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 6px;
   width: 100%;
   min-width: 0;
+
+  @include mixins.respond-from(tablet) {
+    gap: 14px;
+  }
+
+  &.is-tour-running {
+    padding-bottom: calc(185px + env(safe-area-inset-bottom, 0px));
+
+    @include mixins.respond-from(tablet) {
+      padding-bottom: 0;
+    }
+  }
 }
 
 .player-header {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
+
+  @include mixins.respond-from(tablet) {
+    gap: 10px;
+  }
 }
 
 .header-top {
@@ -35,7 +51,8 @@
 
 .module-title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.2;
 
   @include mixins.respond-from(tablet) {
     font-size: 1.35rem;
@@ -45,11 +62,16 @@
 .back-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   color: var(--tx-brand-blue-strong);
   font-weight: 700;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
+
+  @include mixins.respond-from(tablet) {
+    min-height: 44px;
+    font-size: 0.92rem;
+  }
 
   &:focus-visible {
     @include mixins.focus-ring;
@@ -61,11 +83,17 @@
   background: var(--tx-bg-surface);
   color: var(--tx-text-primary);
   border-radius: var(--tx-radius-sm);
-  min-height: 44px;
-  padding: 10px 14px;
-  font-size: 0.92rem;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
+
+  @include mixins.respond-from(tablet) {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
 
   &--primary {
     background: var(--tx-brand-green-strong);

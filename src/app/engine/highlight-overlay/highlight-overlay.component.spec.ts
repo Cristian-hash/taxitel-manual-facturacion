@@ -60,7 +60,7 @@ describe('HighlightOverlayComponent', () => {
     expect(first.style.width).toBe('30%');
     expect(first.style.height).toBe('15%');
     expect(first.querySelector('.hl-badge')?.textContent?.trim()).toBe('1');
-    expect(first.querySelector('.hl-label')?.textContent?.trim()).toBe('Botón');
+    expect(first.querySelector('.hl-label')).toBeNull();
 
     expect(second.getAttribute('data-kind')).toBe('pulse-halo');
     expect(second.classList.contains('hl-color--green')).toBe(true);

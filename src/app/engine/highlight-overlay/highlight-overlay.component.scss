@@ -72,20 +72,6 @@
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
 }
 
-.hl-label {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 4px);
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3);
-}
-
 @keyframes tx-pulse {
   0%,
   100% {

@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { Capture, SimulatorTheme } from '../../../core/models';
 import { PhoneFrameComponent, ScreenCaptureComponent } from '../../../engine';
 
@@ -19,11 +27,47 @@ export class CaptureStageComponent {
 
   readonly hotspotSelected = output<string>();
 
+  readonly activeCaptureIndex = signal<number>(0);
+  readonly hasMultipleCaptures = computed(() => this.captures().length > 1);
+
+  constructor() {
+    effect(() => {
+      const caps = this.captures();
+      const targetHotspotId = this.activeHotspotId();
+      if (!targetHotspotId || caps.length <= 1) {
+        this.activeCaptureIndex.set(0);
+        return;
+      }
+      const targetIdx = caps.findIndex((cap) =>
+        cap.hotspots.some((hs) => hs.id === targetHotspotId)
+      );
+      this.activeCaptureIndex.set(targetIdx >= 0 ? targetIdx : 0);
+    });
+  }
+
   isPortraitCapture(capture: Capture): boolean {
     return capture.height >= capture.width;
   }
 
+  captureTabLabel(capture: Capture, index: number): string {
+    return capture.caption?.trim() || `Vista ${index + 1}`;
+  }
+
+  selectCapture(index: number): void {
+    if (index >= 0 && index < this.captures().length) {
+      this.activeCaptureIndex.set(index);
+    }
+  }
+
   onHotspotClicked(hotspotId: string): void {
     this.hotspotSelected.emit(hotspotId);
+
+    const caps = this.captures();
+    if (caps.length > 1 && hotspotId === this.activeHotspotId()) {
+      const idx = caps.findIndex((cap) => cap.hotspots.some((hs) => hs.id === hotspotId));
+      if (idx >= 0 && idx < caps.length - 1) {
+        this.activeCaptureIndex.set(idx + 1);
+      }
+    }
   }
 }

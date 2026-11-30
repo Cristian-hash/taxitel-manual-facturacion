@@ -43,7 +43,7 @@ describe('ScreenCaptureComponent', () => {
     const host = fixture.nativeElement as HTMLElement;
     const stage = host.querySelector('[data-capture-id="p2-pg07-en-sitio"]') as HTMLElement;
     expect(stage.style.maxWidth).toBe('390px');
-    expect(host.querySelector('.capture-caption')?.textContent).toContain('EN SITIO');
+    expect(host.querySelector('.capture-caption')).toBeNull();
 
     const highlight = host.querySelector('[data-highlight-id="hl-1"]') as HTMLElement;
     expect(highlight.getAttribute('data-kind')).toBe('pulse-halo');
@@ -51,5 +51,19 @@ describe('ScreenCaptureComponent', () => {
     const hotspotBtn = host.querySelector('[data-hotspot-id="hs-1"]') as HTMLButtonElement;
     hotspotBtn.click();
     expect(spy).toHaveBeenCalledWith('hs-1');
+  });
+
+  it('supports lazy image loading with async decoding and renders without zoom controls', () => {
+    const fixture = TestBed.createComponent(ScreenCaptureComponent);
+    fixture.componentRef.setInput('capture', sampleCapture);
+    fixture.componentRef.setInput('lazy', true);
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const img = host.querySelector('.capture-img') as HTMLImageElement;
+    expect(img.getAttribute('loading')).toBe('lazy');
+    expect(img.getAttribute('decoding')).toBe('async');
+    expect(host.querySelector('.zoom-trigger-btn')).toBeNull();
+    expect(host.querySelector('.zoom-modal')).toBeNull();
   });
 });

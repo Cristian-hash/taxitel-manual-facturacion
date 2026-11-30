@@ -64,6 +64,7 @@ export class TrainingPlayerComponent {
 
   readonly tourEngine = inject(TourEngineService);
   readonly isWideViewport = signal<boolean>(this.readIsWide());
+  readonly isMobileViewport = signal<boolean>(this.readIsMobile());
 
   readonly moduleId = input<string>('parte1');
   readonly stepIndex = input<string>('1');
@@ -137,6 +138,16 @@ export class TrainingPlayerComponent {
   readonly isTourCompleted = computed(() => this.tourEngine.status() === 'completed');
 
   constructor() {
+    const win = this.doc?.defaultView;
+    if (win) {
+      const onResize = () => {
+        this.isWideViewport.set(this.readIsWide());
+        this.isMobileViewport.set(this.readIsMobile());
+      };
+      win.addEventListener('resize', onResize, { passive: true });
+      this.destroyRef.onDestroy(() => win.removeEventListener('resize', onResize));
+    }
+
     this.destroyRef.onDestroy(() => {
       this.tourEngine.reset();
     });
@@ -376,5 +387,10 @@ export class TrainingPlayerComponent {
   private readIsWide(): boolean {
     const mq = this.doc?.defaultView?.matchMedia?.('(min-width: 1024px)');
     return mq ? mq.matches : true;
+  }
+
+  private readIsMobile(): boolean {
+    const mq = this.doc?.defaultView?.matchMedia?.('(max-width: 767px)');
+    return mq ? mq.matches : false;
   }
 }

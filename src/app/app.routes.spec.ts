@@ -25,9 +25,7 @@ describe('App Routes (lazy loading)', () => {
 
   it('activates ModuleListComponent at /modulos', async () => {
     const harness = await RouterTestingHarness.create('/modulos');
-    expect(harness.routeNativeElement?.textContent).toContain(
-      'Catálogo de Módulos de Capacitación'
-    );
+    expect(harness.routeNativeElement?.textContent).toContain('Módulos de capacitación');
   });
 
   it('activates training route with bound route parameters at /capacitacion/:moduleId/paso/:stepIndex', async () => {

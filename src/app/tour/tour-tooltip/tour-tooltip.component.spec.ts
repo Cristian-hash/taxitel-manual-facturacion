@@ -241,6 +241,32 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
     expect(narrow360.top + (narrow360.maxHeightPx ?? 0)).toBeLessThanOrEqual(740 - 12);
   });
 
+  it('uses compact bottom-sheet or top-sheet without overlapping target on small phones (360x640)', () => {
+    // Objetivo arriba/centro -> panel inferior debajo sin solapamiento
+    const topTarget = computeTooltipPosition(
+      { left: 20, top: 80, width: 320, height: 260, right: 340, bottom: 340 },
+      { width: 336, height: 240 },
+      { width: 360, height: 640 },
+      'auto'
+    );
+    expect(topTarget.isSheet).toBe(true);
+    expect(topTarget.placement).toBe('bottom-sheet');
+    expect(topTarget.top).toBeGreaterThanOrEqual(352);
+    expect(topTarget.top + (topTarget.maxHeightPx ?? 0)).toBeLessThanOrEqual(640 - 12);
+
+    // Objetivo en el borde inferior -> rota a top-sheet en la parte superior sin tapar abajo
+    const bottomTarget = computeTooltipPosition(
+      { left: 100, top: 460, width: 160, height: 120, right: 260, bottom: 580 },
+      { width: 336, height: 240 },
+      { width: 360, height: 640 },
+      'auto'
+    );
+    expect(bottomTarget.isSheet).toBe(true);
+    expect(bottomTarget.placement).toBe('top-sheet');
+    expect(bottomTarget.top).toBeGreaterThanOrEqual(0);
+    expect(bottomTarget.top + (bottomTarget.maxHeightPx ?? 0)).toBeLessThanOrEqual(448);
+  });
+
   it('keeps actions pinned outside scrollable .tooltip-content and respects prefers-reduced-motion on feedback', async () => {
     const doc = TestBed.inject(DOCUMENT);
     const win = doc.defaultView as (Window & { matchMedia?: typeof window.matchMedia }) | null;
@@ -292,6 +318,33 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
       if (win) {
         win.matchMedia = originalMatchMedia as typeof window.matchMedia;
       }
+    }
+  });
+
+  it('positions bottom targets (steps 11-12) as non-overlapping top-sheet across 320px, 430px and shrunk virtual keyboard viewports', () => {
+    for (const vp of [
+      { width: 320, height: 568 },
+      { width: 430, height: 932 },
+      { width: 360, height: 420 },
+    ]) {
+      const bottomRect = {
+        left: 16,
+        top: vp.height - 96,
+        width: 96,
+        height: 76,
+        right: 112,
+        bottom: vp.height - 20,
+      };
+      const pos = computeTooltipPosition(
+        bottomRect,
+        { width: vp.width - 24, height: 220 },
+        vp,
+        'auto'
+      );
+      expect(pos.isSheet).toBe(true);
+      expect(pos.placement).toBe('top-sheet');
+      expect(pos.top).toBeGreaterThanOrEqual(12);
+      expect(pos.top + (pos.maxHeightPx ?? 0)).toBeLessThanOrEqual(bottomRect.top - 12);
     }
   });
 });

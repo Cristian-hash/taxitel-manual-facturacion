@@ -23,11 +23,10 @@
       "id": "p1-proc-estados",
       "order": 2,
       "title": "Cambiar tu estado",
-      "summary": "Elige si quieres recibir viajes o hacer un servicio de calle.",
+      "summary": "Abre Cambiar estado y ponte Disponible.",
       "stepIds": [
         "p1-s03",
-        "p1-s04",
-        "p1-s05"
+        "p1-s04"
       ]
     },
     {
@@ -43,8 +42,9 @@
       "id": "p1-proc-calle",
       "order": 4,
       "title": "Hacer un servicio de calle",
-      "summary": "Inicia, termina y cierra un viaje con un pasajero de la calle.",
+      "summary": "Elige Servicio de Calle, inicia, termina y cierra el viaje.",
       "stepIds": [
+        "p1-s05",
         "p1-s07",
         "p1-s08",
         "p1-s09",
@@ -175,16 +175,16 @@
           },
           "highlights": [
             {
-              "id": "hl-p1-s02-barra",
+              "id": "hl-p1-s02-pantalla",
               "kind": "box",
               "rect": {
-                "x": 6,
-                "y": 84,
-                "w": 88,
-                "h": 15
+                "x": 2,
+                "y": 10,
+                "w": 96,
+                "h": 74
               },
-              "label": "Barra de acciones inferior",
-              "color": "amber"
+              "label": "Pantalla NO DISPONIBLE",
+              "color": "red"
             }
           ],
           "hotspots": []
@@ -214,7 +214,7 @@
           "imageId": "p1-pg04-no-disp-btn",
           "src": "/content/parte1/img/p1-pg04-no-disp-btn.webp",
           "alt": "Pantalla NO DISPONIBLE señalando el botón naranja central de cambio de estado",
-          "caption": "1. Toca el botón naranja central (⇄)",
+          "caption": "1. Toca Cambiar estado (⇄)",
           "width": 468,
           "height": 896,
           "annotationsBaked": true,
@@ -229,7 +229,7 @@
               "kind": "pulse-halo",
               "rect": {
                 "x": 34,
-                "y": 84,
+                "y": 85,
                 "w": 32,
                 "h": 15
               },
@@ -242,7 +242,7 @@
               "id": "hs-p1-s03-btn-estado",
               "rect": {
                 "x": 34,
-                "y": 84,
+                "y": 85,
                 "w": 32,
                 "h": 15
               },
@@ -255,7 +255,7 @@
           "imageId": "p1-pg04-dlg-estado",
           "src": "/content/parte1/img/p1-pg04-dlg-estado.webp",
           "alt": "Diálogo Cambiar estado mostrando Disponible y Servicio de Calle",
-          "caption": "2. Opciones disponibles en el diálogo",
+          "caption": "2. Ventana Cambiar estado",
           "width": 466,
           "height": 896,
           "annotationsBaked": false,
@@ -346,9 +346,63 @@
       "simulatorScreenId": "dlg-cambiar-estado"
     },
     {
-      "id": "p1-s05",
+      "id": "p1-s06",
       "order": 5,
-      "procedureId": "p1-proc-estados",
+      "procedureId": "p1-proc-lista",
+      "modality": "EXPLICATIVO",
+      "title": "Ver los viajes",
+      "instruction": "Cuando estás Disponible, los pedidos aparecen en una lista.",
+      "tips": [
+        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
+      ],
+      "businessRuleIds": [
+        "RN-06",
+        "RN-11",
+        "RN-29"
+      ],
+      "source": {
+        "document": "PARTE_1.pdf",
+        "page": 6,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p1-pg06-lista-viajes",
+          "src": "/content/parte1/img/p1-pg06-lista-viajes.webp",
+          "alt": "Lista de tarjetas de viaje disponibles con distancias, estrellas y tarifas",
+          "caption": "Tarjetas de viajes disponibles en tu zona",
+          "width": 447,
+          "height": 855,
+          "annotationsBaked": true,
+          "source": {
+            "document": "PARTE_1.pdf",
+            "page": 6,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p1-s06-card1",
+              "kind": "badge-only",
+              "rect": {
+                "x": 2,
+                "y": 9,
+                "w": 96,
+                "h": 61
+              },
+              "badgeNumber": 1,
+              "label": "Lista de viajes",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ],
+      "simulatorScreenId": "disponible-lista"
+    },
+    {
+      "id": "p1-s05",
+      "order": 6,
+      "procedureId": "p1-proc-calle",
       "modality": "PRACTICO",
       "title": "Elegir Servicio de Calle",
       "instruction": "Si un pasajero te para en la calle, toca Servicio de Calle.",
@@ -412,60 +466,6 @@
         "allowSkip": false
       },
       "simulatorScreenId": "dlg-cambiar-estado"
-    },
-    {
-      "id": "p1-s06",
-      "order": 6,
-      "procedureId": "p1-proc-lista",
-      "modality": "EXPLICATIVO",
-      "title": "Ver los viajes",
-      "instruction": "Cuando estás Disponible, los pedidos aparecen en una lista.",
-      "tips": [
-        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
-      ],
-      "businessRuleIds": [
-        "RN-06",
-        "RN-11",
-        "RN-29"
-      ],
-      "source": {
-        "document": "PARTE_1.pdf",
-        "page": 6,
-        "classification": "DOC"
-      },
-      "captures": [
-        {
-          "imageId": "p1-pg06-lista-viajes",
-          "src": "/content/parte1/img/p1-pg06-lista-viajes.webp",
-          "alt": "Lista de tarjetas de viaje disponibles con distancias, estrellas y tarifas",
-          "caption": "Tarjetas de viajes disponibles en tu zona",
-          "width": 447,
-          "height": 855,
-          "annotationsBaked": true,
-          "source": {
-            "document": "PARTE_1.pdf",
-            "page": 6,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p1-s06-card1",
-              "kind": "badge-only",
-              "rect": {
-                "x": 1,
-                "y": 8,
-                "w": 98,
-                "h": 31
-              },
-              "badgeNumber": 1,
-              "label": "Tarjeta de servicio",
-              "color": "red"
-            }
-          ],
-          "hotspots": []
-        }
-      ],
-      "simulatorScreenId": "disponible-lista"
     },
     {
       "id": "p1-s07",
@@ -766,10 +766,10 @@
       "order": 11,
       "procedureId": "p1-proc-chat",
       "modality": "PRACTICO",
-      "title": "Abrir los mensajes",
-      "instruction": "Toca el botón de mensajes (💬), abajo a la izquierda.",
+      "title": "Mensajes con la central",
+      "instruction": "Toca el botón 💬, abajo a la izquierda, para abrir Mensajes.",
       "tips": [
-        "Aquí lees los avisos y escribes a la operadora."
+        "Ahí ves los avisos de la central y puedes escribir a la operadora."
       ],
       "businessRuleIds": [
         "RN-05",
@@ -786,7 +786,7 @@
           "imageId": "p1-pg11-no-disp-chat",
           "src": "/content/parte1/img/p1-pg11-no-disp-chat.webp",
           "alt": "Barra inferior señalando el botón izquierdo de Mensajes",
-          "caption": "1. Toca el botón de globo de chat (💬)",
+          "caption": "1. Toca Mensajes (💬)",
           "width": 420,
           "height": 819,
           "annotationsBaked": true,
@@ -800,10 +800,10 @@
               "id": "hl-p1-s11",
               "kind": "pulse-halo",
               "rect": {
-                "x": 5,
+                "x": 6,
                 "y": 85,
-                "w": 30,
-                "h": 15
+                "w": 28,
+                "h": 14
               },
               "label": "Mensajes",
               "color": "blue"
@@ -813,10 +813,10 @@
             {
               "id": "hs-p1-s11-chat",
               "rect": {
-                "x": 5,
+                "x": 6,
                 "y": 85,
-                "w": 30,
-                "h": 15
+                "w": 28,
+                "h": 14
               },
               "ariaLabel": "Tocar botón de mensajes",
               "correct": true
@@ -827,7 +827,7 @@
           "imageId": "p1-pg11-mensajes",
           "src": "/content/parte1/img/p1-pg11-mensajes.webp",
           "alt": "Pantalla Mensajes con comunicados de despacho y campo para escribir",
-          "caption": "2. Bandeja de Mensajes con la central",
+          "caption": "2. Pantalla de Mensajes",
           "width": 466,
           "height": 908,
           "annotationsBaked": false,
@@ -836,15 +836,28 @@
             "page": 11,
             "classification": "DOC"
           },
-          "highlights": [],
+          "highlights": [
+            {
+              "id": "hl-p1-s11-escribir",
+              "kind": "box",
+              "rect": {
+                "x": 19,
+                "y": 88,
+                "w": 74,
+                "h": 10
+              },
+              "label": "Escribe y envía",
+              "color": "blue"
+            }
+          ],
           "hotspots": []
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón de mensajes (💬), abajo a la izquierda.",
+        "prompt": "Toca el botón 💬, abajo a la izquierda.",
         "targetHotspotId": "hs-p1-s11-chat",
-        "successMessage": "¡Correcto! Desde aquí lees avisos de despacho y chateas con base.",
-        "errorMessage": "Toca el botón de mensajes, abajo a la izquierda.",
+        "successMessage": "¡Listo! Así abres Mensajes para leer avisos y escribir a la operadora.",
+        "errorMessage": "Toca el botón 💬, abajo a la izquierda.",
         "allowSkip": false
       },
       "simulatorScreenId": "mensajes"
@@ -857,7 +870,7 @@
       "title": "Botón de emergencia",
       "instruction": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
       "tips": [
-        "Si lo tocaste por error, toca Cancelar."
+        "Se abrirá una ventana: toca Enviar solo en emergencia, o Cancelar si fue por error."
       ],
       "businessRuleIds": [
         "RN-05",
@@ -874,7 +887,7 @@
           "imageId": "p1-pg12-no-disp-alerta",
           "src": "/content/parte1/img/p1-pg12-no-disp-alerta.webp",
           "alt": "Barra inferior señalando el botón derecho de alerta de emergencia",
-          "caption": "1. Toca el botón de emergencia (⚠)",
+          "caption": "1. Toca Emergencia (⚠)",
           "width": 428,
           "height": 822,
           "annotationsBaked": true,
@@ -915,7 +928,7 @@
           "imageId": "p1-pg12-dlg-alerta",
           "src": "/content/parte1/img/p1-pg12-dlg-alerta.webp",
           "alt": "Diálogo de confirmación ¿Deseas enviar alerta de emergencia? con Cancelar y Enviar",
-          "caption": "2. Ventana de confirmación de emergencia",
+          "caption": "2. Confirmar o Cancelar",
           "width": 330,
           "height": 270,
           "annotationsBaked": false,
@@ -924,14 +937,39 @@
             "page": 12,
             "classification": "DOC"
           },
-          "highlights": [],
+          "highlights": [
+            {
+              "id": "hl-p1-s12-cancelar",
+              "kind": "box",
+              "rect": {
+                "x": 10,
+                "y": 67,
+                "w": 38,
+                "h": 21
+              },
+              "label": "Si fue por error",
+              "color": "blue"
+            },
+            {
+              "id": "hl-p1-s12-enviar",
+              "kind": "box",
+              "rect": {
+                "x": 52,
+                "y": 67,
+                "w": 38,
+                "h": 21
+              },
+              "label": "Solo en peligro",
+              "color": "green"
+            }
+          ],
           "hotspots": []
         }
       ],
       "practiceConfig": {
         "prompt": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
         "targetHotspotId": "hs-p1-s12-alerta",
-        "successMessage": "¡Correcto! Has completado todos los pasos del Módulo 1.",
+        "successMessage": "¡Listo! Terminaste todos los pasos del Módulo 1.",
         "errorMessage": "Toca el botón ⚠, abajo a la derecha.",
         "allowSkip": false
       },

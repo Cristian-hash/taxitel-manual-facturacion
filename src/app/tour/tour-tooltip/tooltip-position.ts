@@ -100,6 +100,67 @@ export function computeTooltipPosition(
   const effectiveH = Math.min(tooltipSize.height, Math.max(120, viewport.height - VIEWPORT_MARGIN_PX * 2));
   const size: TooltipSize = { width: effectiveW, height: effectiveH };
 
+  if (isMobile) {
+    const sheetMaxCap = Math.max(136, Math.min(Math.floor(viewport.height * 0.3), 195));
+    const sheetH = Math.min(size.height, sheetMaxCap);
+    const bottomTop = Math.max(
+      VIEWPORT_MARGIN_PX,
+      Math.floor(viewport.height - sheetH - VIEWPORT_MARGIN_PX)
+    );
+    const hasValidTarget = !isStageCenter && (targetRect.width > 0 || targetRect.height > 0);
+
+    if (!hasValidTarget || targetRect.bottom <= bottomTop - TARGET_GAP_PX) {
+      return {
+        left: VIEWPORT_MARGIN_PX,
+        top: bottomTop,
+        placement: 'bottom-sheet',
+        isSheet: true,
+        maxHeightPx: Math.max(120, Math.floor(viewport.height - bottomTop - VIEWPORT_MARGIN_PX)),
+      };
+    }
+
+    const spaceBelow = viewport.height - targetRect.bottom - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
+    const spaceAbove = targetRect.top - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
+
+    if (spaceBelow >= 130) {
+      const top = Math.ceil(targetRect.bottom + TARGET_GAP_PX);
+      return {
+        left: VIEWPORT_MARGIN_PX,
+        top,
+        placement: 'bottom-sheet',
+        isSheet: true,
+        maxHeightPx: Math.max(
+          120,
+          Math.min(sheetMaxCap, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX))
+        ),
+      };
+    }
+
+    if (spaceAbove >= 130 && spaceAbove > spaceBelow) {
+      return {
+        left: VIEWPORT_MARGIN_PX,
+        top: VIEWPORT_MARGIN_PX,
+        placement: 'top-sheet',
+        isSheet: true,
+        maxHeightPx: Math.max(120, Math.min(sheetMaxCap, Math.floor(spaceAbove))),
+      };
+    }
+
+    const compactCap = Math.max(136, Math.floor(viewport.height * 0.28));
+    const compactH = Math.min(size.height, compactCap);
+    const top = Math.max(
+      VIEWPORT_MARGIN_PX,
+      Math.floor(viewport.height - compactH - VIEWPORT_MARGIN_PX)
+    );
+    return {
+      left: VIEWPORT_MARGIN_PX,
+      top,
+      placement: 'bottom-sheet',
+      isSheet: true,
+      maxHeightPx: Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX)),
+    };
+  }
+
   if (isStageCenter || (targetRect.width === 0 && targetRect.height === 0)) {
     const top = Math.round(
       clamp((viewport.height - size.height) / 2, VIEWPORT_MARGIN_PX, viewport.height - size.height - VIEWPORT_MARGIN_PX)
@@ -112,23 +173,6 @@ export function computeTooltipPosition(
       top,
       placement: 'center',
       isSheet: false,
-      maxHeightPx,
-    };
-  }
-
-  if (isMobile && targetRect.height > viewport.height * 0.55) {
-    const placeTop = targetRect.top > viewport.height * 0.35;
-    const sheetCap = Math.max(MIN_TOOLTIP_HEIGHT_PX, Math.floor(viewport.height - VIEWPORT_MARGIN_PX * 2));
-    const usedH = Math.min(size.height, sheetCap);
-    const top = placeTop
-      ? VIEWPORT_MARGIN_PX
-      : Math.round(Math.max(VIEWPORT_MARGIN_PX, viewport.height - usedH - VIEWPORT_MARGIN_PX));
-    const maxHeightPx = Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX));
-    return {
-      left: VIEWPORT_MARGIN_PX,
-      top,
-      placement: placeTop ? 'top-sheet' : 'bottom-sheet',
-      isSheet: true,
       maxHeightPx,
     };
   }

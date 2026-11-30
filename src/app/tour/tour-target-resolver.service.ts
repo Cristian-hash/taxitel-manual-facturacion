@@ -2,6 +2,7 @@ import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { TourTarget } from '../core/models';
 import { ResolvedTarget, TargetRectPx, ViewportRect } from './tour.types';
+import { listenViewportChanges, readEffectiveViewport } from './viewport.utils';
 
 const SAFE_VIEWPORT_MARGIN_PX = 24;
 
@@ -22,6 +23,14 @@ function escapeAttrValue(value: string): string {
 }
 
 function isOutOfViewport(rectPx: TargetRectPx, viewport: ViewportRect): boolean {
+  if (viewport.width < 768) {
+    return (
+      rectPx.top < 60 ||
+      rectPx.left < 12 ||
+      rectPx.bottom > viewport.height - 190 ||
+      rectPx.right > viewport.width - 12
+    );
+  }
   return (
     rectPx.top < SAFE_VIEWPORT_MARGIN_PX ||
     rectPx.left < SAFE_VIEWPORT_MARGIN_PX ||
@@ -35,10 +44,7 @@ export class TourTargetResolverService {
   private readonly doc = inject(DOCUMENT);
 
   getViewport(): ViewportRect {
-    const win = this.doc.defaultView;
-    const width = win?.innerWidth ?? this.doc.documentElement?.clientWidth ?? 1280;
-    const height = win?.innerHeight ?? this.doc.documentElement?.clientHeight ?? 720;
-    return { width, height };
+    return readEffectiveViewport(this.doc);
   }
 
   resolveTarget(target: TourTarget, viewport: ViewportRect = this.getViewport()): ResolvedTarget {
@@ -130,10 +136,12 @@ export class TourTargetResolverService {
     const prefersReducedMotion =
       typeof win?.matchMedia === 'function' &&
       win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobileCapture =
+      this.getViewport().width < 768 && resolved.targetKind === 'capture-rect';
 
     resolved.element.scrollIntoView?.({
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      block: 'center',
+      block: isMobileCapture ? 'start' : 'center',
       inline: 'nearest',
     });
   }
@@ -198,7 +206,7 @@ export class TourTargetResolverService {
       mutationObserver.observe(this.doc.body, { childList: true, subtree: true });
     }
 
-    win?.addEventListener('resize', scheduleUpdate, { passive: true });
+    const disposeViewport = listenViewportChanges(win, scheduleUpdate);
     win?.addEventListener('scroll', scheduleUpdate, { passive: true, capture: true });
 
     return () => {
@@ -210,7 +218,7 @@ export class TourTargetResolverService {
       mutationObserver = null;
       resizeObserver?.disconnect();
       resizeObserver = null;
-      win?.removeEventListener('resize', scheduleUpdate);
+      disposeViewport();
       win?.removeEventListener('scroll', scheduleUpdate, { capture: true });
     };
   }

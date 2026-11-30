@@ -1,9 +1,11 @@
 <figure class="capture-figure">
   <div
     class="capture-stage"
+    [class.is-portrait]="isPortrait()"
     [attr.data-capture-id]="capture().imageId"
     [style.max-width.px]="maxWidthPx()"
     [style.aspect-ratio]="aspectRatio()"
+    [style.--capture-ratio]="numericRatio()"
   >
     <img
       class="capture-img"
@@ -11,6 +13,8 @@
       [alt]="capture().alt"
       [width]="capture().width"
       [height]="capture().height"
+      decoding="async"
+      [attr.loading]="lazy() ? 'lazy' : 'eager'"
     />
 
     @if (showHighlights() && capture().highlights.length > 0) {
@@ -28,8 +32,4 @@
       />
     }
   </div>
-
-  @if (capture().caption) {
-    <figcaption class="capture-caption">{{ capture().caption }}</figcaption>
-  }
 </figure>

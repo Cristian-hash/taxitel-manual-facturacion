@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
+import { ModuleIndexEntry } from '../../core/models';
 import { ContentService } from '../../core/services/content.service';
 import { ProgressService } from '../../core/services/progress.service';
 
@@ -23,10 +24,10 @@ export class HomeComponent {
     this.contentService.getModules().pipe(
       catchError(() => {
         this.loadError.set(true);
-        return of([]);
+        return of([] as readonly ModuleIndexEntry[]);
       })
     ),
-    { initialValue: [] }
+    { initialValue: [] as readonly ModuleIndexEntry[] }
   );
 
   readonly totalProcedures = computed(() =>
@@ -40,4 +41,21 @@ export class HomeComponent {
   readonly overallPercent = computed(() =>
     this.progressService.getOverallCompletionPercent(this.modules())
   );
+
+  readonly publishedModules = computed(() =>
+    this.modules().filter((item) => item.status === 'published')
+  );
+
+  readonly primaryActionLabel = computed(() =>
+    this.overallPercent() > 0 ? 'Continuar capacitación' : 'Empezar capacitación'
+  );
+
+  modulePercent(entry: ModuleIndexEntry): number {
+    return this.progressService.getModuleCompletionPercent(entry.id, entry.totalSteps);
+  }
+
+  resumeStep(entry: ModuleIndexEntry): number {
+    const record = this.progressService.getModuleProgress(entry.id);
+    return record.lastStepIndex > 0 ? Math.min(record.lastStepIndex, entry.totalSteps) : 1;
+  }
 }

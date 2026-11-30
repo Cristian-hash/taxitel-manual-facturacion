@@ -10,6 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { TargetRectPx, ViewportRect } from '../tour.types';
+import { listenViewportChanges, readEffectiveViewport } from '../viewport.utils';
 
 interface CutoutBox {
   readonly x: number;
@@ -72,20 +73,14 @@ export class TourOverlayComponent {
   });
 
   constructor() {
-    const win = this.doc.defaultView;
-    if (win) {
-      const onResize = () => this.windowViewport.set(this.readWindowViewport());
-      win.addEventListener('resize', onResize, { passive: true });
-      this.destroyRef.onDestroy(() => win.removeEventListener('resize', onResize));
-    }
+    const disposeViewport = listenViewportChanges(this.doc.defaultView, () =>
+      this.windowViewport.set(readEffectiveViewport(this.doc))
+    );
+    this.destroyRef.onDestroy(disposeViewport);
   }
 
   private readWindowViewport(): ViewportRect {
-    const win = this.doc.defaultView;
-    return {
-      width: win?.innerWidth ?? 1280,
-      height: win?.innerHeight ?? 720,
-    };
+    return readEffectiveViewport(this.doc);
   }
 
   onOutsideShieldClick(): void {

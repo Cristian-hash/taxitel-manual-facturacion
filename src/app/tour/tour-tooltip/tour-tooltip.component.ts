@@ -75,6 +75,7 @@ export class TourTooltipComponent {
   readonly viewport = input<ViewportRect | null>(null);
   readonly tooltipSize = input<TooltipSize>({ width: 340, height: 260 });
   readonly showSource = input<boolean>(true);
+  readonly dockBottom = input<boolean>(false);
 
   private readonly measuredSize = signal<TooltipSize | null>(null);
   private readonly windowViewport = signal<ViewportRect>(this.readWindowViewport());
@@ -94,8 +95,15 @@ export class TourTooltipComponent {
     () => this.measuredSize() ?? this.tooltipSize()
   );
 
+  readonly isDockedBottom = computed(() => this.dockBottom() || this.position().isSheet);
+
   readonly maxHeightPx = computed(() => {
     const vpHeight = this.effectiveViewport().height;
+    if (this.isDockedBottom()) {
+      return this.isMobileViewport()
+        ? Math.max(120, Math.min(Math.floor(vpHeight * 0.3), 185))
+        : Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
+    }
     const pos = this.position();
     const viewportCap = Math.max(120, Math.floor(vpHeight - 24));
     const remainingBelowTop = Math.max(120, Math.floor(vpHeight - pos.top - 12));

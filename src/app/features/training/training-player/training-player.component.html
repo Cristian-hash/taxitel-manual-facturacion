@@ -9,32 +9,7 @@
     </div>
   } @else if (loadedModule(); as mod) {
     <header class="player-header">
-      <div class="header-top">
-        <a class="back-link" routerLink="/modulos">← Módulos</a>
-        <div class="header-actions">
-          @if (isTourCompleted()) {
-            <button type="button" class="control-btn" (click)="onRestart()">
-              Repasar desde el inicio
-            </button>
-          } @else {
-            <button type="button" class="control-btn" (click)="onTogglePause()">
-              {{ isTourPaused() ? 'Reanudar guía' : 'Pausar guía' }}
-            </button>
-          }
-        </div>
-      </div>
-
       <h1 class="module-title">{{ mod.title }}</h1>
-
-      <app-tour-progress
-        [title]="''"
-        [currentStepIndex]="tourEngine.currentStepIndex()"
-        [totalSteps]="tourEngine.totalSteps()"
-        [outcomes]="tourEngine.stepOutcomes()"
-        [maxSelectableIndex]="moduleCompleted() ? null : maxAllowedStepIndex()"
-        (restartClicked)="onRestart()"
-        (stepSelected)="onSelectStep($event)"
-      />
     </header>
 
     @if (da09Notice(); as notice) {
@@ -116,6 +91,7 @@
         [canSkip]="false"
         [feedback]="tourEngine.lastFeedback()"
         [showSource]="false"
+        [dockBottom]="true"
         (prevClicked)="tourEngine.prev()"
         (nextClicked)="tourEngine.next()"
         (skipClicked)="tourEngine.skipStep()"

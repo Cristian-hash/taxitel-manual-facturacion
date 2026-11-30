@@ -254,7 +254,7 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
     expect(topTarget.top).toBeGreaterThanOrEqual(352);
     expect(topTarget.top + (topTarget.maxHeightPx ?? 0)).toBeLessThanOrEqual(640 - 12);
 
-    // Objetivo en el borde inferior -> rota a top-sheet en la parte superior sin tapar abajo
+    // Objetivo en el borde inferior -> permanece fijo abajo como bottom-sheet
     const bottomTarget = computeTooltipPosition(
       { left: 100, top: 460, width: 160, height: 120, right: 260, bottom: 580 },
       { width: 336, height: 240 },
@@ -262,9 +262,9 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
       'auto'
     );
     expect(bottomTarget.isSheet).toBe(true);
-    expect(bottomTarget.placement).toBe('top-sheet');
-    expect(bottomTarget.top).toBeGreaterThanOrEqual(0);
-    expect(bottomTarget.top + (bottomTarget.maxHeightPx ?? 0)).toBeLessThanOrEqual(448);
+    expect(bottomTarget.placement).toBe('bottom-sheet');
+    expect(bottomTarget.top).toBeGreaterThanOrEqual(12);
+    expect(bottomTarget.top + (bottomTarget.maxHeightPx ?? 0)).toBeLessThanOrEqual(640 - 12);
   });
 
   it('keeps actions pinned outside scrollable .tooltip-content and respects prefers-reduced-motion on feedback', async () => {
@@ -321,7 +321,7 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
     }
   });
 
-  it('positions bottom targets (steps 11-12) as non-overlapping top-sheet across 320px, 430px and shrunk virtual keyboard viewports', () => {
+  it('keeps bottom-sheet anchored at the bottom across 320px, 430px and shrunk virtual keyboard viewports', () => {
     for (const vp of [
       { width: 320, height: 568 },
       { width: 430, height: 932 },
@@ -342,9 +342,32 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
         'auto'
       );
       expect(pos.isSheet).toBe(true);
-      expect(pos.placement).toBe('top-sheet');
+      expect(pos.placement).toBe('bottom-sheet');
       expect(pos.top).toBeGreaterThanOrEqual(12);
-      expect(pos.top + (pos.maxHeightPx ?? 0)).toBeLessThanOrEqual(bottomRect.top - 12);
+      expect(pos.top + (pos.maxHeightPx ?? 0)).toBeLessThanOrEqual(vp.height - 12);
     }
+  });
+
+  it('applies .is-docked-bottom and bottom-sheet placement even on desktop when dockBottom is true', () => {
+    const fixture = TestBed.createComponent(TourTooltipComponent);
+    fixture.componentRef.setInput('step', sampleStep);
+    fixture.componentRef.setInput('dockBottom', true);
+    fixture.componentRef.setInput('viewport', { width: 1280, height: 800 });
+    fixture.componentRef.setInput('targetRect', {
+      left: 500,
+      top: 200,
+      width: 120,
+      height: 50,
+      right: 620,
+      bottom: 250,
+    });
+    fixture.detectChanges();
+
+    const section = (fixture.nativeElement as HTMLElement).querySelector('.tour-tooltip') as HTMLElement;
+    expect(section.classList.contains('is-docked-bottom')).toBe(true);
+    expect(section.classList.contains('is-sheet')).toBe(true);
+    expect(section.getAttribute('data-placement')).toBe('bottom-sheet');
+    expect(section.style.top).toBe('');
+    expect(section.style.left).toBe('');
   });
 });

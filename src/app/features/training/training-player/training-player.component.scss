@@ -18,10 +18,10 @@
   }
 
   &.is-tour-running {
-    padding-bottom: calc(185px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(195px + env(safe-area-inset-bottom, 0px));
 
     @include mixins.respond-from(tablet) {
-      padding-bottom: 0;
+      padding-bottom: 220px;
     }
   }
 }
@@ -34,19 +34,6 @@
   @include mixins.respond-from(tablet) {
     gap: 10px;
   }
-}
-
-.header-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.header-actions {
-  display: flex;
-  gap: 8px;
 }
 
 .module-title {

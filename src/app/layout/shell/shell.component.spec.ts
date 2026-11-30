@@ -52,7 +52,7 @@ describe('ShellComponent', () => {
     const links = Array.from(el.querySelectorAll('.shell-nav a')).map((a) =>
       a.textContent?.trim()
     );
-    expect(links).toEqual(['Inicio', 'Módulos', 'Simulador']);
+    expect(links).toEqual(['Inicio', 'Módulos']);
     expect(el.querySelector('.shell-progress__value')?.textContent?.trim()).toBe('10%');
     httpTesting.verify();
   });

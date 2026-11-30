@@ -140,8 +140,13 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     const btnStep3 = hostEl.querySelector('[data-step-id="s3"]') as HTMLButtonElement;
     expect(btnStep3.disabled).toBe(true);
 
-    // Pausar y reanudar guía
-    (hostEl.querySelector('.header-actions .control-btn') as HTMLButtonElement).click();
+    // Sin botón Pausar guía ni barra de progreso/reiniciar en el encabezado del reproductor
+    expect(hostEl.querySelector('.header-actions')).toBeNull();
+    expect(hostEl.querySelector('app-tour-progress')).toBeNull();
+    expect(hostEl.querySelector('.restart-btn')).toBeNull();
+
+    // Pausar y reanudar guía desde el botón de cierre del tooltip
+    (hostEl.querySelector('.tour-tooltip .close-btn') as HTMLButtonElement).click();
     harness.fixture.detectChanges();
     expect(tourEngine.status()).toBe('paused');
     (hostEl.querySelector('.paused-banner .control-btn') as HTMLButtonElement).click();
@@ -176,7 +181,7 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     httpTesting.verify();
   });
 
-  it('persists lastStepIndex for resume after reload, handles restart, and shows error card on unpublished/failing modules', async () => {
+  it('persists lastStepIndex for resume after reload, hides progress/restart bar, and shows error card on unpublished/failing modules', async () => {
     const httpTesting = TestBed.inject(HttpTestingController);
     const progress = TestBed.inject(ProgressService);
 
@@ -189,16 +194,11 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     harness.fixture.detectChanges();
 
     const tourEngine = TestBed.inject(TourEngineService);
+    const hostEl = harness.routeNativeElement as HTMLElement;
     expect(tourEngine.currentStepIndex()).toBe(1);
     expect(tourEngine.stepOutcomes()[0]).toBe('completed');
-    expect((harness.routeNativeElement as HTMLElement).textContent).toContain('1 completados');
-
-    // Reiniciar vuelve al paso 1
-    const hostEl = harness.routeNativeElement as HTMLElement;
-    (hostEl.querySelector('.restart-btn') as HTMLButtonElement).click();
-    await harness.fixture.whenStable();
-    harness.fixture.detectChanges();
-    expect(tourEngine.currentStepIndex()).toBe(0);
+    expect(hostEl.querySelector('app-tour-progress')).toBeNull();
+    expect(hostEl.querySelector('.restart-btn')).toBeNull();
 
     // Navegar a módulo no publicado (HTTP 404) muestra tarjeta de error accesible
     await harness.navigateByUrl('/capacitacion/parte3/paso/1');

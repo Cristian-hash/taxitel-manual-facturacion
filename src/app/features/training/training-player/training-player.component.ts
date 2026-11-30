@@ -20,7 +20,6 @@ import {
   ResolvedTarget,
   TourEngineService,
   TourOverlayComponent,
-  TourProgressComponent,
   TourTargetResolverService,
   TourTooltipComponent,
 } from '../../../tour';
@@ -46,7 +45,6 @@ const VALID_MODULE_IDS: ReadonlySet<string> = new Set([
     RouterLink,
     CaptureStageComponent,
     ProcedureIndexComponent,
-    TourProgressComponent,
     TourOverlayComponent,
     TourTooltipComponent,
   ],
@@ -369,11 +367,6 @@ export class TrainingPlayerComponent {
     } else if (this.tourEngine.status() === 'paused') {
       this.tourEngine.resume();
     }
-  }
-
-  onRestart(): void {
-    this.da09Notice.set(null);
-    this.tourEngine.restart();
   }
 
   onReviewStep(zeroBasedIndex: number): void {

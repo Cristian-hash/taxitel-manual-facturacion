@@ -25,16 +25,16 @@ function escapeAttrValue(value: string): string {
 function isOutOfViewport(rectPx: TargetRectPx, viewport: ViewportRect): boolean {
   if (viewport.width < 768) {
     return (
-      rectPx.top < 60 ||
+      rectPx.top < 54 ||
       rectPx.left < 12 ||
-      rectPx.bottom > viewport.height - 190 ||
+      rectPx.bottom > viewport.height - 202 ||
       rectPx.right > viewport.width - 12
     );
   }
   return (
     rectPx.top < SAFE_VIEWPORT_MARGIN_PX ||
     rectPx.left < SAFE_VIEWPORT_MARGIN_PX ||
-    rectPx.bottom > viewport.height - SAFE_VIEWPORT_MARGIN_PX ||
+    rectPx.bottom > viewport.height - 228 ||
     rectPx.right > viewport.width - SAFE_VIEWPORT_MARGIN_PX
   );
 }
@@ -136,11 +136,33 @@ export class TourTargetResolverService {
     const prefersReducedMotion =
       typeof win?.matchMedia === 'function' &&
       win.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobileCapture =
-      this.getViewport().width < 768 && resolved.targetKind === 'capture-rect';
+    const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth';
+    const vp = this.getViewport();
+
+    if (resolved.targetKind === 'capture-rect' && typeof win?.scrollBy === 'function') {
+      const topMargin = vp.width < 768 ? 54 : 74;
+      const bottomMargin = vp.width < 768 ? 202 : 228;
+      const safeBottom = vp.height - bottomMargin;
+      if (resolved.rectPx.bottom > safeBottom) {
+        win.scrollBy({
+          top: Math.ceil(resolved.rectPx.bottom - (safeBottom - 20)),
+          behavior,
+        });
+        return;
+      }
+      if (resolved.rectPx.top < topMargin) {
+        win.scrollBy({
+          top: Math.floor(resolved.rectPx.top - topMargin - 16),
+          behavior,
+        });
+        return;
+      }
+    }
+
+    const isMobileCapture = vp.width < 768 && resolved.targetKind === 'capture-rect';
 
     resolved.element.scrollIntoView?.({
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior,
       block: isMobileCapture ? 'start' : 'center',
       inline: 'nearest',
     });

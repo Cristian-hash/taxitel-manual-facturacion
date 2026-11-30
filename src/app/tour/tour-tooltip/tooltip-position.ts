@@ -101,63 +101,18 @@ export function computeTooltipPosition(
   const size: TooltipSize = { width: effectiveW, height: effectiveH };
 
   if (isMobile) {
-    const sheetMaxCap = Math.max(136, Math.min(Math.floor(viewport.height * 0.3), 195));
+    const sheetMaxCap = Math.max(136, Math.min(Math.floor(viewport.height * 0.3), 185));
     const sheetH = Math.min(size.height, sheetMaxCap);
     const bottomTop = Math.max(
       VIEWPORT_MARGIN_PX,
       Math.floor(viewport.height - sheetH - VIEWPORT_MARGIN_PX)
     );
-    const hasValidTarget = !isStageCenter && (targetRect.width > 0 || targetRect.height > 0);
-
-    if (!hasValidTarget || targetRect.bottom <= bottomTop - TARGET_GAP_PX) {
-      return {
-        left: VIEWPORT_MARGIN_PX,
-        top: bottomTop,
-        placement: 'bottom-sheet',
-        isSheet: true,
-        maxHeightPx: Math.max(120, Math.floor(viewport.height - bottomTop - VIEWPORT_MARGIN_PX)),
-      };
-    }
-
-    const spaceBelow = viewport.height - targetRect.bottom - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
-    const spaceAbove = targetRect.top - TARGET_GAP_PX - VIEWPORT_MARGIN_PX;
-
-    if (spaceBelow >= 130) {
-      const top = Math.ceil(targetRect.bottom + TARGET_GAP_PX);
-      return {
-        left: VIEWPORT_MARGIN_PX,
-        top,
-        placement: 'bottom-sheet',
-        isSheet: true,
-        maxHeightPx: Math.max(
-          120,
-          Math.min(sheetMaxCap, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX))
-        ),
-      };
-    }
-
-    if (spaceAbove >= 130 && spaceAbove > spaceBelow) {
-      return {
-        left: VIEWPORT_MARGIN_PX,
-        top: VIEWPORT_MARGIN_PX,
-        placement: 'top-sheet',
-        isSheet: true,
-        maxHeightPx: Math.max(120, Math.min(sheetMaxCap, Math.floor(spaceAbove))),
-      };
-    }
-
-    const compactCap = Math.max(136, Math.floor(viewport.height * 0.28));
-    const compactH = Math.min(size.height, compactCap);
-    const top = Math.max(
-      VIEWPORT_MARGIN_PX,
-      Math.floor(viewport.height - compactH - VIEWPORT_MARGIN_PX)
-    );
     return {
       left: VIEWPORT_MARGIN_PX,
-      top,
+      top: bottomTop,
       placement: 'bottom-sheet',
       isSheet: true,
-      maxHeightPx: Math.max(120, Math.floor(viewport.height - top - VIEWPORT_MARGIN_PX)),
+      maxHeightPx: Math.max(120, Math.floor(viewport.height - bottomTop - VIEWPORT_MARGIN_PX)),
     };
   }
 

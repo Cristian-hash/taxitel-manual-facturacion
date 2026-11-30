@@ -162,6 +162,7 @@ describe('TourTargetResolverService', () => {
 
   it('uses scrollIntoView behavior "auto" when prefers-reduced-motion matches', () => {
     const win = doc.defaultView;
+    const originalMatchMedia = win?.matchMedia;
     if (win) {
       Object.defineProperty(win, 'matchMedia', {
         configurable: true,
@@ -170,23 +171,33 @@ describe('TourTargetResolverService', () => {
       });
     }
 
-    const el = doc.createElement('button');
-    const scrollMock = vi.fn();
-    el.scrollIntoView = scrollMock;
+    try {
+      const el = doc.createElement('button');
+      const scrollMock = vi.fn();
+      el.scrollIntoView = scrollMock;
 
-    service.ensureVisible({
-      found: true,
-      targetKind: 'dom-selector',
-      element: el,
-      rectPx: { left: 10, top: 900, width: 100, height: 40, right: 110, bottom: 940 },
-      scrollNeeded: true,
-    });
+      service.ensureVisible({
+        found: true,
+        targetKind: 'dom-selector',
+        element: el,
+        rectPx: { left: 10, top: 900, width: 100, height: 40, right: 110, bottom: 940 },
+        scrollNeeded: true,
+      });
 
-    expect(scrollMock).toHaveBeenCalledWith({
-      behavior: 'auto',
-      block: 'center',
-      inline: 'nearest',
-    });
+      expect(scrollMock).toHaveBeenCalledWith({
+        behavior: 'auto',
+        block: 'center',
+        inline: 'nearest',
+      });
+    } finally {
+      if (win) {
+        Object.defineProperty(win, 'matchMedia', {
+          configurable: true,
+          writable: true,
+          value: originalMatchMedia,
+        });
+      }
+    }
   });
 
   it('reads visualViewport dimensions when available (virtual keyboard shrink)', () => {
@@ -213,6 +224,41 @@ describe('TourTargetResolverService', () => {
           value: originalVV,
         });
       }
+    }
+  });
+
+  it('scrolls window cleanly above the fixed bottom bar for capture-rect targets on desktop and mobile', () => {
+    const win = doc.defaultView;
+    if (!win) {
+      return;
+    }
+    const originalScrollBy = win.scrollBy;
+    const scrollBySpy = vi.fn();
+    Object.defineProperty(win, 'scrollBy', {
+      configurable: true,
+      writable: true,
+      value: scrollBySpy,
+    });
+    vi.spyOn(service, 'getViewport').mockReturnValue({ width: 1280, height: 800 });
+
+    try {
+      const el = doc.createElement('div');
+      service.ensureVisible({
+        found: true,
+        targetKind: 'capture-rect',
+        element: el,
+        rectPx: { left: 409, top: 678, width: 102, height: 100, right: 511, bottom: 778 },
+        scrollNeeded: true,
+      });
+
+      // safeBottom = 800 - 228 = 572; target = 572 - 20 = 552; delta = 778 - 552 = 226
+      expect(scrollBySpy).toHaveBeenCalledWith({ top: 226, behavior: 'smooth' });
+    } finally {
+      Object.defineProperty(win, 'scrollBy', {
+        configurable: true,
+        writable: true,
+        value: originalScrollBy,
+      });
     }
   });
 });

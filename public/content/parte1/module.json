@@ -228,23 +228,23 @@
               "id": "hl-p1-s03",
               "kind": "pulse-halo",
               "rect": {
-                "x": 34,
-                "y": 85,
-                "w": 32,
-                "h": 15
+                "x": 35,
+                "y": 86,
+                "w": 30,
+                "h": 13
               },
               "label": "Cambiar estado",
-              "color": "amber"
+              "color": "green"
             }
           ],
           "hotspots": [
             {
               "id": "hs-p1-s03-btn-estado",
               "rect": {
-                "x": 34,
-                "y": 85,
-                "w": 32,
-                "h": 15
+                "x": 35,
+                "y": 86,
+                "w": 30,
+                "h": 13
               },
               "ariaLabel": "Tocar el botón naranja central para abrir Cambiar estado",
               "correct": true
@@ -901,10 +901,10 @@
               "id": "hl-p1-s12",
               "kind": "pulse-halo",
               "rect": {
-                "x": 64,
-                "y": 85,
-                "w": 32,
-                "h": 15
+                "x": 65,
+                "y": 86,
+                "w": 30,
+                "h": 13
               },
               "label": "Alerta de emergencia",
               "color": "red"
@@ -914,10 +914,10 @@
             {
               "id": "hs-p1-s12-alerta",
               "rect": {
-                "x": 64,
-                "y": 85,
-                "w": 32,
-                "h": 15
+                "x": 65,
+                "y": 86,
+                "w": 30,
+                "h": 13
               },
               "ariaLabel": "Tocar botón de alerta de emergencia",
               "correct": true

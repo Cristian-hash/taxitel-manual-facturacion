@@ -29,6 +29,20 @@ export class CaptureStageComponent {
 
   readonly activeCaptureIndex = signal<number>(0);
   readonly hasMultipleCaptures = computed(() => this.captures().length > 1);
+  readonly isActionResultFlow = computed(() => {
+    const caps = this.captures();
+    const targetId = this.activeHotspotId();
+    return caps.length === 2 && !!targetId && caps[0].hotspots.some((hs) => hs.id === targetId);
+  });
+  readonly showCaptureTabs = computed(
+    () => this.hasMultipleCaptures() && !this.isActionResultFlow()
+  );
+  readonly isModalResult = computed(
+    () =>
+      this.isActionResultFlow() &&
+      this.isPortraitCapture(this.captures()[0]) &&
+      !this.isPortraitCapture(this.captures()[1])
+  );
 
   constructor() {
     effect(() => {
@@ -56,6 +70,12 @@ export class CaptureStageComponent {
   selectCapture(index: number): void {
     if (index >= 0 && index < this.captures().length) {
       this.activeCaptureIndex.set(index);
+    }
+  }
+
+  onBackdropClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) {
+      this.selectCapture(0);
     }
   }
 

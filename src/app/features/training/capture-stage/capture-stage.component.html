@@ -1,4 +1,4 @@
-@if (hasMultipleCaptures()) {
+@if (showCaptureTabs()) {
   <div class="capture-tabs" role="tablist" aria-label="Pantallas de este paso">
     @for (capture of captures(); track capture.imageId) {
       <button
@@ -15,11 +15,15 @@
   </div>
 }
 
-<div class="captures-grid" [attr.data-count]="captures().length">
+<div class="captures-grid" [class.is-modal-pair]="isModalResult()" [attr.data-count]="captures().length">
   @for (capture of captures(); track capture.imageId) {
     <div
       class="capture-slot"
-      [class.is-mobile-hidden]="hasMultipleCaptures() && activeCaptureIndex() !== $index"
+      [class.is-mobile-hidden]="
+        hasMultipleCaptures() && activeCaptureIndex() !== $index && !($index === 0 && isModalResult())
+      "
+      [class.is-modal-overlay]="isModalResult() && $index === 1 && activeCaptureIndex() === 1"
+      (click)="isModalResult() && $index === 1 && activeCaptureIndex() === 1 ? onBackdropClick($event) : null"
     >
       @if (isPortraitCapture(capture)) {
         <app-phone-frame
@@ -47,6 +51,16 @@
             (hotspotClicked)="onHotspotClicked($event)"
           />
         </div>
+      }
+
+      @if (isActionResultFlow() && $index === 1 && activeCaptureIndex() === 1) {
+        <button
+          type="button"
+          class="result-back-btn"
+          (click)="selectCapture(0); $event.stopPropagation()"
+        >
+          ← Volver
+        </button>
       }
     </div>
   }

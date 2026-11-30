@@ -58,37 +58,61 @@ describe('CaptureStageComponent', () => {
     expect(spy).toHaveBeenCalledWith('hs-switch');
   });
 
-  it('renders mobile capture tabs and switches automatically to result screen after tapping active hotspot', () => {
+  it('hides tabs on action->result pairs, switches cleanly on tap, shows modal overlay for dialog pairs, and keeps tabs when hotspot is on capture 2', () => {
     const fixture = TestBed.createComponent(CaptureStageComponent);
     const secondPortrait: Capture = {
       ...portraitCapture,
-      imageId: 'p1-pg11-mensajes',
-      caption: '2. Pantalla de Mensajes',
+      imageId: 'p1-pg04-dlg-estado',
+      caption: '2. Ventana Cambiar estado',
       hotspots: [],
     };
     const firstWithCaption: Capture = {
       ...portraitCapture,
-      caption: '1. Toca Mensajes',
+      caption: '1. Toca Cambiar estado',
     };
 
+    // 1. Flujo acción->resultado (hotspot activo en captura 0): oculta .capture-tabs y abre resultado con ← Volver
     fixture.componentRef.setInput('captures', [firstWithCaption, secondPortrait]);
     fixture.componentRef.setInput('interactive', true);
     fixture.componentRef.setInput('activeHotspotId', 'hs-switch');
     fixture.detectChanges();
 
     const host = fixture.nativeElement as HTMLElement;
-    const tabs = Array.from(host.querySelectorAll('.capture-tab')) as HTMLButtonElement[];
-    expect(tabs.map((t) => t.textContent?.trim())).toEqual([
-      '1. Toca Mensajes',
-      '2. Pantalla de Mensajes',
-    ]);
+    expect(host.querySelectorAll('.capture-tab').length).toBe(0);
     expect(fixture.componentInstance.activeCaptureIndex()).toBe(0);
 
-    // Tocar hotspot activo avanza automáticamente a la captura resultante en móvil
     const hotspotBtn = host.querySelector('[data-hotspot-id="hs-switch"]') as HTMLButtonElement;
     hotspotBtn.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.activeCaptureIndex()).toBe(1);
-    expect(tabs[1].getAttribute('aria-selected')).toBe('true');
+
+    const backBtn = host.querySelector('.result-back-btn') as HTMLButtonElement;
+    expect(backBtn).toBeTruthy();
+    backBtn.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.activeCaptureIndex()).toBe(0);
+
+    // 2. Flujo modal (captura 0 vertical + captura 1 diálogo horizontal, como Paso 12)
+    fixture.componentRef.setInput('captures', [firstWithCaption, panoramicCapture]);
+    fixture.componentRef.setInput('activeHotspotId', 'hs-switch');
+    fixture.detectChanges();
+    expect(host.querySelectorAll('.capture-tab').length).toBe(0);
+
+    (host.querySelector('[data-hotspot-id="hs-switch"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    const slots = Array.from(host.querySelectorAll('.capture-slot'));
+    expect(slots[0].classList.contains('is-mobile-hidden')).toBe(false);
+    expect(slots[1].classList.contains('is-modal-overlay')).toBe(true);
+    (host.querySelector('.result-back-btn') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.activeCaptureIndex()).toBe(0);
+
+    // 3. Flujo donde captura 0 NO tiene el hotspot activo (ej. p2-s04): conserva .capture-tabs
+    const infoFirst: Capture = { ...portraitCapture, caption: '1. Lista de pedidos', hotspots: [] };
+    const infoSecond: Capture = { ...portraitCapture, imageId: 'p2-pg05-datos-servicio', caption: '2. Negociar y Aceptar' };
+    fixture.componentRef.setInput('captures', [infoFirst, infoSecond]);
+    fixture.componentRef.setInput('activeHotspotId', 'hs-switch');
+    fixture.detectChanges();
+    expect(host.querySelectorAll('.capture-tab').length).toBe(2);
   });
 });

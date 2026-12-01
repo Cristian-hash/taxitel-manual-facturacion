@@ -34,9 +34,6 @@ export class CaptureStageComponent {
     const targetId = this.activeHotspotId();
     return caps.length === 2 && !!targetId && caps[0].hotspots.some((hs) => hs.id === targetId);
   });
-  readonly showCaptureTabs = computed(
-    () => this.hasMultipleCaptures() && !this.isActionResultFlow()
-  );
   readonly isModalResult = computed(
     () =>
       this.isActionResultFlow() &&
@@ -61,10 +58,6 @@ export class CaptureStageComponent {
 
   isPortraitCapture(capture: Capture): boolean {
     return capture.height >= capture.width;
-  }
-
-  captureTabLabel(capture: Capture, index: number): string {
-    return capture.caption?.trim() || `Vista ${index + 1}`;
   }
 
   selectCapture(index: number): void {

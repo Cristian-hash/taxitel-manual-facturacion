@@ -14,20 +14,11 @@
   tabindex="-1"
 >
   <header class="tooltip-head">
-    <span class="modality-pill" [attr.data-modality]="step().modality">{{ modalityLabel() }}</span>
+    <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
     <span class="step-counter">Paso {{ stepIndex() + 1 }} de {{ totalSteps() }}</span>
-    <button
-      type="button"
-      class="close-btn"
-      aria-label="Cerrar recorrido"
-      (click)="closeClicked.emit()"
-    >
-      ✕
-    </button>
   </header>
 
   <div #contentEl class="tooltip-content">
-    <h3 class="tooltip-title" [id]="'tour-step-title-' + step().id">{{ step().title }}</h3>
     <p class="tooltip-body">{{ step().body }}</p>
 
     @if (step().tips.length > 0) {

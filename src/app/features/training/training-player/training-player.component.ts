@@ -24,7 +24,6 @@ import {
   TourTooltipComponent,
 } from '../../../tour';
 import { CaptureStageComponent } from '../capture-stage/capture-stage.component';
-import { ProcedureIndexComponent } from '../procedure-index/procedure-index.component';
 import {
   computeMaxAllowedStepIndex,
   isStepAccessible,
@@ -44,7 +43,6 @@ const VALID_MODULE_IDS: ReadonlySet<string> = new Set([
   imports: [
     RouterLink,
     CaptureStageComponent,
-    ProcedureIndexComponent,
     TourOverlayComponent,
     TourTooltipComponent,
   ],
@@ -61,7 +59,6 @@ export class TrainingPlayerComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly tourEngine = inject(TourEngineService);
-  readonly isWideViewport = signal<boolean>(this.readIsWide());
   readonly isMobileViewport = signal<boolean>(this.readIsMobile());
 
   readonly moduleId = input<string>('parte1');
@@ -98,14 +95,6 @@ export class TrainingPlayerComponent {
     () => this.moduleProgress()?.status === 'completed'
   );
 
-  readonly completedStepIdsSet = computed<ReadonlySet<string>>(
-    () => new Set(this.moduleProgress()?.completedStepIds ?? [])
-  );
-
-  readonly skippedStepIdsSet = computed<ReadonlySet<string>>(
-    () => new Set(this.moduleProgress()?.skippedStepIds ?? [])
-  );
-
   readonly maxAllowedStepIndex = computed<number>(() => {
     const mod = this.loadedModule();
     const record = this.moduleProgress();
@@ -139,7 +128,6 @@ export class TrainingPlayerComponent {
     const win = this.doc?.defaultView;
     if (win) {
       const onResize = () => {
-        this.isWideViewport.set(this.readIsWide());
         this.isMobileViewport.set(this.readIsMobile());
       };
       win.addEventListener('resize', onResize, { passive: true });
@@ -339,26 +327,26 @@ export class TrainingPlayerComponent {
     this.tourEngine.submitAction({ targetId: hotspotId });
   }
 
-  onSelectStep(targetZeroBasedIndex: number): void {
+  onNextStep(): void {
     const mod = this.loadedModule();
-    if (!mod) {
-      return;
-    }
-    const maxAllowed = this.maxAllowedStepIndex();
-    const completed = this.moduleCompleted();
+    const idx = this.tourEngine.currentStepIndex();
+    const isLast = !!mod && idx >= mod.steps.length - 1;
 
-    if (
-      targetZeroBasedIndex >= mod.steps.length ||
-      !isStepAccessible(targetZeroBasedIndex, maxAllowed, completed)
-    ) {
-      this.da09Notice.set(
-        'Primero completa los pasos anteriores.'
-      );
-      return;
-    }
+    this.tourEngine.next();
 
-    this.da09Notice.set(null);
-    this.tourEngine.goToStep(targetZeroBasedIndex);
+    if (isLast && mod && this.tourEngine.status() === 'completed') {
+      const lastStep = mod.steps[idx];
+      if (lastStep) {
+        this.progressService.markStepCompleted(
+          mod.id,
+          lastStep.id,
+          mod.steps.length,
+          mod.steps.length
+        );
+      }
+      this.progressService.markModuleCompleted(mod.id);
+      void this.router.navigate(['/']);
+    }
   }
 
   onTogglePause(): void {
@@ -375,11 +363,6 @@ export class TrainingPlayerComponent {
       return;
     }
     this.tourEngine.goToStep(zeroBasedIndex);
-  }
-
-  private readIsWide(): boolean {
-    const mq = this.doc?.defaultView?.matchMedia?.('(min-width: 1024px)');
-    return mq ? mq.matches : true;
   }
 
   private readIsMobile(): boolean {

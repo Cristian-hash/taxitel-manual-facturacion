@@ -1,20 +1,3 @@
-@if (showCaptureTabs()) {
-  <div class="capture-tabs" role="tablist" aria-label="Pantallas de este paso">
-    @for (capture of captures(); track capture.imageId) {
-      <button
-        type="button"
-        role="tab"
-        class="capture-tab"
-        [class.is-active]="activeCaptureIndex() === $index"
-        [attr.aria-selected]="activeCaptureIndex() === $index"
-        (click)="selectCapture($index)"
-      >
-        {{ captureTabLabel(capture, $index) }}
-      </button>
-    }
-  </div>
-}
-
 <div class="captures-grid" [class.is-modal-pair]="isModalResult()" [attr.data-count]="captures().length">
   @for (capture of captures(); track capture.imageId) {
     <div

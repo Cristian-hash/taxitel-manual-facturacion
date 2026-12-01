@@ -101,7 +101,7 @@ export function computeTooltipPosition(
   const size: TooltipSize = { width: effectiveW, height: effectiveH };
 
   if (isMobile) {
-    const sheetMaxCap = Math.max(136, Math.min(Math.floor(viewport.height * 0.3), 185));
+    const sheetMaxCap = Math.max(120, Math.min(Math.floor(viewport.height * 0.25), 160));
     const sheetH = Math.min(size.height, sheetMaxCap);
     const bottomTop = Math.max(
       VIEWPORT_MARGIN_PX,

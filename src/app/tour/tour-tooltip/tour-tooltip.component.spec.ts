@@ -112,7 +112,10 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
     const host = fixture.nativeElement as HTMLElement;
     const dialog = host.querySelector('[role="dialog"]') as HTMLElement;
     expect(dialog.getAttribute('aria-labelledby')).toBe('tour-step-title-step-quote');
-    expect(host.textContent).toContain('Paso 2 de 3');
+    expect(host.querySelector('.modality-pill')).toBeNull();
+    expect(host.querySelector('.close-btn')).toBeNull();
+    expect(host.querySelector('.tooltip-head .tooltip-title')?.textContent?.trim()).toBe('Ajustar tarifa');
+    expect(host.querySelector('.tooltip-head .step-counter')?.textContent?.trim()).toBe('Paso 2 de 3');
     expect(host.textContent).toContain('Fuente: Parte_2_ok.pdf, pág. 5');
     expect(host.querySelector('[aria-live="assertive"]')?.textContent).toContain('Pulsa el botón +');
 

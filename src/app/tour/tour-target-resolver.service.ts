@@ -25,9 +25,9 @@ function escapeAttrValue(value: string): string {
 function isOutOfViewport(rectPx: TargetRectPx, viewport: ViewportRect): boolean {
   if (viewport.width < 768) {
     return (
-      rectPx.top < 54 ||
+      rectPx.top < 52 ||
       rectPx.left < 12 ||
-      rectPx.bottom > viewport.height - 202 ||
+      rectPx.bottom > viewport.height - 172 ||
       rectPx.right > viewport.width - 12
     );
   }
@@ -140,8 +140,8 @@ export class TourTargetResolverService {
     const vp = this.getViewport();
 
     if (resolved.targetKind === 'capture-rect' && typeof win?.scrollBy === 'function') {
-      const topMargin = vp.width < 768 ? 54 : 74;
-      const bottomMargin = vp.width < 768 ? 202 : 228;
+      const topMargin = vp.width < 768 ? 52 : 74;
+      const bottomMargin = vp.width < 768 ? 172 : 228;
       const safeBottom = vp.height - bottomMargin;
       if (resolved.rectPx.bottom > safeBottom) {
         win.scrollBy({

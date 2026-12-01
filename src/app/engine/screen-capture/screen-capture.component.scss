@@ -20,10 +20,10 @@
   overflow: hidden;
   border-radius: 10px;
   background: var(--tx-bg-subtle);
-  scroll-margin-top: 54px;
+  scroll-margin-top: 52px;
 
   &.is-portrait {
-    --tx-mobile-stage-max-h: clamp(290px, calc(100dvh - 260px), 620px);
+    --tx-mobile-stage-max-h: clamp(320px, calc(100dvh - 224px), 680px);
     width: min(100%, calc(var(--tx-mobile-stage-max-h) * var(--capture-ratio, 0.52)));
 
     @include mixins.respond-from(tablet) {

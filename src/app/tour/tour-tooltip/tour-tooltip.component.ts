@@ -101,7 +101,7 @@ export class TourTooltipComponent {
     const vpHeight = this.effectiveViewport().height;
     if (this.isDockedBottom()) {
       return this.isMobileViewport()
-        ? Math.max(120, Math.min(Math.floor(vpHeight * 0.3), 185))
+        ? Math.max(120, Math.min(Math.floor(vpHeight * 0.25), 160))
         : Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
     }
     const pos = this.position();
@@ -110,17 +110,6 @@ export class TourTooltipComponent {
     const placementCap = pos.maxHeightPx;
     const bounded = placementCap !== undefined ? Math.min(viewportCap, placementCap) : viewportCap;
     return Math.min(bounded, remainingBelowTop);
-  });
-
-  readonly modalityLabel = computed(() => {
-    switch (this.step().modality) {
-      case 'PRACTICO':
-        return 'Tu turno';
-      case 'CONDICIONAL':
-        return 'Misión';
-      default:
-        return 'Observa';
-    }
   });
 
   readonly isLastStep = computed(() => this.stepIndex() >= this.totalSteps() - 1);

@@ -27,23 +27,6 @@
   background: var(--tx-bg-subtle);
 }
 
-.badge-free,
-.badge-seq {
-  font-size: 0.72rem;
-  padding: 2px 8px;
-  border-radius: var(--tx-radius-pill);
-}
-
-.badge-free {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge-seq {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
 .proc-list {
   padding: 10px 12px 14px;
   display: flex;

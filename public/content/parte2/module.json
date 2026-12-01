@@ -34,15 +34,15 @@
       "id": "p2-proc-origen",
       "order": 4,
       "title": "Llegar donde el pasajero",
-      "summary": "Avisa que llegaste y conoce los botones del viaje.",
-      "stepIds": ["p2-s06", "p2-s07", "p2-s08", "p2-s09"]
+      "summary": "Avisa que llegaste y revisa la información del viaje.",
+      "stepIds": ["p2-s06", "p2-s09"]
     },
     {
       "id": "p2-proc-ejecucion",
       "order": 5,
-      "title": "Hacer y terminar el viaje",
-      "summary": "Inicia el viaje cuando el pasajero suba y termínalo en el destino.",
-      "stepIds": ["p2-s10", "p2-s11"]
+      "title": "Hacer, terminar y extras del viaje",
+      "summary": "Inicia y termina el viaje, y conoce los botones extra A50 y Chat Base.",
+      "stepIds": ["p2-s10", "p2-s11", "p2-s07", "p2-s08"]
     }
   ],
   "steps": [
@@ -237,34 +237,10 @@
       },
       "captures": [
         {
-          "imageId": "p2-pg05-oferta-card",
-          "src": "/content/parte2/img/p2-pg05-oferta-card.webp",
-          "alt": "Tarjeta de servicio disponible hacia el aeropuerto por S/ 20.00",
-          "caption": "1. Lista de pedidos",
-          "width": 281,
-          "height": 540,
-          "annotationsBaked": false,
-          "source": {
-            "document": "Parte_2_ok.pdf",
-            "page": 5,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p2-s04-card",
-              "kind": "box",
-              "rect": { "x": 4, "y": 10, "w": 92, "h": 32 },
-              "label": "Tarjeta elegida",
-              "color": "blue"
-            }
-          ],
-          "hotspots": []
-        },
-        {
           "imageId": "p2-pg05-datos-servicio",
           "src": "/content/parte2/img/p2-pg05-datos-servicio.webp",
           "alt": "Pantalla Datos del servicio con mapa, botones − y +, tarifa S/ 21.50 y botón ACEPTAR",
-          "caption": "2. Negociar y Aceptar",
+          "caption": "Negociar y Aceptar",
           "width": 277,
           "height": 536,
           "annotationsBaked": false,
@@ -410,152 +386,8 @@
       "simulatorScreenId": "viaje-origen"
     },
     {
-      "id": "p2-s07",
-      "order": 7,
-      "procedureId": "p2-proc-origen",
-      "modality": "PRACTICO",
-      "title": "Botón A50 (emergencia)",
-      "instruction": "Si estás en peligro durante el viaje, toca A50.",
-      "tips": [],
-      "businessRuleIds": ["RN-18", "RN-19"],
-      "source": {
-        "document": "Parte_2_ok.pdf",
-        "page": 8,
-        "classification": "DOC"
-      },
-      "captures": [
-        {
-          "imageId": "p2-pg08-origen-a50",
-          "src": "/content/parte2/img/p2-pg08-origen-a50.webp",
-          "alt": "Barra intermedia del viaje señalando el botón A50",
-          "caption": "1. Toca A50",
-          "width": 253,
-          "height": 488,
-          "annotationsBaked": true,
-          "source": {
-            "document": "Parte_2_ok.pdf",
-            "page": 8,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p2-s07",
-              "kind": "pulse-halo",
-              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
-              "label": "A50",
-              "color": "red"
-            }
-          ],
-          "hotspots": [
-            {
-              "id": "hs-p2-s07-a50",
-              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
-              "ariaLabel": "Tocar botón A50 de emergencia",
-              "correct": true
-            }
-          ]
-        },
-        {
-          "imageId": "p2-pg08-origen-dlg-alerta",
-          "src": "/content/parte2/img/p2-pg08-origen-dlg-alerta.webp",
-          "alt": "Modal de alerta de emergencia abierto sobre el viaje en curso",
-          "caption": "2. Confirmar alerta",
-          "width": 255,
-          "height": 488,
-          "annotationsBaked": false,
-          "source": {
-            "document": "Parte_2_ok.pdf",
-            "page": 8,
-            "classification": "DOC"
-          },
-          "highlights": [],
-          "hotspots": []
-        }
-      ],
-      "practiceConfig": {
-        "prompt": "Si estás en peligro durante el viaje, toca A50.",
-        "targetHotspotId": "hs-p2-s07-a50",
-        "successMessage": "¡Bien! A50 abre el diálogo de alerta de emergencia durante el servicio.",
-        "errorMessage": "Toca el botón A50, a la izquierda.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-alerta"
-    },
-    {
-      "id": "p2-s08",
-      "order": 8,
-      "procedureId": "p2-proc-origen",
-      "modality": "PRACTICO",
-      "title": "Botón Chat Base",
-      "instruction": "Para escribir a la operadora durante el viaje, toca Chat Base.",
-      "tips": [],
-      "businessRuleIds": ["RN-20", "RN-28"],
-      "source": {
-        "document": "Parte_2_ok.pdf",
-        "page": 9,
-        "classification": "DOC"
-      },
-      "captures": [
-        {
-          "imageId": "p2-pg09-origen-chat",
-          "src": "/content/parte2/img/p2-pg09-origen-chat.webp",
-          "alt": "Barra intermedia señalando Chat Base",
-          "caption": "1. Toca Chat Base",
-          "width": 254,
-          "height": 486,
-          "annotationsBaked": true,
-          "source": {
-            "document": "Parte_2_ok.pdf",
-            "page": 9,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p2-s08",
-              "kind": "pulse-halo",
-              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
-              "label": "Chat Base",
-              "color": "blue"
-            }
-          ],
-          "hotspots": [
-            {
-              "id": "hs-p2-s08-chat",
-              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
-              "ariaLabel": "Tocar botón Chat Base",
-              "correct": true
-            }
-          ]
-        },
-        {
-          "imageId": "p2-pg09-mensajes",
-          "src": "/content/parte2/img/p2-pg09-mensajes.webp",
-          "alt": "Bandeja Mensajes abierta desde el viaje activo",
-          "caption": "2. Pantalla de Mensajes",
-          "width": 198,
-          "height": 386,
-          "annotationsBaked": false,
-          "source": {
-            "document": "Parte_2_ok.pdf",
-            "page": 9,
-            "classification": "DOC"
-          },
-          "highlights": [],
-          "hotspots": []
-        }
-      ],
-      "practiceConfig": {
-        "prompt": "Para escribir a la operadora durante el viaje, toca Chat Base.",
-        "targetHotspotId": "hs-p2-s08-chat",
-        "successMessage": "¡Correcto! Chat Base conecta directo con los mensajes de la operadora.",
-        "errorMessage": "Toca el botón Chat Base, al centro.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "mensajes"
-    },
-    {
       "id": "p2-s09",
-      "order": 9,
+      "order": 7,
       "procedureId": "p2-proc-origen",
       "modality": "PRACTICO",
       "title": "Botón Información",
@@ -637,7 +469,7 @@
     },
     {
       "id": "p2-s10",
-      "order": 10,
+      "order": 8,
       "procedureId": "p2-proc-ejecucion",
       "modality": "PRACTICO",
       "title": "Iniciar el viaje",
@@ -693,7 +525,7 @@
     },
     {
       "id": "p2-s11",
-      "order": 11,
+      "order": 9,
       "procedureId": "p2-proc-ejecucion",
       "modality": "PRACTICO",
       "title": "Terminar el viaje",
@@ -746,6 +578,150 @@
         "allowSkip": false
       },
       "simulatorScreenId": "viaje-destino"
+    },
+    {
+      "id": "p2-s07",
+      "order": 10,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Extra: Botón A50 (emergencia)",
+      "instruction": "Si estás en peligro durante el viaje, toca A50.",
+      "tips": [],
+      "businessRuleIds": ["RN-18", "RN-19"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 8,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg08-origen-a50",
+          "src": "/content/parte2/img/p2-pg08-origen-a50.webp",
+          "alt": "Barra intermedia del viaje señalando el botón A50",
+          "caption": "1. Toca A50",
+          "width": 253,
+          "height": 488,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s07",
+              "kind": "pulse-halo",
+              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
+              "label": "A50",
+              "color": "red"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s07-a50",
+              "rect": { "x": 8, "y": 61, "w": 24, "h": 10 },
+              "ariaLabel": "Tocar botón A50 de emergencia",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p2-pg08-origen-dlg-alerta",
+          "src": "/content/parte2/img/p2-pg08-origen-dlg-alerta.webp",
+          "alt": "Modal de alerta de emergencia abierto sobre el viaje en curso",
+          "caption": "2. Confirmar alerta",
+          "width": 255,
+          "height": 488,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 8,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Si estás en peligro durante el viaje, toca A50.",
+        "targetHotspotId": "hs-p2-s07-a50",
+        "successMessage": "¡Bien! A50 abre el diálogo de alerta de emergencia durante el servicio.",
+        "errorMessage": "Toca el botón A50, a la izquierda.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "dlg-alerta"
+    },
+    {
+      "id": "p2-s08",
+      "order": 11,
+      "procedureId": "p2-proc-ejecucion",
+      "modality": "PRACTICO",
+      "title": "Extra: Botón Chat Base",
+      "instruction": "Para escribir a la operadora durante el viaje, toca Chat Base.",
+      "tips": [],
+      "businessRuleIds": ["RN-20", "RN-28"],
+      "source": {
+        "document": "Parte_2_ok.pdf",
+        "page": 9,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "p2-pg09-origen-chat",
+          "src": "/content/parte2/img/p2-pg09-origen-chat.webp",
+          "alt": "Barra intermedia señalando Chat Base",
+          "caption": "1. Toca Chat Base",
+          "width": 254,
+          "height": 486,
+          "annotationsBaked": true,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-p2-s08",
+              "kind": "pulse-halo",
+              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
+              "label": "Chat Base",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-p2-s08-chat",
+              "rect": { "x": 33, "y": 61, "w": 34, "h": 10 },
+              "ariaLabel": "Tocar botón Chat Base",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "imageId": "p2-pg09-mensajes",
+          "src": "/content/parte2/img/p2-pg09-mensajes.webp",
+          "alt": "Bandeja Mensajes abierta desde el viaje activo",
+          "caption": "2. Pantalla de Mensajes",
+          "width": 198,
+          "height": 386,
+          "annotationsBaked": false,
+          "source": {
+            "document": "Parte_2_ok.pdf",
+            "page": 9,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Para escribir a la operadora durante el viaje, toca Chat Base.",
+        "targetHotspotId": "hs-p2-s08-chat",
+        "successMessage": "¡Correcto! Chat Base conecta directo con los mensajes de la operadora.",
+        "errorMessage": "Toca el botón Chat Base, al centro.",
+        "allowSkip": false
+      },
+      "simulatorScreenId": "mensajes"
     }
   ]
 }

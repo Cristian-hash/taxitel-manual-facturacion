@@ -9,7 +9,7 @@
 .player-shell {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   width: 100%;
   min-width: 0;
 
@@ -18,7 +18,7 @@
   }
 
   &.is-tour-running {
-    padding-bottom: calc(195px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px));
 
     @include mixins.respond-from(tablet) {
       padding-bottom: 220px;
@@ -138,37 +138,12 @@
   gap: 10px;
 }
 
-.player-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: start;
-  width: 100%;
-  min-width: 0;
-
-  @include mixins.respond-from(desktop) {
-    grid-template-columns: 290px minmax(0, 1fr);
-  }
-}
-
-.player-sidebar,
-.player-stage {
-  min-width: 0;
-  width: 100%;
-}
-
-.player-sidebar {
-  order: 2;
-
-  @include mixins.respond-from(desktop) {
-    order: 0;
-  }
-}
-
 .player-stage {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-width: 0;
+  width: 100%;
 }
 
 .step-meta-card {

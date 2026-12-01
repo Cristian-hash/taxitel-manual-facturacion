@@ -1,7 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { Router, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TrainingModule } from '../../../core/models';
 import { ProgressService } from '../../../core/services/progress.service';
@@ -136,17 +136,20 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
       'Primero completa los pasos anteriores'
     );
 
-    // Índice lateral deshabilita pasos 2 y 3 inicialmente
-    const btnStep3 = hostEl.querySelector('[data-step-id="s3"]') as HTMLButtonElement;
-    expect(btnStep3.disabled).toBe(true);
-
-    // Sin botón Pausar guía ni barra de progreso/reiniciar en el encabezado del reproductor
+    // Sin índice de procedimientos ("Ver todos los pasos"), Pausar guía, barra de progreso/reiniciar, badges ni botón ✕
+    expect(hostEl.querySelector('app-procedure-index')).toBeNull();
     expect(hostEl.querySelector('.header-actions')).toBeNull();
     expect(hostEl.querySelector('app-tour-progress')).toBeNull();
     expect(hostEl.querySelector('.restart-btn')).toBeNull();
+    expect(hostEl.querySelector('.tour-tooltip .close-btn')).toBeNull();
+    expect(hostEl.querySelector('.tour-tooltip .modality-pill')).toBeNull();
+    expect(hostEl.querySelector('.badge-free')).toBeNull();
+    expect(hostEl.querySelector('.badge-seq')).toBeNull();
 
-    // Pausar y reanudar guía desde el botón de cierre del tooltip
-    (hostEl.querySelector('.tour-tooltip .close-btn') as HTMLButtonElement).click();
+    // Pausar y reanudar guía mediante tecla Escape sobre el diálogo
+    (hostEl.querySelector('.tour-tooltip') as HTMLElement).dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
     harness.fixture.detectChanges();
     expect(tourEngine.status()).toBe('paused');
     (hostEl.querySelector('.paused-banner .control-btn') as HTMLButtonElement).click();
@@ -176,8 +179,12 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     expect(tourEngine.status()).toBe('completed');
     expect(progress.getModuleProgress('parte1').status).toBe('completed');
 
-    // Al completar, el índice habilita revisión libre del paso 3
-    expect(btnStep3.disabled).toBe(false);
+    // Al completar, la ruta /capacitacion/parte1/paso/3 queda desbloqueada sin aviso DA-09
+    await harness.navigateByUrl('/capacitacion/parte1/paso/3');
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+    expect(tourEngine.currentStepIndex()).toBe(2);
+    expect(hostEl.querySelector('.notice-banner')).toBeNull();
     httpTesting.verify();
   });
 
@@ -235,6 +242,38 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
 
     expect(tourEngine.currentStepIndex()).toBe(1);
     expect(progress.getModuleProgress('parte1').completedStepIds).toContain('s1');
+    httpTesting.verify();
+  });
+
+  it('redirects to home (/) and persists completed module when clicking Finalizar on last step', async () => {
+    const httpTesting = TestBed.inject(HttpTestingController);
+    const progress = TestBed.inject(ProgressService);
+    const router = TestBed.inject(Router);
+
+    const harness = await RouterTestingHarness.create('/capacitacion/parte1/paso/1');
+    httpTesting.expectOne('/content/parte1/module.json').flush(sampleModule);
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    const hostEl = harness.routeNativeElement as HTMLElement;
+    const nextBtn = () => hostEl.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
+
+    // Paso 1 -> 2 -> 3
+    nextBtn().click();
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    nextBtn().click();
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    expect(nextBtn().textContent?.trim()).toBe('Finalizar');
+    nextBtn().click();
+    await harness.fixture.whenStable();
+
+    expect(progress.getModuleProgress('parte1').status).toBe('completed');
+    expect(router.url).toBe('/');
+    httpTesting.expectOne('/content/modules.json').flush([]);
     httpTesting.verify();
   });
 });

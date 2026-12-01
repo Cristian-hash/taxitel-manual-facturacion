@@ -39,39 +39,23 @@
       </div>
     }
 
-    <div class="player-layout">
-      <aside class="player-sidebar">
-        <app-procedure-index
-          [procedures]="mod.procedures"
-          [steps]="mod.steps"
-          [currentStepId]="activeStep()?.id ?? ''"
-          [completedStepIds]="completedStepIdsSet()"
-          [skippedStepIds]="skippedStepIdsSet()"
-          [maxAllowedStepIndex]="maxAllowedStepIndex()"
-          [moduleCompleted]="moduleCompleted()"
-          [expanded]="isWideViewport()"
-          (stepSelected)="onSelectStep($event)"
-        />
-      </aside>
-
-      <main class="player-stage">
-        @if (activeStep(); as step) {
-          @if (tourEngine.status() !== 'running') {
-            <div class="step-meta-card">
-              <h2 class="step-heading">{{ step.order }}. {{ step.title }}</h2>
-              <p class="step-instruction">{{ step.instruction }}</p>
-            </div>
-          }
-
-          <app-capture-stage
-            [captures]="step.captures"
-            [interactive]="isInteractiveCapture()"
-            [activeHotspotId]="currentStepHotspotId()"
-            (hotspotSelected)="onHotspotSelected($event)"
-          />
+    <main class="player-stage">
+      @if (activeStep(); as step) {
+        @if (tourEngine.status() !== 'running') {
+          <div class="step-meta-card">
+            <h2 class="step-heading">{{ step.order }}. {{ step.title }}</h2>
+            <p class="step-instruction">{{ step.instruction }}</p>
+          </div>
         }
-      </main>
-    </div>
+
+        <app-capture-stage
+          [captures]="step.captures"
+          [interactive]="isInteractiveCapture()"
+          [activeHotspotId]="currentStepHotspotId()"
+          (hotspotSelected)="onHotspotSelected($event)"
+        />
+      }
+    </main>
 
     @if (tourEngine.status() === 'running' && tourEngine.currentStep(); as tourStep) {
       <app-tour-overlay
@@ -93,7 +77,7 @@
         [showSource]="false"
         [dockBottom]="true"
         (prevClicked)="tourEngine.prev()"
-        (nextClicked)="tourEngine.next()"
+        (nextClicked)="onNextStep()"
         (skipClicked)="tourEngine.skipStep()"
         (closeClicked)="onTogglePause()"
       />

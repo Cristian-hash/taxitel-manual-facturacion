@@ -107,12 +107,13 @@ describe('CaptureStageComponent', () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.activeCaptureIndex()).toBe(0);
 
-    // 3. Flujo donde captura 0 NO tiene el hotspot activo (ej. p2-s04): conserva .capture-tabs
-    const infoFirst: Capture = { ...portraitCapture, caption: '1. Lista de pedidos', hotspots: [] };
-    const infoSecond: Capture = { ...portraitCapture, imageId: 'p2-pg05-datos-servicio', caption: '2. Negociar y Aceptar' };
+    // 3. Flujo con múltiples capturas sin hotspot en la primera tampoco renderiza .capture-tabs
+    const infoFirst: Capture = { ...portraitCapture, caption: 'Vista 1', hotspots: [] };
+    const infoSecond: Capture = { ...portraitCapture, imageId: 'p2-pg05-datos-servicio', caption: 'Negociar y Aceptar' };
     fixture.componentRef.setInput('captures', [infoFirst, infoSecond]);
     fixture.componentRef.setInput('activeHotspotId', 'hs-switch');
     fixture.detectChanges();
-    expect(host.querySelectorAll('.capture-tab').length).toBe(2);
+    expect(host.querySelectorAll('.capture-tab').length).toBe(0);
+    expect(host.querySelector('.capture-tabs')).toBeNull();
   });
 });

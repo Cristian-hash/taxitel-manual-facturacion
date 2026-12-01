@@ -16,12 +16,13 @@
   position: absolute;
   padding: 0;
   margin: 0;
-  border: 2px solid rgba(35, 149, 243, 0.7);
+  border: 0;
   border-radius: 8px;
-  background: rgba(35, 149, 243, 0.08);
+  background: transparent;
+  box-shadow: none;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease;
 
   &::after {
     content: '';
@@ -31,20 +32,12 @@
 
   @media (hover: hover) and (pointer: fine) {
     &:hover:not(:disabled) {
-      background: rgba(35, 149, 243, 0.18);
-      border-color: var(--tx-brand-blue-strong);
+      background: rgba(15, 23, 42, 0.08);
     }
   }
 
   &:active:not(:disabled) {
-    background: rgba(35, 149, 243, 0.24);
-    border-color: var(--tx-brand-blue-strong);
-  }
-
-  &.is-active {
-    border: 2.5px solid var(--tx-brand-green);
-    background: rgba(25, 169, 56, 0.2);
-    box-shadow: 0 0 0 3px rgba(25, 169, 56, 0.28);
+    background: rgba(15, 23, 42, 0.14);
   }
 
   &:disabled {

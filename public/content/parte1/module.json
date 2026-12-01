@@ -234,7 +234,7 @@
                 "h": 13
               },
               "label": "Cambiar estado",
-              "color": "green"
+              "color": "red"
             }
           ],
           "hotspots": [

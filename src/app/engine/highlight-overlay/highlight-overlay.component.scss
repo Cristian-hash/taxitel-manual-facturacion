@@ -23,8 +23,8 @@
   pointer-events: none;
 
   &.hl-color--green {
-    --hl-stroke: var(--tx-brand-green);
-    --hl-glow: rgba(25, 169, 56, 0.35);
+    --hl-stroke: var(--tx-brand-red);
+    --hl-glow: rgba(245, 45, 28, 0.25);
   }
   &.hl-color--amber {
     --hl-stroke: var(--tx-brand-amber);

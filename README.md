@@ -42,14 +42,17 @@ npm --prefix tools/pdf-extract install
 | Comando | Propósito |
 |---|---|
 | `npm start` | Inicia el servidor local de desarrollo de Angular |
+| `npm run validate:content` | Valida el catálogo, hashes SHA-256, `61` WebP anonimizadas y guiones `module.json` |
 | `npm run build` | Compila la aplicación de producción en `dist/taxitel-capacitacion/browser` |
 | `npx ng test --watch=false` | Ejecuta las pruebas unitarias con Vitest en una sola pasada |
 | `npm --prefix tools/pdf-extract test` | Verifica la carga aislada de `mupdf` y `sharp` |
+| `npx wrangler deploy` | Publica `./dist/taxitel-capacitacion/browser` en Cloudflare Workers (solo tras habilitar Access) |
 
 ## Documentación
 
 - **Arquitectura base vigente (`v2.3`):** [docs/ARQUITECTURA_BASE.md](docs/ARQUITECTURA_BASE.md)
 - **Seguimiento de ejecución y puertas:** [docs/PROGRESO.md](docs/PROGRESO.md)
+- **Guía de despliegue en Cloudflare Workers (`T5.4`):** [docs/DESPLIEGUE_CLOUDFLARE.md](docs/DESPLIEGUE_CLOUDFLARE.md)
 - **Respaldo histórico de arquitectura (`v1.1`):** [docs/historial/ARQUITECTURA_BASE_v1.1.md](docs/historial/ARQUITECTURA_BASE_v1.1.md)
 
 ## Privacidad y seguridad

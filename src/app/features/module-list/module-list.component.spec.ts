@@ -21,7 +21,7 @@ describe('ModuleListComponent', () => {
       estimatedMinutes: 8,
       contentUrl: '/content/parte1/module.json',
       relatedTourId: 'sim-mission-calle',
-      status: 'draft',
+      status: 'published',
     },
     {
       id: 'parte4',
@@ -69,8 +69,31 @@ describe('ModuleListComponent', () => {
     expect(cards[0].textContent).toContain('Uso Básico y Servicio de Calle');
     expect(cards[0].textContent).toContain('En curso');
     expect(cards[0].textContent).toContain('Continuar módulo');
+    expect(cards[0].querySelector('a.btn-primary')).not.toBeNull();
     expect(cards[1].textContent).toContain('No iniciado');
+    expect(cards[1].querySelector('a.btn-primary')).toBeNull();
+    expect((cards[1].querySelector('button.btn-primary--disabled') as HTMLButtonElement).disabled).toBe(true);
     expect(el.querySelectorAll('.missions-list li')).toHaveLength(2);
+    httpTesting.verify();
+  });
+
+  it('links completed modules ("Repasar módulo") back to step 1 instead of lastStepIndex', async () => {
+    const progress = TestBed.inject(ProgressService);
+    progress.markStepCompleted('parte1', 'p1-s12', 12, 12);
+    progress.markModuleCompleted('parte1');
+
+    const fixture = TestBed.createComponent(ModuleListComponent);
+    const httpTesting = TestBed.inject(HttpTestingController);
+    httpTesting.expectOne('/content/modules.json').flush(mockCatalog);
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const firstCard = fixture.nativeElement.querySelector('.module-card') as HTMLElement;
+    const actionLink = firstCard.querySelector('a.btn-primary') as HTMLAnchorElement | null;
+    expect(actionLink).not.toBeNull();
+    expect(actionLink?.textContent).toContain('Repasar módulo');
+    expect(actionLink?.getAttribute('href')).toBe('/capacitacion/parte1/paso/1');
     httpTesting.verify();
   });
 

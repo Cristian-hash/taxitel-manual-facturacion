@@ -43,6 +43,7 @@ describe('ScreenCaptureComponent', () => {
     const host = fixture.nativeElement as HTMLElement;
     const stage = host.querySelector('[data-capture-id="p2-pg07-en-sitio"]') as HTMLElement;
     expect(stage.style.maxWidth).toBe('390px');
+    expect(stage.style.aspectRatio).toBe('300 / 600');
     expect(host.querySelector('.capture-caption')).toBeNull();
 
     const highlight = host.querySelector('[data-highlight-id="hl-1"]') as HTMLElement;
@@ -50,10 +51,12 @@ describe('ScreenCaptureComponent', () => {
 
     const hotspotBtn = host.querySelector('[data-hotspot-id="hs-1"]') as HTMLButtonElement;
     hotspotBtn.click();
+    fixture.detectChanges();
     expect(spy).toHaveBeenCalledWith('hs-1');
+    expect(host.querySelector('app-image-lightbox')).toBeNull();
   });
 
-  it('supports lazy image loading with async decoding and renders without zoom controls', () => {
+  it('renders image directly without zoom/button affordances and keeps lazy/async attributes', () => {
     const fixture = TestBed.createComponent(ScreenCaptureComponent);
     fixture.componentRef.setInput('capture', sampleCapture);
     fixture.componentRef.setInput('lazy', true);
@@ -61,9 +64,16 @@ describe('ScreenCaptureComponent', () => {
 
     const host = fixture.nativeElement as HTMLElement;
     const img = host.querySelector('.capture-img') as HTMLImageElement;
+    const stage = host.querySelector('.capture-stage') as HTMLElement;
     expect(img.getAttribute('loading')).toBe('lazy');
     expect(img.getAttribute('decoding')).toBe('async');
-    expect(host.querySelector('.zoom-trigger-btn')).toBeNull();
-    expect(host.querySelector('.zoom-modal')).toBeNull();
+    expect(stage.getAttribute('role')).toBeNull();
+    expect(stage.getAttribute('tabindex')).toBeNull();
+    expect(stage.getAttribute('aria-label')).toBeNull();
+    expect(stage.classList.contains('is-zoomable')).toBe(false);
+
+    stage.click();
+    fixture.detectChanges();
+    expect(host.querySelector('app-image-lightbox')).toBeNull();
   });
 });

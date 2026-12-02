@@ -116,4 +116,47 @@ describe('CaptureStageComponent', () => {
     expect(host.querySelectorAll('.capture-tab').length).toBe(0);
     expect(host.querySelector('.capture-tabs')).toBeNull();
   });
+
+  it('shows all captures on mobile for explicativo pairs and reveals captures 2 & 3 together on 3-capture practico steps', () => {
+    const fixture = TestBed.createComponent(CaptureStageComponent);
+    const explicativoFirst: Capture = { ...portraitCapture, hotspots: [] };
+    const explicativoSecond: Capture = {
+      ...portraitCapture,
+      imageId: 'p3-pg07-claves-zonas',
+      hotspots: [],
+    };
+
+    // 1. Paso explicativo de 2 capturas (sin hotspot): ninguna lleva .is-mobile-hidden
+    fixture.componentRef.setInput('captures', [explicativoFirst, explicativoSecond]);
+    fixture.componentRef.setInput('interactive', false);
+    fixture.componentRef.setInput('activeHotspotId', null);
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const expSlots = Array.from(host.querySelectorAll('.capture-slot'));
+    expect(expSlots.length).toBe(2);
+    expect(expSlots.every((slot) => !slot.classList.contains('is-mobile-hidden'))).toBe(true);
+
+    // 2. Paso práctico de 3 capturas (ej. P3·4 Historial): oculta 1 y 2 al inicio, muestra ambas tras tocar hotspot
+    const pracSecond: Capture = { ...portraitCapture, imageId: 'p3-pg04-hist-todos', hotspots: [] };
+    const pracThird: Capture = { ...portraitCapture, imageId: 'p3-pg04-hist-vales', hotspots: [] };
+    fixture.componentRef.setInput('captures', [portraitCapture, pracSecond, pracThird]);
+    fixture.componentRef.setInput('interactive', true);
+    fixture.componentRef.setInput('activeHotspotId', 'hs-switch');
+    fixture.detectChanges();
+
+    const initialSlots = Array.from(host.querySelectorAll('.capture-slot'));
+    expect(initialSlots[0].classList.contains('is-mobile-hidden')).toBe(false);
+    expect(initialSlots[1].classList.contains('is-mobile-hidden')).toBe(true);
+    expect(initialSlots[2].classList.contains('is-mobile-hidden')).toBe(true);
+
+    (host.querySelector('[data-hotspot-id="hs-switch"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+
+    const revealedSlots = Array.from(host.querySelectorAll('.capture-slot'));
+    expect(revealedSlots[0].classList.contains('is-mobile-hidden')).toBe(true);
+    expect(revealedSlots[1].classList.contains('is-mobile-hidden')).toBe(false);
+    expect(revealedSlots[2].classList.contains('is-mobile-hidden')).toBe(false);
+    expect(host.querySelector('.result-back-btn')).toBeTruthy();
+  });
 });

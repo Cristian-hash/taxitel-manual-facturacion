@@ -53,6 +53,13 @@
               {{ mod.totalSteps }} pasos · {{ modulePercent(mod) }}%
             </span>
           </div>
+          <span
+            class="quick-card__status"
+            [class.is-done]="modulePercent(mod) === 100"
+            [class.is-progress]="modulePercent(mod) > 0 && modulePercent(mod) < 100"
+          >
+            {{ moduleStatusBadge(mod) }}
+          </span>
           <span class="quick-card__arrow" aria-hidden="true">→</span>
         </a>
       }

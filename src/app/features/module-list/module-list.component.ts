@@ -56,7 +56,11 @@ export class ModuleListComponent {
         entry.totalSteps
       );
       const resumeStepIndex =
-        record.lastStepIndex > 0 ? Math.min(record.lastStepIndex, entry.totalSteps) : 1;
+        record.status === 'completed'
+          ? 1
+          : record.lastStepIndex > 0
+            ? Math.min(record.lastStepIndex, entry.totalSteps)
+            : 1;
       const actionLabel =
         record.status === 'completed'
           ? 'Repasar módulo'

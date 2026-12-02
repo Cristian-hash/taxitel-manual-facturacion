@@ -4,6 +4,11 @@
   display: block;
   width: 100%;
   min-width: 0;
+  scroll-margin-top: 58px;
+
+  @include mixins.respond-from(tablet) {
+    scroll-margin-top: 74px;
+  }
 }
 
 .captures-grid {
@@ -48,13 +53,23 @@
     border-radius: 12px;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 10px;
     padding: 12px;
     animation: tx-capture-reveal 0.2s ease-out;
 
+    .modal-dialog-wrap {
+      position: sticky;
+      top: 64px;
+      width: min(94%, 340px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
     .panoramic-frame {
-      width: min(92%, 310px);
+      width: 100%;
       padding: 4px;
       border-radius: 12px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
@@ -68,6 +83,12 @@
       border-radius: 0;
       padding: 0;
       animation: none;
+
+      .modal-dialog-wrap {
+        position: static;
+        top: auto;
+        width: 100%;
+      }
 
       .panoramic-frame {
         width: 100%;
@@ -128,9 +149,14 @@
 .panoramic-frame {
   width: 100%;
   max-width: 100%;
-  padding: 10px;
-  border-radius: var(--tx-radius-md);
+  padding: 2px;
+  border-radius: 10px;
   background: var(--tx-bg-surface);
   border: 1px solid var(--tx-border);
   box-shadow: var(--tx-shadow-sm);
+
+  @include mixins.respond-from(tablet) {
+    padding: 10px;
+    border-radius: var(--tx-radius-md);
+  }
 }

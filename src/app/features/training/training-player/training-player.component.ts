@@ -60,6 +60,7 @@ export class TrainingPlayerComponent {
 
   readonly tourEngine = inject(TourEngineService);
   readonly isMobileViewport = signal<boolean>(this.readIsMobile());
+  private pendingRouteStep: number | null = null;
 
   readonly moduleId = input<string>('parte1');
   readonly stepIndex = input<string>('1');
@@ -147,10 +148,18 @@ export class TrainingPlayerComponent {
         }
         const targetRouteStep = event.stepIndex + 1;
         if (String(targetRouteStep) !== this.stepIndex()) {
-          void this.router.navigate(
-            ['/capacitacion', mod.id, 'paso', targetRouteStep],
-            { replaceUrl: true }
-          );
+          this.pendingRouteStep = targetRouteStep;
+          void this.router
+            .navigate(['/capacitacion', mod.id, 'paso', targetRouteStep], {
+              replaceUrl: true,
+            })
+            .finally(() => {
+              if (this.pendingRouteStep === targetRouteStep) {
+                this.pendingRouteStep = null;
+              }
+            });
+        } else {
+          this.pendingRouteStep = null;
         }
       });
 
@@ -233,6 +242,13 @@ export class TrainingPlayerComponent {
       }
 
       const currentIdx = untracked(() => this.tourEngine.currentStepIndex());
+      if (this.pendingRouteStep !== null) {
+        if (reqIdx + 1 === this.pendingRouteStep) {
+          this.pendingRouteStep = null;
+        } else {
+          return;
+        }
+      }
       if (reqIdx === currentIdx) {
         return;
       }
@@ -324,22 +340,39 @@ export class TrainingPlayerComponent {
 
   onHotspotSelected(hotspotId: string): void {
     this.da09Notice.set(null);
-    this.tourEngine.submitAction({ targetId: hotspotId });
+    const matched = this.tourEngine.submitAction({ targetId: hotspotId });
+    if (matched) {
+      const mod = this.loadedModule();
+      const idx = this.tourEngine.currentStepIndex();
+      const step = mod?.steps[idx];
+      if (mod && step) {
+        this.progressService.markStepCompleted(mod.id, step.id, idx + 1, mod.steps.length);
+      }
+    }
   }
 
   onNextStep(): void {
     const mod = this.loadedModule();
     const idx = this.tourEngine.currentStepIndex();
     const isLast = !!mod && idx >= mod.steps.length - 1;
+    const currentStep = mod?.steps[idx];
+
+    if (mod && currentStep && !isLast) {
+      this.progressService.markStepCompleted(
+        mod.id,
+        currentStep.id,
+        idx + 2,
+        mod.steps.length
+      );
+    }
 
     this.tourEngine.next();
 
     if (isLast && mod && this.tourEngine.status() === 'completed') {
-      const lastStep = mod.steps[idx];
-      if (lastStep) {
+      if (currentStep) {
         this.progressService.markStepCompleted(
           mod.id,
-          lastStep.id,
+          currentStep.id,
           mod.steps.length,
           mod.steps.length
         );
@@ -366,7 +399,7 @@ export class TrainingPlayerComponent {
   }
 
   private readIsMobile(): boolean {
-    const mq = this.doc?.defaultView?.matchMedia?.('(max-width: 767px)');
+    const mq = this.doc?.defaultView?.matchMedia?.('(max-width: 767px), (max-height: 520px)');
     return mq ? mq.matches : false;
   }
 }

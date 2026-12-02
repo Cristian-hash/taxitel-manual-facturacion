@@ -28,7 +28,6 @@ export class ScreenCaptureComponent {
   readonly maxWidthPx = computed(() => Math.round(this.capture().width * MAX_RENDER_SCALE));
   readonly aspectRatio = computed(() => `${this.capture().width} / ${this.capture().height}`);
   readonly isPortrait = computed(() => this.capture().height > this.capture().width);
-  readonly numericRatio = computed(() => this.capture().width / this.capture().height);
 
   onHotspotClicked(hotspotId: string): void {
     this.hotspotClicked.emit(hotspotId);

@@ -381,10 +381,10 @@ export const ANONYMIZATION_RULES = {
   },
   'p3-pg12-recarga-exitosa': {
     status: 'anonymized',
-    notes: 'Anonimiza textos de empresa y direcciones visibles bajo el fondo atenuado detrás del modal RECARGA EXITOSA.',
+    notes: 'Enmascara discretamente con el color del fondo atenuado (#656565) las dos líneas de razón social visibles debajo del modal RECARGA EXITOSA.',
     regions: [
-      r('empresa', 44, 382, 160, 56, '#6b7280', '#e2e8f0', 'EMPRESA DEMO', { fontSize: 9 }),
-      r('empresa', 44, 456, 160, 40, '#6b7280', '#e2e8f0', 'EMPRESA DEMO', { fontSize: 9 }),
+      r('empresa', 36, 392, 115, 10, '#656565', '#656565', '', { rx: 0 }),
+      r('empresa', 36, 467, 115, 13, '#656565', '#656565', '', { rx: 0 }),
     ],
   },
   'p3-pg12-menu-saldo': {

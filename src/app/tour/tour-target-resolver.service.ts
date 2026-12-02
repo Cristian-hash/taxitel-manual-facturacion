@@ -22,12 +22,20 @@ function escapeAttrValue(value: string): string {
   return value.replace(/["\\]/g, '\\$&');
 }
 
+function getMobileBottomReserve(viewportHeight: number): number {
+  const sheetCap =
+    viewportHeight <= 460
+      ? Math.max(120, Math.floor(viewportHeight * 0.36))
+      : Math.max(150, Math.min(Math.floor(viewportHeight * 0.34), 210));
+  return sheetCap + 16;
+}
+
 function isOutOfViewport(rectPx: TargetRectPx, viewport: ViewportRect): boolean {
   if (viewport.width < 768) {
     return (
       rectPx.top < 52 ||
       rectPx.left < 12 ||
-      rectPx.bottom > viewport.height - 172 ||
+      rectPx.bottom > viewport.height - getMobileBottomReserve(viewport.height) ||
       rectPx.right > viewport.width - 12
     );
   }
@@ -141,7 +149,7 @@ export class TourTargetResolverService {
 
     if (resolved.targetKind === 'capture-rect' && typeof win?.scrollBy === 'function') {
       const topMargin = vp.width < 768 ? 52 : 74;
-      const bottomMargin = vp.width < 768 ? 172 : 228;
+      const bottomMargin = vp.width < 768 ? getMobileBottomReserve(vp.height) : 228;
       const safeBottom = vp.height - bottomMargin;
       if (resolved.rectPx.bottom > safeBottom) {
         win.scrollBy({

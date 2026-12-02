@@ -49,39 +49,42 @@
 .step-counter {
   flex-shrink: 0;
   white-space: nowrap;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.88rem;
+  font-weight: 700;
   color: var(--tx-text-secondary);
 }
 
 .tooltip-title {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 1.08rem;
   line-height: 1.25;
   font-weight: 700;
 }
 
 .tooltip-body {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.35;
+  font-size: 1.02rem;
+  line-height: 1.42;
   color: var(--tx-text-primary);
 }
 
 .tooltip-tips {
   margin: 0;
-  padding-left: 16px;
-  font-size: 0.82rem;
-  line-height: 1.3;
-  color: var(--tx-text-secondary);
+  padding: 6px 10px 6px 24px;
+  border-radius: var(--tx-radius-sm);
+  background: #f1f5f9;
+  border-left: 3px solid var(--tx-brand-blue);
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: var(--tx-text-primary);
   display: grid;
-  gap: 2px;
+  gap: 3px;
 }
 
 .tooltip-feedback {
-  padding: 5px 8px;
+  padding: 6px 10px;
   border-radius: var(--tx-radius-sm);
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 600;
   background: var(--tx-bg-subtle);
   color: var(--tx-text-primary);
@@ -130,9 +133,9 @@
 .btn-ghost {
   flex: 1;
   border-radius: var(--tx-radius-sm);
-  min-height: 44px;
-  padding: 6px 12px;
-  font-size: 0.88rem;
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: 0.98rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
@@ -164,14 +167,46 @@
     width: min(580px, calc(100vw - 32px));
     transform: translateX(-50%);
   }
-  .tooltip-content { gap: 8px; }
-  .tooltip-title { font-size: 1.05rem; }
-  .tooltip-body { font-size: 0.96rem; line-height: 1.45; }
-  .tooltip-tips { padding-left: 18px; font-size: 0.9rem; gap: 4px; }
-  .tooltip-feedback { padding: 8px 10px; font-size: 0.9rem; }
-  .tooltip-actions { padding-top: 8px; }
-  .actions-right { flex: initial; gap: 6px; }
-  .btn-primary, .btn-secondary, .btn-ghost { flex: initial; padding: 10px 16px; font-size: 0.95rem; }
+
+  .tooltip-content {
+    gap: 8px;
+  }
+
+  .tooltip-title {
+    font-size: 1.1rem;
+  }
+
+  .tooltip-body {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .tooltip-tips {
+    font-size: 0.94rem;
+    gap: 4px;
+  }
+
+  .tooltip-feedback {
+    padding: 8px 10px;
+    font-size: 0.94rem;
+  }
+
+  .tooltip-actions {
+    padding-top: 8px;
+  }
+
+  .actions-right {
+    flex: initial;
+    gap: 6px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    flex: initial;
+    padding: 10px 16px;
+    font-size: 0.95rem;
+  }
 }
 
 .btn-primary {

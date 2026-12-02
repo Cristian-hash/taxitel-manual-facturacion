@@ -100,9 +100,12 @@ export class TourTooltipComponent {
   readonly maxHeightPx = computed(() => {
     const vpHeight = this.effectiveViewport().height;
     if (this.isDockedBottom()) {
-      return this.isMobileViewport()
-        ? Math.max(120, Math.min(Math.floor(vpHeight * 0.25), 160))
-        : Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
+      if (this.isMobileViewport()) {
+        return vpHeight <= 460
+          ? Math.max(120, Math.floor(vpHeight * 0.36))
+          : Math.max(150, Math.min(Math.floor(vpHeight * 0.34), 210));
+      }
+      return Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
     }
     const pos = this.position();
     const viewportCap = Math.max(120, Math.floor(vpHeight - 24));

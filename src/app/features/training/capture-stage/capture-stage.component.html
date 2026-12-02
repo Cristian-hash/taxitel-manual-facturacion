@@ -3,7 +3,9 @@
     <div
       class="capture-slot"
       [class.is-mobile-hidden]="
-        hasMultipleCaptures() && activeCaptureIndex() !== $index && !($index === 0 && isModalResult())
+        isActionResultFlow() &&
+        ((activeCaptureIndex() === 0 && $index > 0) ||
+          (activeCaptureIndex() > 0 && $index === 0 && !isModalResult()))
       "
       [class.is-modal-overlay]="isModalResult() && $index === 1 && activeCaptureIndex() === 1"
       (click)="isModalResult() && $index === 1 && activeCaptureIndex() === 1 ? onBackdropClick($event) : null"
@@ -12,7 +14,7 @@
         <app-phone-frame
           [theme]="theme()"
           [label]="capture.alt"
-          [maxWidthPx]="390"
+          [maxWidthPx]="420"
         >
           <app-screen-capture
             [capture]="capture"
@@ -23,8 +25,31 @@
             (hotspotClicked)="onHotspotClicked($event)"
           />
         </app-phone-frame>
+      } @else if (isModalResult() && $index === 1) {
+        <div class="modal-dialog-wrap" (click)="$event.stopPropagation()">
+          <div class="panoramic-frame">
+            <app-screen-capture
+              [capture]="capture"
+              [interactive]="interactive()"
+              [showHighlights]="showHighlights()"
+              [activeHotspotId]="activeHotspotId()"
+              [lazy]="hasMultipleCaptures() && activeCaptureIndex() !== $index"
+              (hotspotClicked)="onHotspotClicked($event)"
+            />
+          </div>
+
+          @if (isActionResultFlow() && activeCaptureIndex() === 1) {
+            <button
+              type="button"
+              class="result-back-btn"
+              (click)="selectCapture(0); $event.stopPropagation()"
+            >
+              ← Volver
+            </button>
+          }
+        </div>
       } @else {
-        <div class="panoramic-frame">
+        <div class="panoramic-frame" (click)="$event.stopPropagation()">
           <app-screen-capture
             [capture]="capture"
             [interactive]="interactive()"
@@ -36,7 +61,7 @@
         </div>
       }
 
-      @if (isActionResultFlow() && $index === 1 && activeCaptureIndex() === 1) {
+      @if (isActionResultFlow() && $index === 1 && activeCaptureIndex() === 1 && !isModalResult()) {
         <button
           type="button"
           class="result-back-btn"

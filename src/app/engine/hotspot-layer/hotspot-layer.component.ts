@@ -23,7 +23,8 @@ export class HotspotLayerComponent {
     }))
   );
 
-  onSelect(hotspotId: string): void {
+  onSelect(hotspotId: string, event?: Event): void {
+    event?.stopPropagation();
     if (this.disabled()) {
       return;
     }

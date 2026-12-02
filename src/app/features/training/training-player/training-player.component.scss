@@ -18,7 +18,7 @@
   }
 
   &.is-tour-running {
-    padding-bottom: calc(172px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(232px + env(safe-area-inset-bottom, 0px));
 
     @include mixins.respond-from(tablet) {
       padding-bottom: 220px;

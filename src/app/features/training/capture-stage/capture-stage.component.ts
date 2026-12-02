@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   effect,
+  inject,
   input,
   output,
   signal,
@@ -19,6 +21,8 @@ import { PhoneFrameComponent, ScreenCaptureComponent } from '../../../engine';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CaptureStageComponent {
+  private readonly hostRef = inject(ElementRef<HTMLElement>);
+
   readonly captures = input.required<readonly Capture[]>();
   readonly interactive = input<boolean>(false);
   readonly showHighlights = input<boolean>(true);
@@ -32,10 +36,11 @@ export class CaptureStageComponent {
   readonly isActionResultFlow = computed(() => {
     const caps = this.captures();
     const targetId = this.activeHotspotId();
-    return caps.length === 2 && !!targetId && caps[0].hotspots.some((hs) => hs.id === targetId);
+    return caps.length >= 2 && !!targetId && caps[0].hotspots.some((hs) => hs.id === targetId);
   });
   readonly isModalResult = computed(
     () =>
+      this.captures().length === 2 &&
       this.isActionResultFlow() &&
       this.isPortraitCapture(this.captures()[0]) &&
       !this.isPortraitCapture(this.captures()[1])
@@ -80,6 +85,16 @@ export class CaptureStageComponent {
       const idx = caps.findIndex((cap) => cap.hotspots.some((hs) => hs.id === hotspotId));
       if (idx >= 0 && idx < caps.length - 1) {
         this.activeCaptureIndex.set(idx + 1);
+        if (!this.isModalResult()) {
+          const prefersReduced =
+            typeof globalThis.matchMedia === 'function' &&
+            globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.hostRef.nativeElement.scrollIntoView?.({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'start',
+            inline: 'nearest',
+          });
+        }
       }
     }
   }

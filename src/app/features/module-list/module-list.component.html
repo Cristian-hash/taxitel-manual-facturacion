@@ -56,12 +56,23 @@
         </div>
 
         <footer class="module-card__actions">
-          <a
-            class="btn-primary"
-            [routerLink]="['/capacitacion', card.entry.id, 'paso', card.resumeStepIndex]"
-          >
-            {{ card.actionLabel }}
-          </a>
+          @if (card.entry.status === 'published') {
+            <a
+              class="btn-primary"
+              [routerLink]="['/capacitacion', card.entry.id, 'paso', card.resumeStepIndex]"
+            >
+              {{ card.actionLabel }}
+            </a>
+          } @else {
+            <button
+              type="button"
+              class="btn-primary btn-primary--disabled"
+              disabled
+              aria-disabled="true"
+            >
+              Próximamente
+            </button>
+          }
         </footer>
       </article>
     }

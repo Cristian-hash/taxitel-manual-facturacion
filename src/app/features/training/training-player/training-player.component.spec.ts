@@ -276,4 +276,32 @@ describe('TrainingPlayerComponent (integration & DA-09)', () => {
     httpTesting.expectOne('/content/modules.json').flush([]);
     httpTesting.verify();
   });
+
+  it('prevents route-effect bounce on rapid consecutive Next clicks and omits step progress strip', async () => {
+    const httpTesting = TestBed.inject(HttpTestingController);
+    const progress = TestBed.inject(ProgressService);
+    const tourEngine = TestBed.inject(TourEngineService);
+
+    const harness = await RouterTestingHarness.create('/capacitacion/parte2/paso/1');
+    httpTesting.expectOne('/content/parte2/module.json').flush({
+      ...sampleModule,
+      id: 'parte2',
+    });
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    const hostEl = harness.routeNativeElement as HTMLElement;
+    const nextBtn = () => hostEl.querySelector('.tooltip-actions .btn-primary') as HTMLButtonElement;
+
+    // Toques rápidos consecutivos sin esperar al Router entre medio (1 -> 2 -> 3)
+    nextBtn().click();
+    nextBtn().click();
+    await harness.fixture.whenStable();
+    harness.fixture.detectChanges();
+
+    expect(tourEngine.currentStepIndex()).toBe(2);
+    expect(progress.getModuleProgress('parte2').completedStepIds).toEqual(['s1', 's2']);
+    expect(hostEl.querySelector('.step-progress-strip')).toBeNull();
+    httpTesting.verify();
+  });
 });

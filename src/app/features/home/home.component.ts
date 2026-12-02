@@ -54,8 +54,23 @@ export class HomeComponent {
     return this.progressService.getModuleCompletionPercent(entry.id, entry.totalSteps);
   }
 
+  moduleStatusBadge(entry: ModuleIndexEntry): string {
+    const record = this.progressService.getModuleProgress(entry.id);
+    if (record.status === 'completed') {
+      return '✓ Completado';
+    }
+    const percent = this.modulePercent(entry);
+    if (record.status === 'in-progress' || percent > 0) {
+      return `En curso · ${percent}%`;
+    }
+    return 'Por empezar';
+  }
+
   resumeStep(entry: ModuleIndexEntry): number {
     const record = this.progressService.getModuleProgress(entry.id);
+    if (record.status === 'completed') {
+      return 1;
+    }
     return record.lastStepIndex > 0 ? Math.min(record.lastStepIndex, entry.totalSteps) : 1;
   }
 }

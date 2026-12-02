@@ -69,4 +69,22 @@ describe('HomeComponent', () => {
     expect(text).toContain('23');
     httpTesting.verify();
   });
+
+  it('resumes completed modules from step 1 and in-progress modules from lastStepIndex', async () => {
+    const progress = TestBed.inject(ProgressService);
+    progress.markStepCompleted('parte1', 'p1-s12', 12, 12);
+    progress.markModuleCompleted('parte1');
+    progress.markStepCompleted('parte2', 'p2-s04', 4, 11);
+
+    const fixture = TestBed.createComponent(HomeComponent);
+    const httpTesting = TestBed.inject(HttpTestingController);
+    httpTesting.expectOne('/content/modules.json').flush(catalog);
+
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.resumeStep(catalog[0])).toBe(1);
+    expect(fixture.componentInstance.resumeStep(catalog[1])).toBe(4);
+    httpTesting.verify();
+  });
 });

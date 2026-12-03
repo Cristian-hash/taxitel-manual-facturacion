@@ -1,6 +1,6 @@
 # TAXITEL — Progreso del Proyecto
 
-> **Última actualización:** 2026-12-02 (Ejecución 20 — **Tarea `T5.4`**: Preparación del despliegue de Taxitel en **Cloudflare Workers Static Assets** (`wrangler.jsonc`, `public/_headers`, `docs/DESPLIEGUE_CLOUDFLARE.md`, `./dist/taxitel-capacitacion/browser` verificado con fallback SPA, `0` errores de consola y `0` fallos HTTP); **Puerta `P5` cerrada**, pendiente autorización para **Fase 6** y activación obligatoria de **Cloudflare Access (`DA-03`)** antes de publicar)
+> **Última actualización:** 2026-12-03 (Ejecución 21 — **Tarea `T5.5`**: Adaptación para demostración en **GitHub Pages** (`/taxitel-capacitacion-demo/`, `404.html` + `.nojekyll`, resolución dinámica con `<base href>`, workflow `.github/workflows/deploy-gh-pages.yml`, `npm run validate:public`, `npm run build:gh-pages`, `25` archivos / `81` tests en verde y prueba Chrome DevTools bajo `/taxitel-capacitacion-demo/`, manteniendo intacta la alternativa **Cloudflare**; sin publicar ni ejecutar `git push`)
 
 ---
 
@@ -289,6 +289,25 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
   - Verificación en Chrome DevTools sobre servidor SPA estático local de `./dist/taxitel-capacitacion/browser` (`http://127.0.0.1:4205`): recargas y *deep links* (`/`, `/modulos`, `/capacitacion/parte4/paso/1` → `2` tras `reload`, `/capacitacion/parte3/paso/10` tras avance + `reload`) con **HTTP 200**, carga efectiva de JSON y WebP (`naturalWidth > 0`), conservación de `localStorage` (`taxitel.progress.v1`) tras recarga, descarga de `/_headers` y `/robots.txt`, `0` PDFs servidos, **`0` errores de consola** y **`0` peticiones HTTP fallidas**.
 - [ ] **Bloqueo de despliegue público (`DA-03`):** **no se ejecutó despliegue real ni `git remote`**. La publicación externa queda detenida hasta que el Responsable Técnico configure **Cloudflare Access / Zero Trust** en el panel de Cloudflare.
 
+### Ejecución 21 — 2026-12-03 — Tarea `T5.5`: Adaptación de Taxitel para demostración en GitHub Pages (`/taxitel-capacitacion-demo/`)
+- [x] **Resolución de activos según `<base href>` ([`asset-url.util.ts`](../src/app/core/utils/asset-url.util.ts), `ContentService`, `ScreenCaptureComponent`):**
+  - Implementados `readDocumentBaseHref` y `resolveAppAssetUrl` (+ `4` pruebas unitarias en `asset-url.util.spec.ts`) para prefijar `/taxitel-capacitacion-demo/` en peticiones JSON e imágenes `.webp` cuando la app compila bajo subcarpeta, conservando `/content/...` sin cambios en `ng serve`, Vitest y Cloudflare (`<base href="/">`).
+- [x] **Build específico y enrutamiento SPA para GitHub Pages (`angular.json`, `src/index.html`, [`scripts/prepare-gh-pages.mjs`](../scripts/prepare-gh-pages.mjs)):**
+  - Añadida configuración `"github-pages"` (`baseHref: "/taxitel-capacitacion-demo/"`, `outputHashing: "all"`, `budgets` de producción) sin alterar `"production"` (`/`).
+  - Generados `.nojekyll` y `404.html` en `dist/taxitel-capacitacion/browser/`, más script de restauración de ruta (`?p=...` → `history.replaceState`) en `<head>` de `src/index.html`.
+- [x] **Validador público, workflow CI y exclusión segura en `.gitignore` ([`scripts/validate-public-content.mjs`](../scripts/validate-public-content.mjs), [`.github/workflows/deploy-gh-pages.yml`](../.github/workflows/deploy-gh-pages.yml)):**
+  - Retiradas de `.gitignore` las carpetas `public/content/parte1..4/img/` para disponer de las **`61` WebP anonimizadas** en GitHub Actions, reforzando la exclusión de `*.pdf`, `content-source/`, `docs/scratch/` y `tools/pdf-extract/node_modules/`.
+  - Auditoría de privacidad de `public/content/**/*.json`: **`0`** menciones de datos personales, placas reales (`1DD-EDD`), teléfonos o `KOMATSU MITSUI`.
+  - Documentado en [`DESPLIEGUE_GITHUB_PAGES.md`](../DESPLIEGUE_GITHUB_PAGES.md) y [`README.md`](../README.md) qué archivos deben incluirse en una rama limpia/huérfana (excluyendo `docs/`, `tools/` y el historial `df1d50d`) y preservando intacta la alternativa Cloudflare.
+- [x] **Validación integral y Chrome DevTools sobre subcarpeta (`/taxitel-capacitacion-demo/`):**
+  - `npm run validate:content`: **`4` módulos | `61` maestras | `61` WebP (`0 needs-review`) | `4` `module.json`**.
+  - `npm run validate:public`: **`4` módulos | `19` procedimientos | `41` pasos | `61` WebP | `51` páginas cubiertas**.
+  - `node --test tools/pdf-extract/validate-content.test.mjs`: **`5/5` en verde**.
+  - `npx ng test --watch=false`: **`25` archivos / `81` tests en verde (`0` fallos)**.
+  - `npm run build` (`276.32 kB`, `<base href="/">`) y `npm run build:gh-pages` (`276.32 kB`, `<base href="/taxitel-capacitacion-demo/">`, `404.html`, `.nojekyll`, `5` JSON, `61` WebP, `0` PDFs).
+  - Chrome DevTools en simulador fiel de GitHub Pages (`http://127.0.0.1:4206/taxitel-capacitacion-demo/` sirviendo `404.html` con HTTP `404`): deep links + recargas (`F5`) en `/modulos`, `/capacitacion/parte4/paso/1` → `2` (conservando `localStorage` tras recarga), `/capacitacion/parte1/paso/1`, `/capacitacion/parte2/paso/3` (`1280×800`) y `/capacitacion/parte3/paso/1` (`360×640`), `0` overflow horizontal, todas las imágenes con `naturalWidth > 0`, `0` errores de consola de la app y `0` fallos en activos JS/CSS/JSON/WebP.
+- [ ] **Pendiente de autorización:** **no se ejecutó `git push` ni creación de repositorio remoto ni publicación en GitHub Pages**.
+
 ---
 
 ## 7. Avance del Plan de Implementación (34 Tareas en `ARQUITECTURA_BASE.md` §17)
@@ -317,13 +336,14 @@ El detalle completo y sincronizado se encuentra en `docs/ARQUITECTURA_BASE.md` *
 | `docs/historial/ARQUITECTURA_BASE_v1.1.md` | ✅ **Respaldo histórico intacto** | Copia íntegra de la versión 1.1 del 2026-11-21 (SHA-256 `3A64425F…BAE56`) |
 | `package.json`, `angular.json`, `tsconfig*.json` | ✅ **Fases 0–2 (`T0.3`, `T2.4`)** | Configuración Angular `22.3.0`, TypeScript `~6.0.0` (`strict: true`), RxJS `~7.8.2`, Vitest `^5.0.0`, Zoneless, SCSS y script `validate:content` |
 | `src/styles/` (`_tokens.scss`, `_mixins.scss`) | ✅ **Fase 1 (`T1.4`)** | Tokens globales Taxitel, mixins responsive (`360px`, `768px`, `1024px`, `1280px`) y temas `light`/`dark` de `§8.4` |
-| `src/app/core/` (`models/` y `services/`) | ✅ **Fase 1 (`T1.1`–`T1.3`)** | 16 contratos TypeScript sin `any`, `ContentService` con caché y `ProgressService` + `LocalStorageProgressStore` |
+| `DESPLIEGUE_GITHUB_PAGES.md`, `.github/workflows/deploy-gh-pages.yml` y `scripts/` | ✅ **Preparación demo Pages (`T5.5`)** | Guía de GitHub Pages (`/taxitel-capacitacion-demo/`), workflow CI, `prepare-gh-pages.mjs` (`404.html`/`.nojekyll`) y `validate-public-content.mjs` |
+| `src/app/core/` (`models/`, `services/`, `utils/`) | ✅ **Fases 1 y 5 (`T1.1`–`T1.3`, `T5.5`)** | 16 contratos TypeScript sin `any`, `ContentService`, `ProgressService` (`LocalStorageProgressStore`) y `asset-url.util.ts` consciente de `<base href>` |
 | `src/app/engine/` (`T3.1`) | ✅ **Fase 3 (`T3.1`)** | `PhoneFrameComponent`, `ScreenCaptureComponent` (`1.3×`), `HighlightOverlayComponent` (`DA-06`), `HotspotLayerComponent` y `rect.utils.ts` |
 | `src/app/tour/` (`T3.2`–`T3.4` + Fase 4) | ✅ **Fases 3–4 (`T3.2`–`T3.4`, `T4.1`, `T4.3`)** | `TourTargetResolverService`, `TourActionHandlerService`, `TourEngineService` (`initialOutcomes`), `TourOverlayComponent` (resize reactivo), `TourTooltipComponent` (`tooltip-position.ts`, medición DOM y anticolisión móvil) y `TourProgressComponent` (soporte `DA-09`) |
 | `src/app/engine-tour.integration.spec.ts` | ✅ **Fase 3 (`T4` microajuste)** | Prueba de integración en memoria (`TestBed`) conectando `engine/` + `tour/` completos |
 | `src/app/layout/shell/`, `features/` (`home`, `module-list`, `training`) y `app.routes.ts` | ✅ **Fases 1, 4 y 5 (`T1.4`, `T4.1`, `T5.3`)** | `ShellComponent`, `HomeComponent`, `ModuleListComponent`, `TrainingPlayerComponent`, `CaptureStageComponent`, `ProcedureIndexComponent`, `training-player.helpers.ts`, `training-all-modules.spec.ts`, placeholder de exploración y enrutado *lazy-loaded* |
 | `public/content/modules.json`, `parte1..4/module.json`, `public/robots.txt`, `public/_headers` | ✅ **Fases 0–5 (`T0.3`, `T1.2`, `T4.2`, `T4.3`, `T5.1`–`T5.4`)** | Catálogo completo publicado (`parte1`, `parte2`, `parte3` y `parte4`), guiones de los 4 módulos (`19` procedimientos, `41` pasos), directiva `Disallow: /` y cabeceras HTTP en `dist/` |
-| `public/content/parte1..4/img/*.webp` | ✅ **Fase 2 y `T5.3` (ign. en Git)** | `61` imágenes `.webp` derivadas anonimizadas y optimizadas para runtime local |
+| `public/content/parte1..4/img/*.webp` | ✅ **Fase 2 y `T5.5` (versionables)** | `61` imágenes `.webp` derivadas anonimizadas (`0 needs-review`), habilitadas en `.gitignore` para compilación CI en GitHub Actions |
 | `content-source/` (`manifest.json`, `masters/`, `review/`) | ✅ **Fase 2 (`T2.2`–`T2.3`, ign. en Git)** | `61` maestras PNG intactas, `51` páginas base, `61` grillas, `39` comparativas derivadas y `review/index.html` |
 | `wrangler.jsonc`, `.gitignore`, `README.md` | ✅ **Fases 0, 2 y `T5.4`** | Configuración de Cloudflare Workers Static Assets (`preview_urls: false`, fallback SPA), exclusiones de `content-source/` y `.webp`, y documentación permanente |
 | `tools/pdf-extract/` | ✅ **Fase 0 y Fase 2 (`T2.1`–`T2.4`)** | Pipeline aislado (`mupdf ^1.28.6`, `sharp ^0.35.5`, `check-tools.mjs`, `sources.config.mjs`, `catalog.config.mjs`, `anonymization.rules.mjs`, `verify.mjs`, `extract.mjs`, `optimize.mjs`, `validate-content.mjs`, `validate-content.test.mjs`) |

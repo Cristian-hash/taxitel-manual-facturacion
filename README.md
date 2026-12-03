@@ -43,7 +43,9 @@ npm --prefix tools/pdf-extract install
 |---|---|
 | `npm start` | Inicia el servidor local de desarrollo de Angular |
 | `npm run validate:content` | Valida el catálogo, hashes SHA-256, `61` WebP anonimizadas y guiones `module.json` |
-| `npm run build` | Compila la aplicación de producción en `dist/taxitel-capacitacion/browser` |
+| `npm run validate:public` | Valida el contenido público y las `61` WebP sin depender de `content-source/` (CI) |
+| `npm run build` | Compila la aplicación de producción (`<base href="/">`) en `dist/taxitel-capacitacion/browser` |
+| `npm run build:gh-pages` | Compila para GitHub Pages (`<base href="/taxitel-capacitacion-demo/">`) con `404.html` y `.nojekyll` |
 | `npx ng test --watch=false` | Ejecuta las pruebas unitarias con Vitest en una sola pasada |
 | `npm --prefix tools/pdf-extract test` | Verifica la carga aislada de `mupdf` y `sharp` |
 | `npx wrangler deploy` | Publica `./dist/taxitel-capacitacion/browser` en Cloudflare Workers (solo tras habilitar Access) |
@@ -53,6 +55,7 @@ npm --prefix tools/pdf-extract install
 - **Arquitectura base vigente (`v2.3`):** [docs/ARQUITECTURA_BASE.md](docs/ARQUITECTURA_BASE.md)
 - **Seguimiento de ejecución y puertas:** [docs/PROGRESO.md](docs/PROGRESO.md)
 - **Guía de despliegue en Cloudflare Workers (`T5.4`):** [docs/DESPLIEGUE_CLOUDFLARE.md](docs/DESPLIEGUE_CLOUDFLARE.md)
+- **Guía de despliegue demo en GitHub Pages (`T5.5`):** [DESPLIEGUE_GITHUB_PAGES.md](DESPLIEGUE_GITHUB_PAGES.md)
 - **Respaldo histórico de arquitectura (`v1.1`):** [docs/historial/ARQUITECTURA_BASE_v1.1.md](docs/historial/ARQUITECTURA_BASE_v1.1.md)
 
 ## Privacidad y seguridad

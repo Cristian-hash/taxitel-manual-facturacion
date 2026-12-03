@@ -14,13 +14,11 @@ yarn-error.log
 *.log
 .env
 
-# Taxitel — aislamiento de fuentes privadas, maestras, revisión y WebP en etapa local
+# Taxitel — aislamiento de fuentes privadas, maestras PNG, PDFs originales y herramientas locales
+# Las 61 capturas WebP anonimizadas en public/content/parte1..4/img/ sí se versionan para compilar en GitHub Actions (T5.5).
+*.pdf
 docs/scratch/
 content-source/
-public/content/parte1/img/
-public/content/parte2/img/
-public/content/parte3/img/
-public/content/parte4/img/
 tools/pdf-extract/node_modules/
 
 # IDEs and editors

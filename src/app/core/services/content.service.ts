@@ -1,3 +1,4 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, shareReplay, throwError } from 'rxjs';
@@ -8,10 +9,13 @@ import {
   TourConfig,
   TrainingModule,
 } from '../models';
+import { readDocumentBaseHref, resolveAppAssetUrl } from '../utils/asset-url.util';
 
 @Injectable({ providedIn: 'root' })
 export class ContentService {
+  private readonly doc = inject(DOCUMENT);
   private readonly http = inject(HttpClient);
+  private readonly baseHref = readDocumentBaseHref(this.doc);
 
   private modulesCache$: Observable<readonly ModuleIndexEntry[]> | null = null;
   private readonly moduleCache = new Map<ModuleId, Observable<TrainingModule>>();
@@ -21,7 +25,7 @@ export class ContentService {
   getModules(): Observable<readonly ModuleIndexEntry[]> {
     if (!this.modulesCache$) {
       this.modulesCache$ = this.http
-        .get<readonly ModuleIndexEntry[]>('/content/modules.json')
+        .get<readonly ModuleIndexEntry[]>(resolveAppAssetUrl('/content/modules.json', this.baseHref))
         .pipe(
           catchError((err: unknown) => {
             this.modulesCache$ = null;
@@ -40,7 +44,7 @@ export class ContentService {
     }
 
     const request$ = this.http
-      .get<TrainingModule>(`/content/${id}/module.json`)
+      .get<TrainingModule>(resolveAppAssetUrl(`/content/${id}/module.json`, this.baseHref))
       .pipe(
         catchError((err: unknown) => {
           this.moduleCache.delete(id);
@@ -56,7 +60,9 @@ export class ContentService {
   getSimulatorTours(): Observable<readonly TourConfig[]> {
     if (!this.simulatorToursCache$) {
       this.simulatorToursCache$ = this.http
-        .get<readonly TourConfig[]>('/content/tours/simulator-tours.json')
+        .get<readonly TourConfig[]>(
+          resolveAppAssetUrl('/content/tours/simulator-tours.json', this.baseHref)
+        )
         .pipe(
           catchError((err: unknown) => {
             this.simulatorToursCache$ = null;
@@ -71,7 +77,9 @@ export class ContentService {
   getSimulationSeedData(): Observable<SimulationSeedData> {
     if (!this.simulationSeedCache$) {
       this.simulationSeedCache$ = this.http
-        .get<SimulationSeedData>('/content/simulation/seed-data.json')
+        .get<SimulationSeedData>(
+          resolveAppAssetUrl('/content/simulation/seed-data.json', this.baseHref)
+        )
         .pipe(
           catchError((err: unknown) => {
             this.simulationSeedCache$ = null;

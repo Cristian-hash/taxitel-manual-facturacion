@@ -6,9 +6,11 @@
     "start": "ng serve",
     "start:lan": "ng serve --host 0.0.0.0 --port 4200",
     "build": "ng build",
+    "build:gh-pages": "ng build --configuration github-pages && node scripts/prepare-gh-pages.mjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "validate:content": "npm --prefix tools/pdf-extract run validate:content"
+    "validate:content": "npm --prefix tools/pdf-extract run validate:content",
+    "validate:public": "node scripts/validate-public-content.mjs"
   },
   "private": true,
   "packageManager": "npm@11.13.0",

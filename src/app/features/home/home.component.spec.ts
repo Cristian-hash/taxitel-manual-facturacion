@@ -87,4 +87,37 @@ describe('HomeComponent', () => {
     expect(fixture.componentInstance.resumeStep(catalog[1])).toBe(4);
     httpTesting.verify();
   });
+
+  it('links the primary CTA directly to the active training module instead of /modulos', async () => {
+    const publishedCatalog = catalog.map((entry) => ({ ...entry, status: 'published' as const }));
+    const progress = TestBed.inject(ProgressService);
+    const httpTesting = TestBed.inject(HttpTestingController);
+
+    // 0% -> Empezar capacitación -> /capacitacion/parte1/paso/1
+    const fixture = TestBed.createComponent(HomeComponent);
+    httpTesting.expectOne('/content/modules.json').flush(publishedCatalog);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const primaryLink = () =>
+      (fixture.nativeElement as HTMLElement).querySelector('.hero__actions a.btn--primary');
+    expect(primaryLink()?.textContent?.trim()).toBe('Empezar capacitación');
+    expect(primaryLink()?.getAttribute('href')).toBe('/capacitacion/parte1/paso/1');
+
+    // parte1 completado + parte2 en curso (paso 4) -> Continuar capacitación -> /capacitacion/parte2/paso/4
+    progress.markModuleCompleted('parte1');
+    progress.markStepCompleted('parte2', 'p2-s04', 4, 11);
+    fixture.detectChanges();
+
+    expect(primaryLink()?.textContent?.trim()).toBe('Continuar capacitación');
+    expect(primaryLink()?.getAttribute('href')).toBe('/capacitacion/parte2/paso/4');
+
+    // Todos completados (100%) -> Repasar capacitación -> /capacitacion/parte1/paso/1
+    progress.markModuleCompleted('parte2');
+    fixture.detectChanges();
+
+    expect(primaryLink()?.textContent?.trim()).toBe('Repasar capacitación');
+    expect(primaryLink()?.getAttribute('href')).toBe('/capacitacion/parte1/paso/1');
+    httpTesting.verify();
+  });
 });

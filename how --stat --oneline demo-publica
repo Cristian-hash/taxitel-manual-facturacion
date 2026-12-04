@@ -1,0 +1,25 @@
+ .editorconfig                               |   17 [32m+[m
+ .prettierrc                                 |   12 [32m+[m
+ .vscode/extensions.json                     |    4 [32m+[m
+ .vscode/launch.json                         |   20 [32m+[m
+ .vscode/tasks.json                          |   42 [32m+[m
+ docs/ANONIMIZACION_IMAGENES.md              |   33 [32m+[m
+ docs/ARQUITECTURA_BASE.md                   | 2067 [32m+++++++++++++++++++++++++++[m
+ docs/DESPLIEGUE_CLOUDFLARE.md               |   96 [32m++[m
+ docs/PROGRESO.md                            |  356 [32m+++++[m
+ docs/historial/ARQUITECTURA_BASE_v1.1.md    | 1066 [32m++++++++++++++[m
+ tools/pdf-extract/anonymization.rules.mjs   |  486 [32m+++++++[m
+ tools/pdf-extract/catalog.config.mjs        |  960 [32m+++++++++++++[m
+ tools/pdf-extract/check-tools.mjs           |   26 [32m+[m
+ tools/pdf-extract/extract-pdf.mjs           |   43 [32m+[m
+ tools/pdf-extract/extract.mjs               |  289 [32m++++[m
+ tools/pdf-extract/optimize.mjs              |  229 [32m+++[m
+ tools/pdf-extract/package-lock.json         |  657 [32m+++++++++[m
+ tools/pdf-extract/package.json              |   20 [32m+[m
+ tools/pdf-extract/render-pages.mjs          |   27 [32m+[m
+ tools/pdf-extract/sources.config.mjs        |   63 [32m+[m
+ tools/pdf-extract/validate-content.mjs      |  458 [32m++++++[m
+ tools/pdf-extract/validate-content.test.mjs |  202 [32m+++[m
+ tools/pdf-extract/verify.mjs                |  154 [32m++[m
+ wrangler.jsonc                              |   10 [32m+[m
+ 24 files changed, 7337 insertions(+)

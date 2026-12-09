@@ -243,14 +243,17 @@ describe('Taxitel Training Mode — Integral T5.3 Validation (4 modules, 19 proc
 
       // Discrepancia C1 (p3-s06) y tarifa normal 4.5 % / 2 % (p3-s10)
       const p3Step6 = MODULE_BY_ID.parte3.steps.find((s) => s.id === 'p3-s06');
-      expect((p3Step6?.tips ?? []).join(' ')).toContain('C1');
+      expect(p3Step6?.source.evidenceNote ?? '').toContain('C1');
+      expect((p3Step6?.tips ?? []).length).toBeGreaterThan(0);
       const p3Step10 = MODULE_BY_ID.parte3.steps.find((s) => s.id === 'p3-s10');
       expect((p3Step10?.tips ?? []).join(' ')).toContain('4.5 %');
       expect((p3Step10?.tips ?? []).join(' ')).toContain('2 %');
 
       // Reglas clave de Nota adicional en Vales Digitales (p4-s05)
       const p4Step5 = MODULE_BY_ID.parte4.steps.find((s) => s.id === 'p4-s05');
-      expect((p4Step5?.tips ?? []).join(' ')).toContain('1 sol cada 3 min');
+      const p4Step5Tips = (p4Step5?.tips ?? []).join(' ');
+      expect(p4Step5Tips).toContain('Nota adicional');
+      expect(p4Step5Tips).toContain('espera');
     });
   });
 

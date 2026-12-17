@@ -75,7 +75,7 @@
               "outputHashing": "all"
             },
             "github-pages": {
-              "baseHref": "/taxitel-capacitacion-demo/",
+              "baseHref": "/taxitel-manual-facturacion/",
               "budgets": [
                 {
                   "type": "initial",

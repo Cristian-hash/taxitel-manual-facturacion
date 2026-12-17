@@ -1,6 +1,6 @@
-# Taxitel — Aplicativo Web de Capacitación para Conductores
+# Taxitel — Manual de Facturación (SPA Angular)
 
-Aplicación web SPA diseñada para capacitar a los conductores de **Taxitel** en el uso operativo de la aplicación móvil mediante instrucciones visuales e interactivas y un simulador de práctica sin conexión a servicios reales.
+Aplicación web SPA del **Manual de Facturación de Taxitel**, construida sobre la misma arquitectura visual y motor de capacitación paso a paso de Taxitel, con repositorio, configuración `baseHref` (`/taxitel-manual-facturacion/`), almacenamiento local (`taxitel.facturacion.progress.v1`) y despliegue en GitHub Pages completamente independientes del Manual de Conductores (`taxitel-capacitacion-demo`).
 
 ## Descripción
 
@@ -43,9 +43,9 @@ npm --prefix tools/pdf-extract install
 |---|---|
 | `npm start` | Inicia el servidor local de desarrollo de Angular |
 | `npm run validate:content` | Valida el catálogo, hashes SHA-256, `61` WebP anonimizadas y guiones `module.json` |
-| `npm run validate:public` | Valida el contenido público y las `61` WebP sin depender de `content-source/` (CI) |
+| `npm run validate:public` | Valida el catálogo, guiones `module.json`, capturas referenciadas y hotspots del manual (CI) |
 | `npm run build` | Compila la aplicación de producción (`<base href="/">`) en `dist/taxitel-capacitacion/browser` |
-| `npm run build:gh-pages` | Compila para GitHub Pages (`<base href="/taxitel-capacitacion-demo/">`) con `404.html` y `.nojekyll` |
+| `npm run build:gh-pages` | Compila para GitHub Pages (`<base href="/taxitel-manual-facturacion/">`) con `404.html` y `.nojekyll` |
 | `npx ng test --watch=false` | Ejecuta las pruebas unitarias con Vitest en una sola pasada |
 | `npm --prefix tools/pdf-extract test` | Verifica la carga aislada de `mupdf` y `sharp` |
 | `npx wrangler deploy` | Publica `./dist/taxitel-capacitacion/browser` en Cloudflare Workers (solo tras habilitar Access) |

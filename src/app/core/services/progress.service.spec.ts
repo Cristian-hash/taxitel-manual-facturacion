@@ -29,7 +29,7 @@ describe('LocalStorageProgressStore & ProgressService', () => {
     expect(state.modules.parte4.status).toBe('not-started');
   });
 
-  it('persists step progress, tours and theme to taxitel.progress.v1 and reloads cleanly', () => {
+  it('persists step progress, tours and theme to PROGRESS_STORAGE_KEY and reloads cleanly', () => {
     const service = TestBed.inject(ProgressService);
 
     service.markStepCompleted('parte1', 'p1-s01', 1, 2);

@@ -6,8 +6,25 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const BROWSER_DIR = path.join(PROJECT_ROOT, 'dist', 'taxitel-capacitacion', 'browser');
-const BASE_HREF = '/taxitel-capacitacion-demo/';
-const BASE_PREFIX = '/taxitel-capacitacion-demo';
+const DEFAULT_BASE_HREF = '/taxitel-manual-facturacion/';
+
+function resolveConfiguredBaseHref() {
+  const angularJsonPath = path.join(PROJECT_ROOT, 'angular.json');
+  if (!fs.existsSync(angularJsonPath)) {
+    return DEFAULT_BASE_HREF;
+  }
+  const angularJson = JSON.parse(fs.readFileSync(angularJsonPath, 'utf8'));
+  const configured =
+    angularJson?.projects?.['taxitel-capacitacion']?.architect?.build?.configurations?.[
+      'github-pages'
+    ]?.baseHref;
+  if (typeof configured !== 'string' || !configured.trim()) {
+    return DEFAULT_BASE_HREF;
+  }
+  const trimmed = configured.trim();
+  const withLeading = trimmed.startsWith('/') ? trimmed : `/${trimmed}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
 
 function listFilesRecursive(dir) {
   const results = [];
@@ -21,6 +38,9 @@ function listFilesRecursive(dir) {
   }
   return results;
 }
+
+const BASE_HREF = resolveConfiguredBaseHref();
+const BASE_PREFIX = BASE_HREF === '/' ? '' : BASE_HREF.replace(/\/+$/, '');
 
 if (!fs.existsSync(BROWSER_DIR)) {
   console.error(`Error: no existe la carpeta de salida ${BROWSER_DIR}.`);
@@ -48,12 +68,12 @@ const notFoundHtml = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>Taxitel — Redirigiendo...</title>
+  <title>Taxitel Facturación — Redirigiendo...</title>
   <script>
     (function () {
       var prefix = '${BASE_PREFIX}';
       var pathname = window.location.pathname || '/';
-      var rel = pathname.indexOf(prefix) === 0 ? pathname.slice(prefix.length) : pathname;
+      var rel = prefix && pathname.indexOf(prefix) === 0 ? pathname.slice(prefix.length) : pathname;
       if (!rel || rel.charAt(0) !== '/') {
         rel = '/' + (rel || '');
       }
@@ -63,25 +83,66 @@ const notFoundHtml = `<!doctype html>
   </script>
 </head>
 <body>
-  <noscript>Habilita JavaScript para abrir la capacitación de Taxitel.</noscript>
+  <noscript>Habilita JavaScript para abrir el Manual de Facturación de Taxitel.</noscript>
 </body>
 </html>
 `;
 
 fs.writeFileSync(path.join(BROWSER_DIR, '404.html'), notFoundHtml, 'utf8');
 
+const modulesJsonPath = path.join(BROWSER_DIR, 'content', 'modules.json');
+if (!fs.existsSync(modulesJsonPath)) {
+  console.error(`Error: falta ${modulesJsonPath} en el artefacto compilado.`);
+  process.exit(1);
+}
+
+const modulesIndex = JSON.parse(fs.readFileSync(modulesJsonPath, 'utf8'));
+if (!Array.isArray(modulesIndex) || modulesIndex.length === 0) {
+  console.error('Error: content/modules.json no contiene módulos válidos en dist.');
+  process.exit(1);
+}
+
+const referencedAssets = new Set();
+const missingAssets = [];
+
+for (const entry of modulesIndex) {
+  const modRel = String(entry.contentUrl || '').replace(/^\/+/, '');
+  const modPath = path.join(BROWSER_DIR, modRel);
+  if (!fs.existsSync(modPath)) {
+    missingAssets.push(entry.contentUrl);
+    continue;
+  }
+  const mod = JSON.parse(fs.readFileSync(modPath, 'utf8'));
+  for (const step of mod.steps ?? []) {
+    for (const cap of step.captures ?? []) {
+      if (!cap?.src) continue;
+      const relSrc = String(cap.src).replace(/^\/+/, '');
+      referencedAssets.add(relSrc);
+      const assetPath = path.join(BROWSER_DIR, relSrc);
+      if (!fs.existsSync(assetPath)) {
+        missingAssets.push(cap.src);
+      }
+    }
+  }
+}
+
+if (missingAssets.length > 0) {
+  console.error(`Error: faltan activos referenciados en dist: ${missingAssets.join(', ')}`);
+  process.exit(1);
+}
+
 const allFiles = listFilesRecursive(BROWSER_DIR);
 const jsonCount = allFiles.filter((f) => f.endsWith('.json')).length;
-const webpCount = allFiles.filter((f) => f.endsWith('.webp')).length;
+const imageCount = allFiles.filter((f) => /\.(webp|png|jpe?g|svg)$/i.test(f)).length;
 const pdfCount = allFiles.filter((f) => f.toLowerCase().endsWith('.pdf')).length;
 
-if (jsonCount !== 5 || webpCount !== 61 || pdfCount !== 0) {
+if (jsonCount < modulesIndex.length + 1) {
   console.error(
-    `Error en artefacto GitHub Pages: json=${jsonCount} (esperado 5), webp=${webpCount} (esperado 61), pdf=${pdfCount} (esperado 0).`
+    `Error en artefacto GitHub Pages: json=${jsonCount} (esperado al menos ${modulesIndex.length + 1}).`
   );
   process.exit(1);
 }
 
 console.log(
-  `GitHub Pages preparado en ${BROWSER_DIR}: baseHref=${BASE_HREF}, 404.html y .nojekyll creados (${jsonCount} JSON, ${webpCount} WebP, ${pdfCount} PDF).`
+  `GitHub Pages preparado en ${BROWSER_DIR}: baseHref=${BASE_HREF}, 404.html y .nojekyll creados (${modulesIndex.length} módulos, ${jsonCount} JSON, ${referencedAssets.size} capturas referenciadas / ${imageCount} imágenes en dist, ${pdfCount} PDF).`
 );

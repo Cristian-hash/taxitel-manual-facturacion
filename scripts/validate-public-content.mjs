@@ -7,29 +7,10 @@ const __dirname = path.dirname(__filename);
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 const PUBLIC_CONTENT = path.join(PROJECT_ROOT, 'public', 'content');
 
-const EXPECTED_DOCS = new Set([
-  'PARTE_1.pdf',
-  'Parte_2_ok.pdf',
-  'PARTE_3_ok.pdf',
-  'PARTE_4_ok.pdf',
-]);
-const EXPECTED_MODULE_IDS = ['parte1', 'parte2', 'parte3', 'parte4'];
-const RN_PATTERN = /^RN-(0[1-9]|[1-5][0-9]|60)$/;
-const FORBIDDEN_TERMS = [
-  'CRHISTIAN',
-  'PEPITO',
-  'MIGUEL',
-  'GRAU',
-  'ALFONSO',
-  'UGARTE',
-  'JORGEE',
-  'YUCRAA',
-  '1DD-EDD',
-  'ZIEGLER',
-  'PACORI',
-  'KOMATSU',
-  'MITSUI',
-];
+const VALID_STATUSES = new Set(['published', 'draft']);
+const RN_PATTERN = /^RN-\d{2,3}$/;
+const SECRET_PATTERN = /(ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN PRIVATE KEY)/;
+const WRONG_REPO_PREFIX = '/taxitel-capacitacion-demo/';
 
 const errors = [];
 
@@ -53,46 +34,83 @@ if (!fs.existsSync(modulesPath)) {
   errors.push('Falta public/content/modules.json.');
 }
 
-const modulesIndex = fs.existsSync(modulesPath)
-  ? JSON.parse(fs.readFileSync(modulesPath, 'utf8'))
-  : [];
-
-if (!Array.isArray(modulesIndex) || modulesIndex.length !== 4) {
-  errors.push('modules.json debe contener exactamente 4 módulos.');
+let modulesIndex = [];
+if (fs.existsSync(modulesPath)) {
+  const rawIndex = fs.readFileSync(modulesPath, 'utf8');
+  if (SECRET_PATTERN.test(rawIndex)) {
+    errors.push('Se detectó un patrón de credencial sensible en public/content/modules.json.');
+  }
+  if (rawIndex.includes(WRONG_REPO_PREFIX)) {
+    errors.push(`Referencia indebida a ${WRONG_REPO_PREFIX} en public/content/modules.json.`);
+  }
+  modulesIndex = JSON.parse(rawIndex);
 }
 
+if (!Array.isArray(modulesIndex) || modulesIndex.length === 0) {
+  errors.push('modules.json debe contener al menos 1 módulo.');
+}
+
+let publishedCount = 0;
 let totalProcs = 0;
 let totalSteps = 0;
-const pageCoverage = {
-  'PARTE_1.pdf': new Set(),
-  'Parte_2_ok.pdf': new Set(),
-  'PARTE_3_ok.pdf': new Set(),
-  'PARTE_4_ok.pdf': new Set(),
-};
+const pageCoverage = new Map();
+const verifiedImages = new Set();
 
+const moduleIds = new Set();
 const procIds = new Set();
 const stepIds = new Set();
 const hlIds = new Set();
 const hsIds = new Set();
 
 function trackSource(src) {
-  if (!src) return;
-  if (pageCoverage[src.document]) pageCoverage[src.document].add(src.page);
+  if (!src || !src.document || typeof src.page !== 'number') return;
+  if (!pageCoverage.has(src.document)) {
+    pageCoverage.set(src.document, new Set());
+  }
+  pageCoverage.get(src.document).add(src.page);
+
   for (const dup of src.duplicateSources ?? []) {
-    if (pageCoverage[dup.document]) pageCoverage[dup.document].add(dup.page);
+    if (!dup?.document || typeof dup.page !== 'number') continue;
+    if (!pageCoverage.has(dup.document)) {
+      pageCoverage.set(dup.document, new Set());
+    }
+    pageCoverage.get(dup.document).add(dup.page);
   }
 }
 
 for (let i = 0; i < modulesIndex.length; i += 1) {
   const entry = modulesIndex[i];
-  if (entry.id !== EXPECTED_MODULE_IDS[i] || entry.order !== i + 1) {
-    errors.push(`Orden o ID inválido en modules.json[${i}]: ${entry.id}`);
+  if (!entry || typeof entry !== 'object') {
+    errors.push(`Entrada inválida en modules.json[${i}].`);
+    continue;
   }
-  if (entry.status !== 'published') {
-    errors.push(`El módulo ${entry.id} no está en estado published.`);
+  if (typeof entry.id !== 'string' || !entry.id.trim()) {
+    errors.push(`ID faltante en modules.json[${i}].`);
+    continue;
   }
-  if (!EXPECTED_DOCS.has(entry.sourceDocument)) {
-    errors.push(`sourceDocument inválido en ${entry.id}: ${entry.sourceDocument}`);
+  if (moduleIds.has(entry.id)) {
+    errors.push(`ID de módulo duplicado en modules.json: ${entry.id}`);
+  }
+  moduleIds.add(entry.id);
+
+  if (entry.order !== i + 1) {
+    errors.push(`Orden inválido en modules.json[${i}] (${entry.id}): esperado ${i + 1}, actual ${entry.order}.`);
+  }
+  if (!VALID_STATUSES.has(entry.status)) {
+    errors.push(`Estado inválido en ${entry.id}: ${entry.status}`);
+  }
+  if (entry.status === 'published') {
+    publishedCount += 1;
+  }
+  if (typeof entry.title !== 'string' || !entry.title.trim()) {
+    errors.push(`Título faltante en ${entry.id}.`);
+  }
+  if (typeof entry.sourceDocument !== 'string' || !entry.sourceDocument.trim()) {
+    errors.push(`sourceDocument faltante en ${entry.id}.`);
+  }
+  if (typeof entry.contentUrl !== 'string' || !entry.contentUrl.startsWith('/content/')) {
+    errors.push(`contentUrl debe iniciar con /content/ en ${entry.id}: ${entry.contentUrl}`);
+    continue;
   }
 
   const modFile = path.join(PROJECT_ROOT, 'public', entry.contentUrl.replace(/^\/+/, ''));
@@ -102,58 +120,75 @@ for (let i = 0; i < modulesIndex.length; i += 1) {
   }
 
   const rawText = fs.readFileSync(modFile, 'utf8');
+  if (SECRET_PATTERN.test(rawText)) {
+    errors.push(`Se detectó un patrón de credencial sensible en ${entry.contentUrl}.`);
+  }
+  if (rawText.includes(WRONG_REPO_PREFIX)) {
+    errors.push(`Referencia indebida a ${WRONG_REPO_PREFIX} en ${entry.contentUrl}.`);
+  }
+
   const mod = JSON.parse(rawText);
+  if (mod.id !== entry.id) {
+    errors.push(`ID inconsistente en ${entry.contentUrl}: catálogo=${entry.id}, archivo=${mod.id}.`);
+  }
   trackSource(mod.source);
 
-  totalProcs += mod.procedures.length;
-  totalSteps += mod.steps.length;
+  const procedures = Array.isArray(mod.procedures) ? mod.procedures : [];
+  const steps = Array.isArray(mod.steps) ? mod.steps : [];
 
-  if (mod.procedures.length !== entry.totalProcedures || mod.steps.length !== entry.totalSteps) {
+  totalProcs += procedures.length;
+  totalSteps += steps.length;
+
+  if (procedures.length === 0 || steps.length === 0) {
+    errors.push(`El módulo ${entry.id} debe tener al menos un procedimiento y un paso.`);
+  }
+  if (procedures.length !== entry.totalProcedures || steps.length !== entry.totalSteps) {
     errors.push(`Conteo inconsistente entre catálogo y module.json para ${entry.id}.`);
   }
 
-  for (let pi = 0; pi < mod.procedures.length; pi += 1) {
-    const p = mod.procedures[pi];
+  const localProcIds = new Set();
+  for (let pi = 0; pi < procedures.length; pi += 1) {
+    const p = procedures[pi];
     if (p.order !== pi + 1) errors.push(`${p.id}: order esperado ${pi + 1}.`);
     if (procIds.has(p.id)) errors.push(`procedure.id duplicado: ${p.id}`);
     procIds.add(p.id);
+    localProcIds.add(p.id);
   }
 
-  for (let si = 0; si < mod.steps.length; si += 1) {
-    const s = mod.steps[si];
+  for (let si = 0; si < steps.length; si += 1) {
+    const s = steps[si];
     if (s.order !== si + 1) errors.push(`${s.id}: order esperado ${si + 1}.`);
     if (stepIds.has(s.id)) errors.push(`step.id duplicado: ${s.id}`);
     stepIds.add(s.id);
+    if (!localProcIds.has(s.procedureId)) {
+      errors.push(`${s.id}: procedureId "${s.procedureId}" no existe en ${entry.id}.`);
+    }
+    if (typeof s.title !== 'string' || !s.title.trim()) {
+      errors.push(`${s.id}: falta title.`);
+    }
+    if (typeof s.instruction !== 'string' || !s.instruction.trim()) {
+      errors.push(`${s.id}: falta instruction.`);
+    }
     trackSource(s.source);
 
-    const visibleUpper = [
-      s.title,
-      s.instruction,
-      ...(s.tips ?? []),
-      s.practiceConfig?.prompt ?? '',
-      s.practiceConfig?.successMessage ?? '',
-      s.practiceConfig?.errorMessage ?? '',
-    ]
-      .join(' ')
-      .toUpperCase();
-
-    for (const term of FORBIDDEN_TERMS) {
-      if (visibleUpper.includes(term)) {
-        errors.push(`Término sensible (${term}) encontrado en texto visible de ${s.id}.`);
-      }
-    }
-
     for (const rn of s.businessRuleIds ?? []) {
-      if (!RN_PATTERN.test(rn)) errors.push(`Regla fuera de rango en ${s.id}: ${rn}`);
+      if (!RN_PATTERN.test(rn)) errors.push(`Regla con formato inválido en ${s.id}: ${rn}`);
     }
 
     const stepHotspotIds = new Set();
     for (const cap of s.captures ?? []) {
       trackSource(cap.source);
+      if (typeof cap.src !== 'string' || !cap.src.startsWith('/content/')) {
+        errors.push(`${s.id}: captura con ruta inválida "${cap.src}" (debe iniciar con /content/).`);
+        continue;
+      }
       const diskPath = path.join(PROJECT_ROOT, 'public', cap.src.replace(/^\/+/, ''));
       if (!fs.existsSync(diskPath)) {
-        errors.push(`Imagen WebP faltante en disco: ${cap.src}`);
+        errors.push(`Imagen faltante en disco: ${cap.src}`);
+      } else {
+        verifiedImages.add(cap.src);
       }
+
       for (const hl of cap.highlights ?? []) {
         if (hlIds.has(hl.id)) errors.push(`highlight.id duplicado: ${hl.id}`);
         hlIds.add(hl.id);
@@ -173,20 +208,11 @@ for (let i = 0; i < modulesIndex.length; i += 1) {
   }
 }
 
-let webpOnDisk = 0;
-for (const modId of EXPECTED_MODULE_IDS) {
-  const imgDir = path.join(PUBLIC_CONTENT, modId, 'img');
-  if (fs.existsSync(imgDir)) {
-    webpOnDisk += fs.readdirSync(imgDir).filter((f) => f.endsWith('.webp')).length;
-  }
+if (publishedCount === 0) {
+  errors.push('Debe existir al menos un módulo con status "published" en modules.json.');
 }
 
-const totalPages = Object.values(pageCoverage).reduce((sum, set) => sum + set.size, 0);
-
-if (totalProcs !== 19) errors.push(`Total procedimientos=${totalProcs} (esperado 19).`);
-if (totalSteps !== 41) errors.push(`Total pasos=${totalSteps} (esperado 41).`);
-if (webpOnDisk !== 61) errors.push(`WebP en public/content=${webpOnDisk} (esperado 61).`);
-if (totalPages !== 51) errors.push(`Páginas cubiertas=${totalPages} (esperado 51).`);
+const totalPages = [...pageCoverage.values()].reduce((sum, set) => sum + set.size, 0);
 
 if (errors.length > 0) {
   console.error(`validate-public FALLÓ (${errors.length} errores):`);
@@ -195,5 +221,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `validate-public OK: ${modulesIndex.length} módulos | ${totalProcs} procedimientos | ${totalSteps} pasos | ${webpOnDisk} WebP | ${totalPages} páginas cubiertas.`
+  `validate-public OK (Manual Facturación): ${modulesIndex.length} módulos (${publishedCount} publicados) | ${totalProcs} procedimientos | ${totalSteps} pasos | ${verifiedImages.size} imágenes verificadas | ${totalPages} páginas cubiertas.`
 );

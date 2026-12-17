@@ -1,4 +1,4 @@
-name: Despliegue Demo en GitHub Pages
+name: Despliegue Manual de Facturación en GitHub Pages
 
 on:
   push:
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    name: Validar, probar y compilar Angular SPA
+    name: Validar, probar y compilar Manual de Facturación
     runs-on: ubuntu-latest
 
     steps:
@@ -33,13 +33,13 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Validar contenido público y anonimizado
+      - name: Validar integridad del contenido del manual
         run: npm run validate:public
 
       - name: Ejecutar pruebas unitarias
         run: npx ng test --watch=false
 
-      - name: Compilar para GitHub Pages (/taxitel-capacitacion-demo/)
+      - name: Compilar para GitHub Pages (/taxitel-manual-facturacion/)
         run: npm run build:gh-pages
 
       - name: Configurar GitHub Pages
@@ -51,7 +51,7 @@ jobs:
           path: dist/taxitel-capacitacion/browser
 
   deploy:
-    name: Publicar en GitHub Pages
+    name: Publicar Manual de Facturación en GitHub Pages
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

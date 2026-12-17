@@ -9,7 +9,7 @@ import {
   UserProgressState,
 } from '../models';
 
-export const PROGRESS_STORAGE_KEY = 'taxitel.progress.v1';
+export const PROGRESS_STORAGE_KEY = 'taxitel.facturacion.progress.v1';
 
 const MODULE_IDS: readonly ModuleId[] = ['parte1', 'parte2', 'parte3', 'parte4'];
 

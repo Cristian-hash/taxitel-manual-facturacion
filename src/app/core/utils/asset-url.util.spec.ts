@@ -10,20 +10,23 @@ describe('asset-url.util', () => {
 
   it('prefixes subpath baseHref cleanly for GitHub Pages builds', () => {
     expect(
-      resolveAppAssetUrl('/content/modules.json', '/taxitel-capacitacion-demo/')
-    ).toBe('/taxitel-capacitacion-demo/content/modules.json');
+      resolveAppAssetUrl('/content/modules.json', '/taxitel-manual-facturacion/')
+    ).toBe('/taxitel-manual-facturacion/content/modules.json');
     expect(
-      resolveAppAssetUrl('/content/parte4/img/p4-pg02-oferta-vale.webp', '/taxitel-capacitacion-demo')
-    ).toBe('/taxitel-capacitacion-demo/content/parte4/img/p4-pg02-oferta-vale.webp');
+      resolveAppAssetUrl(
+        '/content/parte4/img/p4-pg02-oferta-vale.webp',
+        '/taxitel-manual-facturacion'
+      )
+    ).toBe('/taxitel-manual-facturacion/content/parte4/img/p4-pg02-oferta-vale.webp');
   });
 
   it('leaves external or data URLs untouched', () => {
-    expect(resolveAppAssetUrl('https://example.com/a.webp', '/taxitel-capacitacion-demo/')).toBe(
-      'https://example.com/a.webp'
-    );
-    expect(resolveAppAssetUrl('data:image/png;base64,AAA', '/taxitel-capacitacion-demo/')).toBe(
-      'data:image/png;base64,AAA'
-    );
+    expect(
+      resolveAppAssetUrl('https://example.com/a.webp', '/taxitel-manual-facturacion/')
+    ).toBe('https://example.com/a.webp');
+    expect(
+      resolveAppAssetUrl('data:image/png;base64,AAA', '/taxitel-manual-facturacion/')
+    ).toBe('data:image/png;base64,AAA');
   });
 
   it('reads <base href> from document with / fallback', () => {
@@ -31,8 +34,8 @@ describe('asset-url.util', () => {
     expect(readDocumentBaseHref(doc)).toBe('/');
 
     const base = doc.createElement('base');
-    base.setAttribute('href', '/taxitel-capacitacion-demo/');
+    base.setAttribute('href', '/taxitel-manual-facturacion/');
     doc.head.appendChild(base);
-    expect(readDocumentBaseHref(doc)).toBe('/taxitel-capacitacion-demo/');
+    expect(readDocumentBaseHref(doc)).toBe('/taxitel-manual-facturacion/');
   });
 });

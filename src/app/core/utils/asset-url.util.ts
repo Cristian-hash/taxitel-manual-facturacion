@@ -10,7 +10,7 @@ export function readDocumentBaseHref(doc: Document | null | undefined): string {
 
 /**
  * Resuelve rutas de activos internos ('/content/...') respetando el baseHref activo
- * ('/' en desarrollo y Cloudflare; '/taxitel-capacitacion-demo/' en GitHub Pages).
+ * ('/' en desarrollo y Cloudflare; '/taxitel-manual-facturacion/' en GitHub Pages).
  */
 export function resolveAppAssetUrl(assetPath: string, baseHref = '/'): string {
   const trimmedPath = assetPath.trim();

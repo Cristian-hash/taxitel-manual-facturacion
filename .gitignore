@@ -9,17 +9,30 @@
 # Node
 /node_modules
 node_modules/
+tools/pdf-extract/node_modules/
 npm-debug.log
 yarn-error.log
 *.log
-.env
 
-# Taxitel — aislamiento de fuentes privadas, maestras PNG, PDFs originales y herramientas locales
-# Las 61 capturas WebP anonimizadas en public/content/parte1..4/img/ sí se versionan para compilar en GitHub Actions (T5.5).
-*.pdf
+# Secretos, credenciales y variables locales
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Taxitel Manual de Facturación:
+# Los materiales autorizados del manual (docs/, tools/, PDFs y fuentes de facturación en content-source/)
+# pueden versionarse en este repositorio. Se excluyen únicamente temporales y las maestras locales
+# del manual de conductores para evitar mezclar ambos manuales al cambiar de rama.
 docs/scratch/
-content-source/
-tools/pdf-extract/node_modules/
+content-source/parte1/
+content-source/parte2/
+content-source/parte3/
+content-source/parte4/
+content-source/review/
+content-source/manifest.json
 
 # IDEs and editors
 .idea/

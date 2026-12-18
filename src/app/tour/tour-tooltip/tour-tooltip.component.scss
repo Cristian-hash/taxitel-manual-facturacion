@@ -11,20 +11,20 @@
   border: 1px solid var(--tx-border-strong);
   border-radius: var(--tx-radius-md);
   box-shadow: var(--tx-shadow-md);
-  padding: 8px 10px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .tour-tooltip.is-docked-bottom {
-  left: 10px;
-  right: 10px;
+  left: 8px;
+  right: 8px;
   bottom: 6px;
   top: auto;
   width: auto;
   max-width: none;
-  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
 }
 
 .tooltip-head {
@@ -38,56 +38,79 @@
 .tooltip-content {
   flex: 1 1 auto;
   min-height: 0;
+  min-width: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-right: 2px;
+  gap: 6px;
 }
 
 .step-counter {
   flex-shrink: 0;
   white-space: nowrap;
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--tx-text-secondary);
 }
 
 .tooltip-title {
   margin: 0;
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   line-height: 1.25;
   font-weight: 700;
 }
 
 .tooltip-body {
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.42;
-  color: var(--tx-text-primary);
+  font-size: 1.06rem;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
 }
 
 .tooltip-tips {
   margin: 0;
-  padding: 6px 10px 6px 24px;
+  padding: 8px 10px 8px 24px;
   border-radius: var(--tx-radius-sm);
   background: #f1f5f9;
-  border-left: 3px solid var(--tx-brand-blue);
-  font-size: 0.96rem;
-  line-height: 1.4;
-  color: var(--tx-text-primary);
-  display: grid;
-  gap: 3px;
+  border-left: 4px solid var(--tx-brand-blue);
+  font-size: 1rem;
+  line-height: 1.38;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+
+  li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+.tips-toggle {
+  flex-shrink: 0;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 2px solid var(--tx-brand-blue-strong);
+  border-radius: var(--tx-radius-sm);
+  background: #eaf4fd;
+  color: var(--tx-brand-blue-strong);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
 }
 
 .tooltip-feedback {
-  padding: 6px 10px;
+  padding: 8px 10px;
   border-radius: var(--tx-radius-sm);
-  font-size: 0.95rem;
+  font-size: 1.02rem;
   font-weight: 600;
   background: var(--tx-bg-subtle);
-  color: var(--tx-text-primary);
 
   &[data-kind='success'] {
     background: #dcfce7;
@@ -107,18 +130,17 @@
 
 .tooltip-source {
   margin: 0;
-  font-size: 0.76rem;
+  font-size: 0.85rem;
   color: var(--tx-text-secondary);
 }
 
 .tooltip-actions {
   flex-shrink: 0;
   display: flex;
-  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px solid var(--tx-border);
 }
 
@@ -133,9 +155,10 @@
 .btn-ghost {
   flex: 1;
   border-radius: var(--tx-radius-sm);
-  min-height: 46px;
+  min-height: 56px;
   padding: 8px 12px;
-  font-size: 0.98rem;
+  font-family: inherit;
+  font-size: 1.08rem;
   font-weight: 700;
   cursor: pointer;
   touch-action: manipulation;
@@ -149,7 +172,7 @@
   }
 
   &:disabled {
-    opacity: 0.48;
+    opacity: 0.5;
     cursor: not-allowed;
   }
 }
@@ -172,40 +195,21 @@
     gap: 8px;
   }
 
-  .tooltip-title {
-    font-size: 1.1rem;
-  }
-
   .tooltip-body {
-    font-size: 1rem;
     line-height: 1.45;
-  }
-
-  .tooltip-tips {
-    font-size: 0.94rem;
-    gap: 4px;
-  }
-
-  .tooltip-feedback {
-    padding: 8px 10px;
-    font-size: 0.94rem;
-  }
-
-  .tooltip-actions {
-    padding-top: 8px;
-  }
-
-  .actions-right {
-    flex: initial;
-    gap: 6px;
   }
 
   .btn-primary,
   .btn-secondary,
   .btn-ghost {
     flex: initial;
-    padding: 10px 16px;
-    font-size: 0.95rem;
+    min-height: 48px;
+    padding: 10px 18px;
+  }
+
+  .actions-right {
+    flex: initial;
+    gap: 6px;
   }
 }
 
@@ -217,7 +221,7 @@
 
 .btn-secondary,
 .btn-ghost {
-  border: 1px solid var(--tx-border);
+  border: 1px solid var(--tx-border-strong);
 }
 
 .btn-secondary {

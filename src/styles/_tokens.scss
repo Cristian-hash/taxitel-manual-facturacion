@@ -10,15 +10,15 @@
   --tx-brand-amber-bg: #fef5e3;
   --tx-brand-amber-text: #7a4b00;
 
-  /* Superficies y texto del shell web */
+  /* Superficies y texto del shell web (alto contraste para lectura en celular) */
   --tx-bg-page: #f5f7fa;
   --tx-bg-surface: #ffffff;
-  --tx-bg-subtle: #eef2f6;
-  --tx-text-primary: #1a1d24;
-  --tx-text-secondary: #334155;
+  --tx-bg-subtle: #e8eef5;
+  --tx-text-primary: #0f172a;
+  --tx-text-secondary: #1e293b;
   --tx-text-inverse: #ffffff;
-  --tx-border: #d5dce6;
-  --tx-border-strong: #94a3b8;
+  --tx-border: #cbd5e1;
+  --tx-border-strong: #64748b;
 
   /* Tipografía, espaciado y radios */
   --tx-font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;

@@ -4,15 +4,16 @@
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1rem;
 
   h1 {
     margin: 0 0 0.25rem;
-    font-size: clamp(1.32rem, 4vw, 1.8rem);
+    font-size: clamp(1.32rem, 4.5vw, 1.8rem);
   }
 
   p {
     margin: 0;
+    font-size: 1rem;
     color: var(--tx-text-secondary);
   }
 }
@@ -21,19 +22,19 @@
   padding: 1rem;
   border-radius: var(--tx-radius-md);
   background: #fdecec;
-  border: 1px solid var(--tx-brand-red-strong);
+  border: 2px solid var(--tx-brand-red-strong);
   color: var(--tx-brand-red-strong);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .catalog-loading {
   color: var(--tx-text-secondary);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .modules-grid {
   display: grid;
-  gap: 1.15rem;
+  gap: 1rem;
 
   @include mixins.respond-from(tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -42,9 +43,9 @@
 
 .module-card {
   background: var(--tx-bg-surface);
-  border: 1px solid var(--tx-border);
+  border: 2px solid var(--tx-border);
   border-radius: var(--tx-radius-md);
-  padding: 1.25rem;
+  padding: 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -65,38 +66,40 @@
   }
 
   &__order {
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.9rem;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.03em;
     color: var(--tx-text-secondary);
   }
 
   h2 {
     margin: 0;
-    font-size: 1.14rem;
+    font-size: 1.16rem;
+    line-height: 1.28;
   }
 
   &__summary {
     margin: 0;
     color: var(--tx-text-secondary);
-    font-size: 0.98rem;
+    font-size: 1rem;
+    line-height: 1.45;
   }
 
   &__meta-line {
     margin: 0;
-    padding: 0.45rem 0.65rem;
+    padding: 0.5rem 0.7rem;
     border-radius: var(--tx-radius-sm);
     background: var(--tx-bg-page);
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--tx-text-secondary);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--tx-text-primary);
   }
 
   &__progress-text {
     display: flex;
     justify-content: space-between;
-    font-size: 0.9rem;
+    font-size: 0.96rem;
+    font-weight: 700;
     margin-bottom: 0.35rem;
   }
 
@@ -107,12 +110,12 @@
 }
 
 .status-pill {
-  padding: 0.25rem 0.7rem;
+  padding: 0.3rem 0.75rem;
   border-radius: var(--tx-radius-pill);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 700;
   background: var(--tx-bg-subtle);
-  color: var(--tx-text-secondary);
+  color: var(--tx-text-primary);
 
   &--progress {
     background: var(--tx-brand-amber-bg);
@@ -120,19 +123,18 @@
   }
 
   &--done {
-    background: #e7f6eb;
+    background: #dcfce7;
     color: var(--tx-brand-green-strong);
   }
 
   &--draft {
     background: var(--tx-bg-page);
-    border: 1px solid var(--tx-border);
-    color: var(--tx-text-secondary);
+    border: 1px solid var(--tx-border-strong);
   }
 }
 
 .progress-track {
-  height: 8px;
+  height: 10px;
   border-radius: var(--tx-radius-pill);
   background: var(--tx-border);
   overflow: hidden;
@@ -147,13 +149,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 56px;
   text-align: center;
-  padding: 0.75rem 1rem;
+  padding: 0.8rem 1rem;
   border-radius: var(--tx-radius-sm);
   background: var(--tx-brand-green-strong);
   color: var(--tx-text-inverse);
   text-decoration: none;
+  font-size: 1.06rem;
   font-weight: 700;
   touch-action: manipulation;
 
@@ -163,73 +166,9 @@
 
   &--disabled {
     width: 100%;
-    border: 1px solid var(--tx-border);
+    border: 1px solid var(--tx-border-strong);
     background: var(--tx-bg-subtle);
     color: var(--tx-text-secondary);
     cursor: not-allowed;
-    opacity: 0.85;
-  }
-}
-
-.missions-box {
-  margin-top: 1.5rem;
-  background: var(--tx-bg-surface);
-  border: 1px solid var(--tx-border);
-  border-radius: var(--tx-radius-md);
-  overflow: hidden;
-}
-
-.missions-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.85rem 1rem;
-  font-weight: 700;
-  font-size: 1rem;
-  cursor: pointer;
-  background: var(--tx-bg-subtle);
-  list-style: none;
-}
-
-.missions-hint {
-  font-size: 0.8rem;
-  color: var(--tx-brand-blue-strong);
-}
-
-.missions-lead {
-  margin: 0.75rem 1rem;
-  color: var(--tx-text-secondary);
-  font-size: 0.92rem;
-}
-
-.missions-list {
-  list-style: none;
-  margin: 0 1rem 1rem;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-
-  li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.65rem 0.85rem;
-    border-radius: var(--tx-radius-sm);
-    background: var(--tx-bg-page);
-    border: 1px solid var(--tx-border);
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 0.5rem;
-    color: var(--tx-brand-blue-strong);
-    font-weight: 700;
-    text-decoration: none;
   }
 }

@@ -1,0 +1,19 @@
+<div class="ts-control" role="group" aria-label="Tamaño de letra">
+  <span class="ts-label">Tamaño de letra</span>
+  <div class="ts-buttons">
+    @for (opt of options; track opt.level) {
+      <button
+        type="button"
+        class="ts-btn"
+        [class.is-active]="textSize.level() === opt.level"
+        [attr.aria-pressed]="textSize.level() === opt.level"
+        [attr.aria-label]="opt.label"
+        [attr.data-level]="opt.level"
+        [style.font-size.px]="opt.previewPx"
+        (click)="textSize.setLevel(opt.level)"
+      >
+        A
+      </button>
+    }
+  </div>
+</div>

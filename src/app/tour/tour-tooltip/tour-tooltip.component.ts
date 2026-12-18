@@ -78,6 +78,7 @@ export class TourTooltipComponent {
   readonly dockBottom = input<boolean>(false);
 
   private readonly measuredSize = signal<TooltipSize | null>(null);
+  readonly tipsOpen = signal(false);
   private readonly windowViewport = signal<ViewportRect>(this.readWindowViewport());
 
   readonly prevClicked = output<void>();
@@ -91,6 +92,10 @@ export class TourTooltipComponent {
 
   readonly isMobileViewport = computed(() => this.effectiveViewport().width < 768);
 
+  /** En móvil los detalles se muestran con un botón explícito; en escritorio siempre visibles. */
+  readonly hasTips = computed(() => this.step().tips.length > 0);
+  readonly showTips = computed(() => this.hasTips() && (!this.isMobileViewport() || this.tipsOpen()));
+
   readonly effectiveTooltipSize = computed<TooltipSize>(
     () => this.measuredSize() ?? this.tooltipSize()
   );
@@ -101,9 +106,9 @@ export class TourTooltipComponent {
     const vpHeight = this.effectiveViewport().height;
     if (this.isDockedBottom()) {
       if (this.isMobileViewport()) {
-        return vpHeight <= 460
-          ? Math.max(120, Math.floor(vpHeight * 0.36))
-          : Math.max(150, Math.min(Math.floor(vpHeight * 0.34), 210));
+        // La instrucción nunca debe quedar recortada: el panel crece según el contenido hasta este tope.
+        const cap = this.tipsOpen() ? 0.74 : vpHeight <= 460 ? 0.54 : 0.5;
+        return Math.max(160, Math.floor(vpHeight * cap));
       }
       return Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
     }
@@ -139,6 +144,7 @@ export class TourTooltipComponent {
 
     effect((onCleanup) => {
       this.step().id;
+      this.tipsOpen.set(false);
       const dialog = this.dialogEl()?.nativeElement;
       if (!dialog) {
         return;

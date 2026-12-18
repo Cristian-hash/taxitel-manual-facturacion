@@ -30,7 +30,7 @@
   &::after {
     content: '';
     position: absolute;
-    inset: -8px;
+    inset: -12px;
   }
 
   @media (hover: hover) and (pointer: fine) {

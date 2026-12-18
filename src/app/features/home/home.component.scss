@@ -23,13 +23,13 @@
 
 .hero h1 {
   margin: 0 0 0.5rem;
-  font-size: clamp(1.38rem, 4.5vw, 2rem);
-  line-height: 1.2;
+  font-size: clamp(1.35rem, 5vw, 1.95rem);
+  line-height: 1.22;
 }
 
 .hero__lead {
   margin: 0 0 1rem;
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--tx-text-secondary);
 }
 
@@ -48,11 +48,12 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   padding: 0.85rem 1.25rem;
   border-radius: var(--tx-radius-md);
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 700;
+  text-align: center;
   text-decoration: none;
   border: 1px solid transparent;
   touch-action: manipulation;
@@ -71,11 +72,16 @@
   }
 }
 
-.progress-panel {
-  background: var(--tx-bg-page);
+.progress-panel,
+.text-size-card {
+  background: var(--tx-bg-surface);
   border: 1px solid var(--tx-border);
   border-radius: var(--tx-radius-md);
   padding: 0.95rem 1rem;
+}
+
+.progress-panel {
+  background: var(--tx-bg-page);
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -87,33 +93,40 @@
     gap: 0.5rem;
   }
 
+  &__label,
+  &__percent,
+  &__summary {
+    font-size: 0.96rem;
+  }
+
   &__label {
-    font-size: 0.9rem;
     font-weight: 700;
-    color: var(--tx-text-primary);
   }
 
   &__percent {
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--tx-brand-green-strong);
   }
 
   &__summary {
     margin: 0;
-    font-size: 0.94rem;
     color: var(--tx-text-secondary);
   }
 
   &__error {
     margin: 0;
     color: var(--tx-brand-red-strong);
-    font-weight: 600;
+    font-weight: 700;
   }
 }
 
+.text-size-card {
+  margin-top: 0.85rem;
+  box-shadow: var(--tx-shadow-sm);
+}
+
 .progress-bar {
-  height: 10px;
+  height: 12px;
   border-radius: var(--tx-radius-pill);
   background: var(--tx-border);
   overflow: hidden;
@@ -122,19 +135,15 @@
     height: 100%;
     background: var(--tx-brand-green);
     transition: width 0.25s ease;
-
-    @include mixins.reduced-motion {
-      transition: none;
-    }
   }
 }
 
 .quick-start {
-  margin-top: 1.25rem;
+  margin-top: 1.15rem;
 
   h2 {
-    margin: 0 0 0.75rem;
-    font-size: 1.1rem;
+    margin: 0 0 0.7rem;
+    font-size: 1.12rem;
   }
 }
 
@@ -152,21 +161,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  min-height: 64px;
-  padding: 0.95rem 1rem;
+  min-height: 76px;
+  padding: 1rem;
   background: var(--tx-bg-surface);
-  border: 1px solid var(--tx-border);
+  border: 2px solid var(--tx-border);
   border-radius: var(--tx-radius-md);
   text-decoration: none;
   color: var(--tx-text-primary);
   box-shadow: var(--tx-shadow-sm);
   touch-action: manipulation;
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      border-color: var(--tx-brand-green);
-    }
-  }
 
   &:active {
     background: var(--tx-bg-subtle);
@@ -175,35 +178,35 @@
   &__info {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.25rem;
     min-width: 0;
   }
 
   &__kicker {
-    font-size: 0.8rem;
-    font-weight: 700;
+    font-size: 0.88rem;
+    font-weight: 800;
     text-transform: uppercase;
     color: var(--tx-text-secondary);
   }
 
   &__title {
-    font-size: 1.04rem;
+    font-size: 1.06rem;
     line-height: 1.3;
   }
 
   &__meta {
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     color: var(--tx-brand-green-strong);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   &__status {
     flex-shrink: 0;
-    padding: 0.25rem 0.6rem;
+    padding: 0.3rem 0.65rem;
     border-radius: var(--tx-radius-pill);
     background: var(--tx-bg-subtle);
-    color: var(--tx-text-secondary);
-    font-size: 0.82rem;
+    color: var(--tx-text-primary);
+    font-size: 0.88rem;
     font-weight: 700;
     white-space: nowrap;
 
@@ -219,41 +222,9 @@
   }
 
   &__arrow {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: 1.4rem;
+    font-weight: 800;
     color: var(--tx-brand-green-strong);
     flex-shrink: 0;
-  }
-}
-
-.sim-footer-cta {
-  margin-top: 1rem;
-  display: flex;
-  justify-content: flex-start;
-}
-
-.sim-shortcut {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 48px;
-  padding: 0.7rem 1rem;
-  border-radius: var(--tx-radius-md);
-  border: 1px solid var(--tx-border-strong);
-  background: var(--tx-bg-surface);
-  color: var(--tx-brand-blue-strong);
-  font-weight: 700;
-  text-decoration: none;
-  touch-action: manipulation;
-
-  @include mixins.respond-from(tablet) {
-    width: auto;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    &:hover {
-      background: var(--tx-bg-subtle);
-    }
   }
 }

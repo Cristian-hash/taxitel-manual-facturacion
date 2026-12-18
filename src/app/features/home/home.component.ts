@@ -5,11 +5,12 @@ import { catchError, of } from 'rxjs';
 import { ModuleIndexEntry } from '../../core/models';
 import { ContentService } from '../../core/services/content.service';
 import { ProgressService } from '../../core/services/progress.service';
+import { TextSizeControlComponent } from '../../layout/text-size-control/text-size-control.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, TextSizeControlComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

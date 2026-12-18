@@ -43,7 +43,7 @@
 
   &[data-kind='pulse'],
   &[data-kind='pulse-halo'] {
-    border: 2px dashed var(--hl-stroke);
+    border: 3px dashed var(--hl-stroke);
     box-shadow: 0 0 0 4px var(--hl-glow);
     animation: tx-pulse 1.6s ease-in-out infinite;
   }

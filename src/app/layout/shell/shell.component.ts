@@ -4,6 +4,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { ContentService } from '../../core/services/content.service';
 import { ProgressService } from '../../core/services/progress.service';
+import { TextSizeService } from '../../core/services/text-size.service';
 
 @Component({
   selector: 'app-shell',
@@ -16,6 +17,8 @@ import { ProgressService } from '../../core/services/progress.service';
 export class ShellComponent {
   private readonly contentService = inject(ContentService);
   private readonly progressService = inject(ProgressService);
+  // Inicializa el tamaño de letra guardado incluso al entrar directo a un paso.
+  private readonly _textSize = inject(TextSizeService);
 
   private readonly modules = toSignal(
     this.contentService.getModules().pipe(catchError(() => of([]))),

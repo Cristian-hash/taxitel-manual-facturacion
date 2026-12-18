@@ -373,4 +373,27 @@ describe('TourTooltipComponent & computeTooltipPosition', () => {
     expect(section.style.top).toBe('');
     expect(section.style.left).toBe('');
   });
+
+  it('toggles details explicitly on mobile viewports and resets when changing step', () => {
+    const fixture = TestBed.createComponent(TourTooltipComponent);
+    fixture.componentRef.setInput('step', sampleStep);
+    fixture.componentRef.setInput('dockBottom', true);
+    fixture.componentRef.setInput('viewport', { width: 360, height: 640 });
+    fixture.detectChanges();
+
+    const host = fixture.nativeElement as HTMLElement;
+    const toggle = host.querySelector('[data-testid="tips-toggle"]') as HTMLButtonElement | null;
+    expect(toggle).not.toBeNull();
+    expect(toggle?.textContent).toContain('Ver detalles importantes');
+    expect(host.querySelector('.tooltip-tips')).toBeNull();
+
+    toggle!.click();
+    fixture.detectChanges();
+    expect(toggle?.textContent).toContain('Ocultar detalles');
+    expect(host.querySelector('.tooltip-tips')).not.toBeNull();
+
+    fixture.componentRef.setInput('step', { ...sampleStep, id: 'step-next' });
+    fixture.detectChanges();
+    expect(host.querySelector('.tooltip-tips')).toBeNull();
+  });
 });

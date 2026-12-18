@@ -21,7 +21,7 @@
   <div #contentEl class="tooltip-content">
     <p class="tooltip-body">{{ step().body }}</p>
 
-    @if (step().tips.length > 0) {
+    @if (showTips()) {
       <ul class="tooltip-tips">
         @for (tip of step().tips; track $index) {
           <li>{{ tip }}</li>
@@ -46,6 +46,18 @@
       </p>
     }
   </div>
+
+  @if (hasTips() && isMobileViewport()) {
+    <button
+      type="button"
+      class="tips-toggle"
+      data-testid="tips-toggle"
+      [attr.aria-expanded]="tipsOpen()"
+      (click)="tipsOpen.set(!tipsOpen())"
+    >
+      {{ tipsOpen() ? 'Ocultar detalles ▲' : 'Ver detalles importantes ▼' }}
+    </button>
+  }
 
   <footer class="tooltip-actions">
     <button

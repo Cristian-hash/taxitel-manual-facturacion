@@ -16,6 +16,7 @@ import { take } from 'rxjs';
 import { ModuleId, TrainingModule } from '../../../core/models';
 import { ContentService } from '../../../core/services/content.service';
 import { ProgressService } from '../../../core/services/progress.service';
+import { TextSizeLevel, TextSizeService } from '../../../core/services/text-size.service';
 import {
   ResolvedTarget,
   TourEngineService,
@@ -54,6 +55,7 @@ export class TrainingPlayerComponent {
   private readonly doc = inject(DOCUMENT);
   private readonly contentService = inject(ContentService);
   private readonly progressService = inject(ProgressService);
+  private readonly textSize = inject(TextSizeService);
   private readonly targetResolver = inject(TourTargetResolverService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
@@ -124,6 +126,13 @@ export class TrainingPlayerComponent {
 
   readonly isTourPaused = computed(() => this.tourEngine.status() === 'paused');
   readonly isTourCompleted = computed(() => this.tourEngine.status() === 'completed');
+
+  readonly textSizeLabel = computed(() => {
+    const lvl = this.textSize.level();
+    if (lvl === 'large') return 'Letra: Grande';
+    if (lvl === 'xlarge') return 'Letra: Muy grande';
+    return 'Letra: Normal';
+  });
 
   constructor() {
     const win = this.doc?.defaultView;
@@ -396,6 +405,12 @@ export class TrainingPlayerComponent {
       return;
     }
     this.tourEngine.goToStep(zeroBasedIndex);
+  }
+
+  onCycleTextSize(): void {
+    const order: readonly TextSizeLevel[] = ['normal', 'large', 'xlarge'];
+    const nextIdx = (order.indexOf(this.textSize.level()) + 1) % order.length;
+    this.textSize.setLevel(order[nextIdx]);
   }
 
   private readIsMobile(): boolean {

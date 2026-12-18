@@ -1,0 +1,43 @@
+.ts-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ts-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tx-text-primary);
+}
+
+.ts-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.ts-btn {
+  min-width: 52px;
+  min-height: 52px;
+  padding: 0;
+  border: 2px solid var(--tx-border-strong);
+  border-radius: var(--tx-radius-md);
+  background: var(--tx-bg-surface);
+  color: var(--tx-text-primary);
+  font-family: inherit;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+
+  &.is-active {
+    background: var(--tx-brand-green-strong);
+    border-color: var(--tx-brand-green-strong);
+    color: var(--tx-text-inverse);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}

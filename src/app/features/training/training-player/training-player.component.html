@@ -10,6 +10,15 @@
   } @else if (loadedModule(); as mod) {
     <header class="player-header">
       <h1 class="module-title">{{ mod.title }}</h1>
+      <button
+        type="button"
+        class="text-size-pill"
+        data-testid="player-text-size-btn"
+        aria-label="Cambiar tamaño de letra"
+        (click)="onCycleTextSize()"
+      >
+        A+ · {{ textSizeLabel() }}
+      </button>
     </header>
 
     @if (da09Notice(); as notice) {

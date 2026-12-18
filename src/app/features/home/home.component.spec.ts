@@ -64,7 +64,7 @@ describe('HomeComponent', () => {
     fixture.detectChanges();
 
     const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
-    expect(text).toContain('Aprende a usar la app Taxitel paso a paso');
+    expect(text).toContain('Aprende a emitir tus facturas paso a paso');
     expect(text).toContain('52% completado');
     expect(text).toContain('23');
     httpTesting.verify();

@@ -73,7 +73,6 @@ describe('ModuleListComponent', () => {
     expect(cards[1].textContent).toContain('No iniciado');
     expect(cards[1].querySelector('a.btn-primary')).toBeNull();
     expect((cards[1].querySelector('button.btn-primary--disabled') as HTMLButtonElement).disabled).toBe(true);
-    expect(el.querySelectorAll('.missions-list li')).toHaveLength(2);
     httpTesting.verify();
   });
 

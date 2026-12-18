@@ -1,8 +1,4 @@
-export type PdfDocumentName =
-  | 'PARTE_1.pdf'
-  | 'Parte_2_ok.pdf'
-  | 'PARTE_3_ok.pdf'
-  | 'PARTE_4_ok.pdf';
+export type PdfDocumentName = string;
 
 export type KnowledgeClassification = 'DOC' | 'INF' | 'PEN';
 

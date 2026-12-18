@@ -1,7 +1,7 @@
 <section class="catalog-header">
   <div>
-    <h1>Módulos de capacitación</h1>
-    <p>Toca un módulo para empezar o continuar.</p>
+    <h1>Módulos de facturación</h1>
+    <p>Toca un módulo para empezar o continuar tu guía paso a paso.</p>
   </div>
 </section>
 
@@ -77,24 +77,4 @@
       </article>
     }
   </div>
-
-  <details class="missions-box">
-    <summary class="missions-summary">
-      <span>Prácticas en el simulador</span>
-      <span class="missions-hint">Ver lista</span>
-    </summary>
-    <p class="missions-lead">
-      Cada módulo incluye una práctica interactiva en el simulador de Taxitel.
-    </p>
-    <ul class="missions-list">
-      @for (card of moduleCards(); track card.entry.relatedTourId) {
-        <li>
-          <span>Módulo {{ card.entry.order }}: {{ card.entry.title }}</span>
-          <a routerLink="/exploracion" [queryParams]="{ mission: card.entry.relatedTourId }">
-            Practicar →
-          </a>
-        </li>
-      }
-    </ul>
-  </details>
 }

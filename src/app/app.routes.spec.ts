@@ -19,13 +19,13 @@ describe('App Routes (lazy loading)', () => {
   it('activates HomeComponent at /', async () => {
     const harness = await RouterTestingHarness.create('/');
     expect(harness.routeNativeElement?.textContent).toContain(
-      'Aprende a usar la app Taxitel paso a paso'
+      'Aprende a emitir tus facturas paso a paso'
     );
   });
 
   it('activates ModuleListComponent at /modulos', async () => {
     const harness = await RouterTestingHarness.create('/modulos');
-    expect(harness.routeNativeElement?.textContent).toContain('Módulos de capacitación');
+    expect(harness.routeNativeElement?.textContent).toContain('Módulos de facturación');
   });
 
   it('activates training route with bound route parameters at /capacitacion/:moduleId/paso/:stepIndex', async () => {
@@ -41,7 +41,7 @@ describe('App Routes (lazy loading)', () => {
 
     await harness.navigateByUrl('/ruta-inexistente');
     expect(harness.routeNativeElement?.textContent).toContain(
-      'Aprende a usar la app Taxitel paso a paso'
+      'Aprende a emitir tus facturas paso a paso'
     );
   });
 });

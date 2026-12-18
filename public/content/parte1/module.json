@@ -1,979 +1,826 @@
 {
   "id": "parte1",
   "schemaVersion": 2,
-  "title": "Uso Básico y Servicio de Calle",
-  "description": "Aprende a abrir la aplicación, cambiar tu estado, hacer un servicio de calle y pedir ayuda.",
+  "title": "Proceso de Facturación (App Emprender SUNAT)",
+  "description": "Aprende paso a paso cómo ingresar a Emprender SUNAT, registrar datos del cliente y del servicio (con IGV y sin IGV), revisar la vista preliminar y emitir tu factura electrónica.",
   "source": {
-    "document": "PARTE_1.pdf",
+    "document": "manual-facturacion-modulo-1.pdf",
     "page": 1,
     "classification": "DOC"
   },
   "procedures": [
     {
-      "id": "p1-proc-ingreso",
+      "id": "f1-proc-acceso",
       "order": 1,
-      "title": "Abrir la aplicación",
-      "summary": "Abre la aplicación y conoce la pantalla de inicio.",
-      "stepIds": [
-        "p1-s01",
-        "p1-s02"
-      ]
+      "title": "Ingreso a Emprender SUNAT",
+      "summary": "Abre la app Emprender SUNAT, inicia sesión con Clave SOL y entra a emitir factura.",
+      "stepIds": ["f1-s01", "f1-s02", "f1-s03", "f1-s04", "f1-s05"]
     },
     {
-      "id": "p1-proc-estados",
+      "id": "f1-proc-cliente",
       "order": 2,
-      "title": "Cambiar tu estado",
-      "summary": "Abre Cambiar estado y ponte Disponible.",
-      "stepIds": [
-        "p1-s03",
-        "p1-s04"
-      ]
+      "title": "Datos del cliente y comprobante",
+      "summary": "Selecciona forma de pago Al contado, ingresa el RUC, verifica la fecha y moneda.",
+      "stepIds": ["f1-s06", "f1-s07"]
     },
     {
-      "id": "p1-proc-lista",
+      "id": "f1-proc-producto",
       "order": 3,
-      "title": "Ver los viajes disponibles",
-      "summary": "Mira los pedidos que llegan cuando estás Disponible.",
-      "stepIds": [
-        "p1-s06"
-      ]
+      "title": "Registrar servicio (con IGV y sin IGV)",
+      "summary": "Agrega el servicio al comprobante aplicando el cálculo con IGV (÷ 1.18) o sin IGV.",
+      "stepIds": ["f1-s08", "f1-s09", "f1-s10", "f1-s11"]
     },
     {
-      "id": "p1-proc-calle",
+      "id": "f1-proc-verificacion",
       "order": 4,
-      "title": "Hacer un servicio de calle",
-      "summary": "Elige Servicio de Calle, inicia, termina y cierra el viaje.",
-      "stepIds": [
-        "p1-s05",
-        "p1-s07",
-        "p1-s08",
-        "p1-s09",
-        "p1-s10"
-      ]
+      "title": "Verificar IGV y totales",
+      "summary": "Confirma Gravado o Exonerado de IGV y valida el resumen antes de la vista preliminar.",
+      "stepIds": ["f1-s12", "f1-s13"]
     },
     {
-      "id": "p1-proc-chat",
+      "id": "f1-proc-emision",
       "order": 5,
-      "title": "Escribir a la central",
-      "summary": "Abre los mensajes para hablar con la operadora.",
-      "stepIds": [
-        "p1-s11"
-      ]
-    },
-    {
-      "id": "p1-proc-emergencia",
-      "order": 6,
-      "title": "Pedir ayuda por emergencia",
-      "summary": "Usa el botón de emergencia si estás en peligro.",
-      "stepIds": [
-        "p1-s12"
-      ]
+      "title": "Vista preliminar y emisión final",
+      "summary": "Revisa emisor, cliente, detalle del servicio y confirma la emisión del comprobante.",
+      "stepIds": ["f1-s14", "f1-s15", "f1-s16", "f1-s17"]
     }
   ],
   "steps": [
     {
-      "id": "p1-s01",
+      "id": "f1-s01",
       "order": 1,
-      "procedureId": "p1-proc-ingreso",
+      "procedureId": "f1-proc-acceso",
       "modality": "PRACTICO",
-      "title": "Abrir la aplicación",
-      "instruction": "En la pantalla principal, toca el ícono Conductor.",
+      "title": "1. Ingreso al app de SUNAT",
+      "instruction": "En la pantalla de tu celular, toca el ícono Emprender SUNAT.",
       "tips": [],
-      "businessRuleIds": [
-        "RN-01"
-      ],
+      "businessRuleIds": ["RN-01"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 2,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg02-escritorio",
-          "src": "/content/parte1/img/p1-pg02-escritorio.webp",
-          "alt": "Escritorio del teléfono con el ícono Conductor resaltado",
-          "caption": "Acceso inicial al aplicativo Taxitel",
-          "width": 458,
-          "height": 894,
+          "imageId": "f1-pg02-app-sunat",
+          "src": "/content/parte1/img/f1-pg02-app-sunat.webp",
+          "alt": "Escritorio del celular con el ícono Emprender SUNAT resaltado en rojo",
+          "caption": "Acceso inicial a la app Emprender SUNAT",
+          "width": 675,
+          "height": 1348,
           "annotationsBaked": true,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 2,
             "classification": "DOC"
           },
-          "highlights": [
-            {
-              "id": "hl-p1-s01",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 2,
-                "y": 42,
-                "w": 28,
-                "h": 14
-              },
-              "label": "Abrir Conductor",
-              "color": "red"
-            }
-          ],
+          "highlights": [],
           "hotspots": [
             {
-              "id": "hs-p1-s01-conductor",
-              "rect": {
-                "x": 2,
-                "y": 42,
-                "w": 28,
-                "h": 14
-              },
-              "ariaLabel": "Tocar el ícono Conductor para abrir el aplicativo",
+              "id": "hs-f1-s01-app",
+              "rect": { "x": 72, "y": 57, "w": 26, "h": 13 },
+              "ariaLabel": "Tocar el ícono Emprender SUNAT",
               "correct": true
             }
           ]
         }
       ],
       "practiceConfig": {
-        "prompt": "En la pantalla principal, toca el ícono Conductor.",
-        "targetHotspotId": "hs-p1-s01-conductor",
-        "successMessage": "¡Correcto! Así ingresas a la interfaz del conductor.",
-        "errorMessage": "Toca el ícono Conductor marcado en rojo.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "escritorio"
+        "prompt": "Toca el ícono Emprender SUNAT para abrir la aplicación.",
+        "targetHotspotId": "hs-f1-s01-app",
+        "successMessage": "¡Correcto! Así ingresas a Emprender SUNAT.",
+        "errorMessage": "Toca el ícono rosado Emprender SUNAT marcado con el recuadro rojo.",
+        "allowSkip": true
+      }
     },
     {
-      "id": "p1-s02",
+      "id": "f1-s02",
       "order": 2,
-      "procedureId": "p1-proc-ingreso",
+      "procedureId": "f1-proc-acceso",
       "modality": "EXPLICATIVO",
-      "title": "Pantalla NO DISPONIBLE",
-      "instruction": "Al abrir la aplicación verás la pantalla roja NO DISPONIBLE. Así no te llegan pedidos.",
-      "tips": [
-        "Abajo tienes 3 botones: Mensajes, Cambiar estado y Emergencia."
-      ],
-      "businessRuleIds": [
-        "RN-01",
-        "RN-02",
-        "RN-05"
-      ],
+      "title": "2. Ingresamos nuestros datos",
+      "instruction": "Elige DNI o RUC, escribe tu contraseña de Clave SOL y toca Entrar.",
+      "tips": ["Puedes activar «Recuérdame» para ingresar más rápido la próxima vez."],
+      "businessRuleIds": ["RN-02"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 3,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg03-no-disponible",
-          "src": "/content/parte1/img/p1-pg03-no-disponible.webp",
-          "alt": "Pantalla roja de estado NO DISPONIBLE con la barra inferior de tres botones",
-          "caption": "Estado NO DISPONIBLE al entrar al aplicativo",
-          "width": 464,
-          "height": 895,
+          "imageId": "f1-pg03-clave-sol",
+          "src": "/content/parte1/img/f1-pg03-clave-sol.webp",
+          "alt": "Pantalla de inicio de sesión con Clave SOL por DNI o RUC",
+          "caption": "Ingreso con Clave SOL",
+          "width": 668,
+          "height": 1348,
           "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 3,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s02-pantalla",
-              "kind": "box",
-              "rect": {
-                "x": 2,
-                "y": 10,
-                "w": 96,
-                "h": 74
-              },
-              "label": "Pantalla NO DISPONIBLE",
-              "color": "red"
+              "id": "hl-f1-s02-id",
+              "kind": "rect",
+              "rect": { "x": 33, "y": 26, "w": 34, "h": 6 },
+              "label": "Elegir RUC o DNI",
+              "color": "blue"
             }
           ],
           "hotspots": []
         }
-      ],
-      "simulatorScreenId": "no-disponible"
+      ]
     },
     {
-      "id": "p1-s03",
+      "id": "f1-s03",
       "order": 3,
-      "procedureId": "p1-proc-estados",
+      "procedureId": "f1-proc-acceso",
       "modality": "PRACTICO",
-      "title": "Abrir Cambiar estado",
-      "instruction": "Toca el botón naranja del centro (⇄).",
+      "title": "3. Seleccionamos Facturas",
+      "instruction": "En la sección Comprobantes de pago, busca Facturas y toca Emitir.",
       "tips": [],
-      "businessRuleIds": [
-        "RN-03",
-        "RN-05"
-      ],
+      "businessRuleIds": ["RN-03"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 4,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg04-no-disp-btn",
-          "src": "/content/parte1/img/p1-pg04-no-disp-btn.webp",
-          "alt": "Pantalla NO DISPONIBLE señalando el botón naranja central de cambio de estado",
-          "caption": "1. Toca Cambiar estado (⇄)",
-          "width": 468,
-          "height": 896,
-          "annotationsBaked": true,
+          "imageId": "f1-pg04-menu-facturas",
+          "src": "/content/parte1/img/f1-pg04-menu-facturas.webp",
+          "alt": "Menú principal de SUNAT con la sección Comprobantes de pago y el botón Emitir en Facturas",
+          "caption": "Comprobantes de pago → Facturas → Emitir",
+          "width": 668,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 4,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s03",
+              "id": "hl-f1-s03-emitir",
               "kind": "pulse-halo",
-              "rect": {
-                "x": 35,
-                "y": 86,
-                "w": 30,
-                "h": 13
-              },
-              "label": "Cambiar estado",
-              "color": "red"
+              "rect": { "x": 49, "y": 60, "w": 17, "h": 7 },
+              "label": "Emitir Factura",
+              "color": "blue"
             }
           ],
           "hotspots": [
             {
-              "id": "hs-p1-s03-btn-estado",
-              "rect": {
-                "x": 35,
-                "y": 86,
-                "w": 30,
-                "h": 13
-              },
-              "ariaLabel": "Tocar el botón naranja central para abrir Cambiar estado",
+              "id": "hs-f1-s03-emitir",
+              "rect": { "x": 49, "y": 60, "w": 17, "h": 7 },
+              "ariaLabel": "Tocar el botón Emitir dentro de Facturas",
               "correct": true
             }
           ]
-        },
-        {
-          "imageId": "p1-pg04-dlg-estado",
-          "src": "/content/parte1/img/p1-pg04-dlg-estado.webp",
-          "alt": "Diálogo Cambiar estado mostrando Disponible y Servicio de Calle",
-          "caption": "2. Ventana Cambiar estado",
-          "width": 466,
-          "height": 896,
-          "annotationsBaked": false,
-          "source": {
-            "document": "PARTE_1.pdf",
-            "page": 4,
-            "classification": "DOC"
-          },
-          "highlights": [],
-          "hotspots": []
         }
       ],
       "practiceConfig": {
-        "prompt": "Toca el botón naranja del centro (⇄).",
-        "targetHotspotId": "hs-p1-s03-btn-estado",
-        "successMessage": "¡Muy bien! Se despliega el selector con las dos opciones de estado.",
-        "errorMessage": "Toca el botón naranja de abajo, al centro.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-cambiar-estado"
+        "prompt": "Toca el botón Emitir en la tarjeta Facturas.",
+        "targetHotspotId": "hs-f1-s03-emitir",
+        "successMessage": "¡Muy bien! Entraste a la emisión de facturas.",
+        "errorMessage": "Busca la tarjeta Facturas en Comprobantes de pago y toca Emitir.",
+        "allowSkip": true
+      }
     },
     {
-      "id": "p1-s04",
+      "id": "f1-s04",
       "order": 4,
-      "procedureId": "p1-proc-estados",
-      "modality": "PRACTICO",
-      "title": "Ponerte Disponible",
-      "instruction": "Toca Disponible para recibir viajes de la aplicación.",
+      "procedureId": "f1-proc-acceso",
+      "modality": "EXPLICATIVO",
+      "title": "4. Leemos el paso a paso",
+      "instruction": "Lee los 4 pasos de guía de SUNAT y toca EMPEZAR en la parte inferior.",
       "tips": [],
-      "businessRuleIds": [
-        "RN-03"
-      ],
+      "businessRuleIds": ["RN-04"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 5,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg05-dlg-disponible",
-          "src": "/content/parte1/img/p1-pg05-dlg-disponible.webp",
-          "alt": "Diálogo Cambiar estado con la opción Disponible resaltada en rojo",
-          "caption": "Selecciona Disponible para recibir solicitudes de la app",
-          "width": 323,
-          "height": 627,
-          "annotationsBaked": true,
+          "imageId": "f1-pg05-paso-a-paso",
+          "src": "/content/parte1/img/f1-pg05-paso-a-paso.webp",
+          "alt": "Pantalla informativa de SUNAT con los 4 pasos para emitir comprobante de pago",
+          "caption": "Guía inicial de emisión de comprobante",
+          "width": 678,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 5,
             "classification": "DOC"
           },
-          "highlights": [
-            {
-              "id": "hl-p1-s04",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 9,
-                "y": 35,
-                "w": 80,
-                "h": 18
-              },
-              "label": "Disponible",
-              "color": "green"
-            }
-          ],
-          "hotspots": [
-            {
-              "id": "hs-p1-s04-disponible",
-              "rect": {
-                "x": 9,
-                "y": 35,
-                "w": 80,
-                "h": 18
-              },
-              "ariaLabel": "Seleccionar la opción Disponible",
-              "correct": true
-            }
-          ]
+          "highlights": [],
+          "hotspots": []
         }
-      ],
-      "practiceConfig": {
-        "prompt": "Toca Disponible para recibir viajes de la aplicación.",
-        "targetHotspotId": "hs-p1-s04-disponible",
-        "successMessage": "Pasaste a estado Disponible para ver solicitudes de la app.",
-        "errorMessage": "Toca la opción Disponible (ícono verde).",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-cambiar-estado"
+      ]
     },
     {
-      "id": "p1-s06",
+      "id": "f1-s05",
       "order": 5,
-      "procedureId": "p1-proc-lista",
+      "procedureId": "f1-proc-acceso",
       "modality": "EXPLICATIVO",
-      "title": "Ver los viajes",
-      "instruction": "Cuando estás Disponible, los pedidos aparecen en una lista.",
-      "tips": [
-        "Cada tarjeta muestra el origen, el destino, la distancia y el precio."
-      ],
-      "businessRuleIds": [
-        "RN-06",
-        "RN-11",
-        "RN-29"
-      ],
+      "title": "5. Aceptar Términos y Condiciones",
+      "instruction": "Marca el check de aceptación de términos y luego toca CONTINUAR.",
+      "tips": ["Esta pantalla aparece al obtener la condición de Emisor Electrónico."],
+      "businessRuleIds": ["RN-05"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 6,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg06-lista-viajes",
-          "src": "/content/parte1/img/p1-pg06-lista-viajes.webp",
-          "alt": "Lista de tarjetas de viaje disponibles con distancias, estrellas y tarifas",
-          "caption": "Tarjetas de viajes disponibles en tu zona",
-          "width": 447,
-          "height": 855,
-          "annotationsBaked": true,
+          "imageId": "f1-pg06-terminos",
+          "src": "/content/parte1/img/f1-pg06-terminos.webp",
+          "alt": "Pantalla de Términos y Condiciones con casilla de verificación y botón Continuar",
+          "caption": "Marcar casilla y pulsar CONTINUAR",
+          "width": 673,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 6,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s06-card1",
-              "kind": "badge-only",
-              "rect": {
-                "x": 2,
-                "y": 9,
-                "w": 96,
-                "h": 61
-              },
-              "badgeNumber": 1,
-              "label": "Lista de viajes",
+              "id": "hl-f1-s05-check",
+              "kind": "rect",
+              "rect": { "x": 8, "y": 50, "w": 84, "h": 13 },
+              "label": "Check y Continuar",
               "color": "red"
             }
           ],
           "hotspots": []
         }
-      ],
-      "simulatorScreenId": "disponible-lista"
+      ]
     },
     {
-      "id": "p1-s05",
+      "id": "f1-s06",
       "order": 6,
-      "procedureId": "p1-proc-calle",
-      "modality": "PRACTICO",
-      "title": "Elegir Servicio de Calle",
-      "instruction": "Si un pasajero te para en la calle, toca Servicio de Calle.",
-      "tips": [],
-      "businessRuleIds": [
-        "RN-04"
-      ],
+      "procedureId": "f1-proc-cliente",
+      "modality": "EXPLICATIVO",
+      "title": "6. Datos del cliente",
+      "instruction": "En Forma de pago pon «Al contado». Completa el RUC del cliente y asegúrate de que la Razón Social sea correcta.",
+      "tips": ["Verifica el nombre o razón social antes de continuar."],
+      "businessRuleIds": ["RN-06"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 7,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg07-dlg-calle",
-          "src": "/content/parte1/img/p1-pg07-dlg-calle.webp",
-          "alt": "Diálogo Cambiar estado señalando la opción Servicio de Calle",
-          "caption": "Selecciona Servicio de Calle cuando recojas un pasajero en la vía",
-          "width": 444,
-          "height": 855,
-          "annotationsBaked": true,
+          "imageId": "f1-pg07-datos-cliente",
+          "src": "/content/parte1/img/f1-pg07-datos-cliente.webp",
+          "alt": "Formulario Emitir factura con Forma de pago Al contado, RUC y Razón Social del cliente",
+          "caption": "Forma de pago y verificación de RUC / Razón Social",
+          "width": 668,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 7,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s05",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 10,
-                "y": 52,
-                "w": 80,
-                "h": 20
-              },
-              "label": "Servicio de Calle",
-              "color": "blue"
+              "id": "hl-f1-s06-ruc",
+              "kind": "rect",
+              "rect": { "x": 4, "y": 34, "w": 92, "h": 18 },
+              "label": "RUC y Razón Social",
+              "color": "green"
             }
           ],
-          "hotspots": [
-            {
-              "id": "hs-p1-s05-calle",
-              "rect": {
-                "x": 10,
-                "y": 52,
-                "w": 80,
-                "h": 20
-              },
-              "ariaLabel": "Seleccionar la opción Servicio de Calle",
-              "correct": true
-            }
-          ]
+          "hotspots": []
         }
-      ],
-      "practiceConfig": {
-        "prompt": "Si un pasajero te para en la calle, toca Servicio de Calle.",
-        "targetHotspotId": "hs-p1-s05-calle",
-        "successMessage": "¡Listo! Ahora abrirás la pantalla azul de Servicio de Calle.",
-        "errorMessage": "Toca la opción azul Servicio de Calle.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-cambiar-estado"
+      ]
     },
     {
-      "id": "p1-s07",
+      "id": "f1-s07",
       "order": 7,
-      "procedureId": "p1-proc-calle",
+      "procedureId": "f1-proc-cliente",
       "modality": "PRACTICO",
-      "title": "Iniciar el viaje de calle",
-      "instruction": "Cuando acuerdes el precio y el pasajero suba, toca Iniciar servicio.",
-      "tips": [],
-      "businessRuleIds": [
-        "RN-04",
-        "RN-22"
-      ],
+      "title": "6. Datos del comprobante",
+      "instruction": "Fecha de emisión (hasta 2 días antes), Moneda SOL y Lugar de entrega vacío. Luego toca AGREGAR / MODIFICAR.",
+      "tips": ["Solo se pueden agregar hasta 10 ítems por comprobante."],
+      "businessRuleIds": ["RN-07"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 8,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg08-servicio-calle",
-          "src": "/content/parte1/img/p1-pg08-servicio-calle.webp",
-          "alt": "Pantalla azul SERVICIO DE CALLE señalando el botón Iniciar servicio",
-          "caption": "Presiona Iniciar servicio al abordar el pasajero",
-          "width": 445,
-          "height": 856,
-          "annotationsBaked": true,
+          "imageId": "f1-pg08-datos-comprobante",
+          "src": "/content/parte1/img/f1-pg08-datos-comprobante.webp",
+          "alt": "Datos del comprobante: Fecha de emisión, Moneda SOL, Lugar de entrega y botón AGREGAR / MODIFICAR",
+          "caption": "Lista de productos → AGREGAR / MODIFICAR",
+          "width": 655,
+          "height": 1323,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 8,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s07",
+              "id": "hl-f1-s07-agregar",
               "kind": "pulse-halo",
-              "rect": {
-                "x": 17,
-                "y": 50,
-                "w": 69,
-                "h": 11
-              },
-              "label": "Iniciar servicio",
-              "color": "blue"
+              "rect": { "x": 26, "y": 71, "w": 48, "h": 8 },
+              "label": "Agregar / Modificar",
+              "color": "red"
             }
           ],
           "hotspots": [
             {
-              "id": "hs-p1-s07-iniciar",
-              "rect": {
-                "x": 17,
-                "y": 50,
-                "w": 69,
-                "h": 11
-              },
-              "ariaLabel": "Presionar botón Iniciar servicio",
+              "id": "hs-f1-s07-agregar",
+              "rect": { "x": 26, "y": 71, "w": 48, "h": 8 },
+              "ariaLabel": "Tocar AGREGAR / MODIFICAR en Lista de productos",
               "correct": true
             }
           ]
         }
       ],
       "practiceConfig": {
-        "prompt": "Cuando acuerdes el precio y el pasajero suba, toca Iniciar servicio.",
-        "targetHotspotId": "hs-p1-s07-iniciar",
-        "successMessage": "Servicio de calle iniciado correctamente.",
-        "errorMessage": "Toca el botón Iniciar servicio.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "servicio-calle"
+        "prompt": "Toca AGREGAR / MODIFICAR en la sección Lista de productos.",
+        "targetHotspotId": "hs-f1-s07-agregar",
+        "successMessage": "¡Correcto! Ahora podrás agregar el servicio.",
+        "errorMessage": "Toca el botón rosado AGREGAR / MODIFICAR en Lista de productos.",
+        "allowSkip": true
+      }
     },
     {
-      "id": "p1-s08",
+      "id": "f1-s08",
       "order": 8,
-      "procedureId": "p1-proc-calle",
+      "procedureId": "f1-proc-producto",
       "modality": "PRACTICO",
-      "title": "Terminar el viaje",
-      "instruction": "Al llegar al destino, toca el botón rojo FINALIZAR.",
+      "title": "7. Agregamos nuevo producto",
+      "instruction": "Toca el botón inferior AGREGAR NUEVO PRODUCTO para registrar tu servicio.",
       "tips": [],
-      "businessRuleIds": [
-        "RN-14",
-        "RN-24"
-      ],
+      "businessRuleIds": ["RN-08"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 9,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg09-calle-en-curso",
-          "src": "/content/parte1/img/p1-pg09-calle-en-curso.webp",
-          "alt": "Pantalla de Servicio de calle en curso señalando el botón rojo FINALIZAR",
-          "caption": "Presiona FINALIZAR cuando llegues al destino",
-          "width": 447,
-          "height": 854,
-          "annotationsBaked": true,
+          "imageId": "f1-pg09-agregar-producto",
+          "src": "/content/parte1/img/f1-pg09-agregar-producto.webp",
+          "alt": "Pantalla de búsqueda de producto con el botón inferior AGREGAR NUEVO PRODUCTO",
+          "caption": "Botón AGREGAR NUEVO PRODUCTO",
+          "width": 675,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 9,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s08",
+              "id": "hl-f1-s08-nuevo",
               "kind": "pulse-halo",
-              "rect": {
-                "x": 4,
-                "y": 87,
-                "w": 92,
-                "h": 11
-              },
-              "label": "FINALIZAR",
+              "rect": { "x": 4, "y": 90, "w": 92, "h": 8 },
+              "label": "Agregar nuevo producto",
               "color": "red"
             }
           ],
           "hotspots": [
             {
-              "id": "hs-p1-s08-finalizar",
-              "rect": {
-                "x": 4,
-                "y": 87,
-                "w": 92,
-                "h": 11
-              },
-              "ariaLabel": "Presionar botón FINALIZAR",
+              "id": "hs-f1-s08-nuevo",
+              "rect": { "x": 4, "y": 90, "w": 92, "h": 8 },
+              "ariaLabel": "Tocar AGREGAR NUEVO PRODUCTO",
               "correct": true
             }
           ]
         }
       ],
       "practiceConfig": {
-        "prompt": "Al llegar al destino, toca el botón rojo FINALIZAR.",
-        "targetHotspotId": "hs-p1-s08-finalizar",
-        "successMessage": "¡Perfecto! Ahora verás la tarjeta con el precio sugerido.",
-        "errorMessage": "Toca el botón rojo FINALIZAR, abajo.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "servicio-calle-en-curso"
+        "prompt": "Toca AGREGAR NUEVO PRODUCTO en la parte inferior.",
+        "targetHotspotId": "hs-f1-s08-nuevo",
+        "successMessage": "¡Bien! Se abre el formulario de datos del producto.",
+        "errorMessage": "Toca el botón AGREGAR NUEVO PRODUCTO al final de la pantalla.",
+        "allowSkip": true
+      }
     },
     {
-      "id": "p1-s09",
+      "id": "f1-s09",
       "order": 9,
-      "procedureId": "p1-proc-calle",
-      "modality": "PRACTICO",
-      "title": "Completar el servicio",
-      "instruction": "Toca el botón rojo COMPLETAR SERVICIO.",
+      "procedureId": "f1-proc-producto",
+      "modality": "EXPLICATIVO",
+      "title": "8. Completamos los campos (con IGV)",
+      "instruction": "Descripción: SERVICIO DE MOVILIDAD PRIVADA + detalle del cliente. Tipo SERVICIO, Unidad UNIDAD, Moneda SOL y Valor Unitario SIN IGV (monto ÷ 1.18).",
       "tips": [
-        "Arriba, en verde, ves el precio sugerido."
+        "Ejemplo: si cobraste S/ 20.00 (IGV incluido), divide 20 ÷ 1.18 = S/ 16.95 en Valor Unitario. Los S/ 3.05 restantes son el IGV (18 %).",
+        "Importante: el precio final sigue siendo S/ 20.00. No coloques S/ 20.00 en Valor Unitario.",
+        "Nota documental: en la captura de ejemplo aparece escrito SERVICIO_MODALIDAD_PRIVADA_AEROPUERTO."
       ],
-      "businessRuleIds": [
-        "RN-15",
-        "RN-23",
-        "RN-24"
-      ],
+      "businessRuleIds": ["RN-09"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 10,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg10-precio-sugerido",
-          "src": "/content/parte1/img/p1-pg10-precio-sugerido.webp",
-          "alt": "Tarjeta verde con precio sugerido S/ 6.50 y botón COMPLETAR SERVICIO",
-          "caption": "Paso 1: precio sugerido · Paso 2: COMPLETAR SERVICIO",
-          "width": 444,
-          "height": 858,
-          "annotationsBaked": true,
+          "imageId": "f1-pg10-campos-con-igv",
+          "src": "/content/parte1/img/f1-pg10-campos-con-igv.webp",
+          "alt": "Formulario Añadir producto con IGV mostrando Valor Unitario 16.95 y botón AÑADIR",
+          "caption": "Servicio con IGV: Valor Unitario = Total ÷ 1.18",
+          "width": 655,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 10,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s09-precio",
-              "kind": "badge-only",
-              "rect": {
-                "x": 40,
-                "y": 14,
-                "w": 48,
-                "h": 15
-              },
-              "badgeNumber": 1,
-              "label": "Precio sugerido",
-              "color": "green"
-            },
-            {
-              "id": "hl-p1-s09-completar",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 4,
-                "y": 84,
-                "w": 93,
-                "h": 14
-              },
-              "badgeNumber": 2,
-              "label": "COMPLETAR SERVICIO",
-              "color": "red"
+              "id": "hl-f1-s09-valor",
+              "kind": "rect",
+              "rect": { "x": 54, "y": 69, "w": 42, "h": 10 },
+              "label": "Valor sin IGV (16.95)",
+              "color": "blue"
             }
           ],
-          "hotspots": [
-            {
-              "id": "hs-p1-s09-completar",
-              "rect": {
-                "x": 4,
-                "y": 84,
-                "w": 93,
-                "h": 14
-              },
-              "ariaLabel": "Tocar botón COMPLETAR SERVICIO",
-              "correct": true
-            }
-          ]
+          "hotspots": []
         }
-      ],
-      "practiceConfig": {
-        "prompt": "Toca el botón rojo COMPLETAR SERVICIO.",
-        "targetHotspotId": "hs-p1-s09-completar",
-        "successMessage": "Se abre la confirmación final antes de cerrar el viaje.",
-        "errorMessage": "Toca el botón rojo COMPLETAR SERVICIO, abajo.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "completar-servicio"
+      ]
     },
     {
-      "id": "p1-s10",
+      "id": "f1-s10",
       "order": 10,
-      "procedureId": "p1-proc-calle",
-      "modality": "PRACTICO",
-      "title": "Confirmar el cierre",
-      "instruction": "Toca Sí, finalizar para cerrar el viaje.",
-      "tips": [],
-      "businessRuleIds": [
-        "RN-16",
-        "RN-17"
-      ],
-      "source": {
-        "document": "PARTE_1.pdf",
-        "page": 13,
-        "classification": "DOC",
-        "evidenceNote": "Reordenado didácticamente tras P1·10 según DA-07"
-      },
-      "captures": [
-        {
-          "imageId": "p1-pg13-confirmar-fin",
-          "src": "/content/parte1/img/p1-pg13-confirmar-fin.webp",
-          "alt": "Diálogo ¿Seguro desea finalizar este servicio? señalando la opción Sí, finalizar",
-          "caption": "Confirma con 'Sí, finalizar' para cerrar el servicio",
-          "width": 444,
-          "height": 866,
-          "annotationsBaked": true,
-          "source": {
-            "document": "PARTE_1.pdf",
-            "page": 13,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p1-s10",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 52,
-                "y": 52,
-                "w": 38,
-                "h": 10
-              },
-              "label": "Sí, finalizar",
-              "color": "red"
-            }
-          ],
-          "hotspots": [
-            {
-              "id": "hs-p1-s10-si-finalizar",
-              "rect": {
-                "x": 52,
-                "y": 52,
-                "w": 38,
-                "h": 10
-              },
-              "ariaLabel": "Confirmar pulsando Sí, finalizar",
-              "correct": true
-            }
-          ]
-        }
-      ],
-      "practiceConfig": {
-        "prompt": "Toca Sí, finalizar para cerrar el viaje.",
-        "targetHotspotId": "hs-p1-s10-si-finalizar",
-        "successMessage": "¡Excelente! Has completado el flujo completo de Servicio de Calle.",
-        "errorMessage": "Toca Sí, finalizar, a la derecha.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-confirmar-finalizar"
-    },
-    {
-      "id": "p1-s11",
-      "order": 11,
-      "procedureId": "p1-proc-chat",
-      "modality": "PRACTICO",
-      "title": "Mensajes con la central",
-      "instruction": "Toca el botón 💬, abajo a la izquierda, para abrir Mensajes.",
+      "procedureId": "f1-proc-producto",
+      "modality": "EXPLICATIVO",
+      "title": "8. Completamos los campos (sin IGV)",
+      "instruction": "Cuando el servicio sea SIN IGV, coloca descripción SERVICIO DE TAXI, Tipo SERVICIO, Unidad UNIDAD, Moneda SOL y en Valor Unitario el monto total cobrado.",
       "tips": [
-        "Ahí ves los avisos de la central y puedes escribir a la operadora."
+        "Ejemplo: si cobraste S/ 20.00, coloca S/ 20.00 en Valor Unitario.",
+        "Importante: no debes descontar el 18 % de IGV."
       ],
-      "businessRuleIds": [
-        "RN-05",
-        "RN-20",
-        "RN-28"
-      ],
+      "businessRuleIds": ["RN-10"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 11,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg11-no-disp-chat",
-          "src": "/content/parte1/img/p1-pg11-no-disp-chat.webp",
-          "alt": "Barra inferior señalando el botón izquierdo de Mensajes",
-          "caption": "1. Toca Mensajes (💬)",
-          "width": 420,
-          "height": 819,
-          "annotationsBaked": true,
-          "source": {
-            "document": "PARTE_1.pdf",
-            "page": 11,
-            "classification": "DOC"
-          },
-          "highlights": [
-            {
-              "id": "hl-p1-s11",
-              "kind": "pulse-halo",
-              "rect": {
-                "x": 6,
-                "y": 85,
-                "w": 28,
-                "h": 14
-              },
-              "label": "Mensajes",
-              "color": "blue"
-            }
-          ],
-          "hotspots": [
-            {
-              "id": "hs-p1-s11-chat",
-              "rect": {
-                "x": 6,
-                "y": 85,
-                "w": 28,
-                "h": 14
-              },
-              "ariaLabel": "Tocar botón de mensajes",
-              "correct": true
-            }
-          ]
-        },
-        {
-          "imageId": "p1-pg11-mensajes",
-          "src": "/content/parte1/img/p1-pg11-mensajes.webp",
-          "alt": "Pantalla Mensajes con comunicados de despacho y campo para escribir",
-          "caption": "2. Pantalla de Mensajes",
-          "width": 466,
-          "height": 908,
+          "imageId": "f1-pg11-campos-sin-igv",
+          "src": "/content/parte1/img/f1-pg11-campos-sin-igv.webp",
+          "alt": "Formulario Añadir producto sin IGV mostrando Valor Unitario 20 y botón AÑADIR",
+          "caption": "Servicio sin IGV: monto total sin desglose",
+          "width": 695,
+          "height": 1348,
           "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 11,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s11-escribir",
-              "kind": "box",
-              "rect": {
-                "x": 19,
-                "y": 88,
-                "w": 74,
-                "h": 10
-              },
-              "label": "Escribe y envía",
+              "id": "hl-f1-s10-valor",
+              "kind": "rect",
+              "rect": { "x": 54, "y": 71, "w": 42, "h": 10 },
+              "label": "Monto total (20.00)",
               "color": "blue"
             }
           ],
           "hotspots": []
         }
-      ],
-      "practiceConfig": {
-        "prompt": "Toca el botón 💬, abajo a la izquierda.",
-        "targetHotspotId": "hs-p1-s11-chat",
-        "successMessage": "¡Listo! Así abres Mensajes para leer avisos y escribir a la operadora.",
-        "errorMessage": "Toca el botón 💬, abajo a la izquierda.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "mensajes"
+      ]
     },
     {
-      "id": "p1-s12",
-      "order": 12,
-      "procedureId": "p1-proc-emergencia",
+      "id": "f1-s11",
+      "order": 11,
+      "procedureId": "f1-proc-producto",
       "modality": "PRACTICO",
-      "title": "Botón de emergencia",
-      "instruction": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
-      "tips": [
-        "Se abrirá una ventana: toca Enviar solo en emergencia,choque o servicio sospechoso."
-      ],
-      "businessRuleIds": [
-        "RN-05",
-        "RN-18",
-        "RN-19"
-      ],
+      "title": "9. Añadimos nuestro producto",
+      "instruction": "Al tocar AÑADIR aparecerá el aviso «¿Deseas añadir este producto a tu catálogo?». Toca SI.",
+      "tips": [],
+      "businessRuleIds": ["RN-11"],
       "source": {
-        "document": "PARTE_1.pdf",
+        "document": "manual-facturacion-modulo-1.pdf",
         "page": 12,
         "classification": "DOC"
       },
       "captures": [
         {
-          "imageId": "p1-pg12-no-disp-alerta",
-          "src": "/content/parte1/img/p1-pg12-no-disp-alerta.webp",
-          "alt": "Barra inferior señalando el botón derecho de alerta de emergencia",
-          "caption": "1. Toca Emergencia (⚠)",
-          "width": 428,
-          "height": 822,
-          "annotationsBaked": true,
+          "imageId": "f1-pg12-anadir-catalogo",
+          "src": "/content/parte1/img/f1-pg12-anadir-catalogo.webp",
+          "alt": "Ventana emergente preguntando si desea añadir el producto al catálogo con opciones NO y SI",
+          "caption": "Confirmar guardado en el catálogo → SI",
+          "width": 658,
+          "height": 1348,
+          "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
+            "document": "manual-facturacion-modulo-1.pdf",
             "page": 12,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s12",
+              "id": "hl-f1-s11-si",
               "kind": "pulse-halo",
-              "rect": {
-                "x": 65,
-                "y": 86,
-                "w": 30,
-                "h": 13
-              },
-              "label": "Alerta de emergencia",
+              "rect": { "x": 56, "y": 53, "w": 28, "h": 6 },
+              "label": "Tocar SI",
+              "color": "blue"
+            }
+          ],
+          "hotspots": [
+            {
+              "id": "hs-f1-s11-si",
+              "rect": { "x": 56, "y": 53, "w": 28, "h": 6 },
+              "ariaLabel": "Tocar SI para añadir el producto al catálogo",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca SI en el cuadro de confirmación.",
+        "targetHotspotId": "hs-f1-s11-si",
+        "successMessage": "¡Listo! Producto añadido al catálogo.",
+        "errorMessage": "Toca la opción SI en el lado derecho del aviso.",
+        "allowSkip": true
+      }
+    },
+    {
+      "id": "f1-s12",
+      "order": 12,
+      "procedureId": "f1-proc-verificacion",
+      "modality": "EXPLICATIVO",
+      "title": "10. Verificamos datos e IGV",
+      "instruction": "Revisa el detalle del ítem y marca la opción correcta: Con IGV → «Gravado con IGV»; Sin IGV → «Exonerado de IGV».",
+      "tips": ["Comprueba que el Importe del ítem coincida con lo cobrado (ej. S/ 20.00)."],
+      "businessRuleIds": ["RN-12"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 13,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "f1-pg13-verificar-igv",
+          "src": "/content/parte1/img/f1-pg13-verificar-igv.webp",
+          "alt": "Pantalla Agregar producto con las opciones Gravado con IGV y Exonerado de IGV",
+          "caption": "Elegir Gravado con IGV o Exonerado de IGV",
+          "width": 668,
+          "height": 1348,
+          "annotationsBaked": false,
+          "source": {
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 13,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-f1-s12-igv",
+              "kind": "rect",
+              "rect": { "x": 6, "y": 78, "w": 88, "h": 6 },
+              "label": "Gravado o Exonerado",
+              "color": "red"
+            }
+          ],
+          "hotspots": []
+        }
+      ]
+    },
+    {
+      "id": "f1-s13",
+      "order": 13,
+      "procedureId": "f1-proc-verificacion",
+      "modality": "PRACTICO",
+      "title": "11. Verificamos y aceptamos",
+      "instruction": "Revisa el resumen de la factura con IGV (Subtotal, IGV 18 % e Importe Total) y toca Aceptar.",
+      "tips": [],
+      "businessRuleIds": ["RN-13"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 14,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "f1-pg14-resumen-factura",
+          "src": "/content/parte1/img/f1-pg14-resumen-factura.webp",
+          "alt": "Resumen de factura con IGV mostrando Importe Total S/ 20.00 y el botón Aceptar",
+          "caption": "Resumen de montos → Aceptar",
+          "width": 1003,
+          "height": 1348,
+          "annotationsBaked": false,
+          "source": {
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 14,
+            "classification": "DOC"
+          },
+          "highlights": [
+            {
+              "id": "hl-f1-s13-aceptar",
+              "kind": "pulse-halo",
+              "rect": { "x": 5, "y": 83, "w": 90, "h": 10 },
+              "label": "Aceptar resumen",
               "color": "red"
             }
           ],
           "hotspots": [
             {
-              "id": "hs-p1-s12-alerta",
-              "rect": {
-                "x": 65,
-                "y": 86,
-                "w": 30,
-                "h": 13
-              },
-              "ariaLabel": "Tocar botón de alerta de emergencia",
+              "id": "hs-f1-s13-aceptar",
+              "rect": { "x": 5, "y": 83, "w": 90, "h": 10 },
+              "ariaLabel": "Tocar Aceptar para pasar a la vista preliminar",
               "correct": true
             }
           ]
-        },
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el botón Aceptar para ver la vista preliminar.",
+        "targetHotspotId": "hs-f1-s13-aceptar",
+        "successMessage": "¡Correcto! Ahora revisaremos la vista preliminar.",
+        "errorMessage": "Toca el botón rosado Aceptar en la parte inferior.",
+        "allowSkip": true
+      }
+    },
+    {
+      "id": "f1-s14",
+      "order": 14,
+      "procedureId": "f1-proc-emision",
+      "modality": "EXPLICATIVO",
+      "title": "12. Verificamos la vista preliminar",
+      "instruction": "Revisa en la Vista preliminar los datos del emisor, datos del cliente (RUC y Razón Social) y datos del comprobante.",
+      "tips": ["Si encuentras algún error, podrás retroceder con MODIFICAR FACTURA."],
+      "businessRuleIds": ["RN-14"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 15,
+        "classification": "DOC"
+      },
+      "captures": [
         {
-          "imageId": "p1-pg12-dlg-alerta",
-          "src": "/content/parte1/img/p1-pg12-dlg-alerta.webp",
-          "alt": "Diálogo de confirmación ¿Deseas enviar alerta de emergencia? con Cancelar y Enviar",
-          "caption": "2. Confirmar o Cancelar",
-          "width": 330,
-          "height": 270,
+          "imageId": "f1-pg15-vista-preliminar",
+          "src": "/content/parte1/img/f1-pg15-vista-preliminar.webp",
+          "alt": "Vista preliminar de Factura Electrónica con datos del emisor, cliente y comprobante",
+          "caption": "Verificación de cabecera en Vista preliminar",
+          "width": 655,
+          "height": 1348,
           "annotationsBaked": false,
           "source": {
-            "document": "PARTE_1.pdf",
-            "page": 12,
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 15,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ]
+    },
+    {
+      "id": "f1-s15",
+      "order": 15,
+      "procedureId": "f1-proc-emision",
+      "modality": "PRACTICO",
+      "title": "13. Verificar el producto en la lista",
+      "instruction": "Desplaza hacia abajo y toca el registro dentro de Lista de productos para ver su detalle.",
+      "tips": [],
+      "businessRuleIds": ["RN-15"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 16,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "f1-pg16-lista-productos",
+          "src": "/content/parte1/img/f1-pg16-lista-productos.webp",
+          "alt": "Vista preliminar con recuadro rojo y flecha señalando la Lista de productos",
+          "caption": "Seleccionar fila en Lista de productos",
+          "width": 675,
+          "height": 1323,
+          "annotationsBaked": true,
+          "source": {
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 16,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": [
+            {
+              "id": "hs-f1-s15-lista",
+              "rect": { "x": 6, "y": 33, "w": 88, "h": 30 },
+              "ariaLabel": "Tocar la Lista de productos para abrir el detalle",
+              "correct": true
+            }
+          ]
+        }
+      ],
+      "practiceConfig": {
+        "prompt": "Toca el recuadro de Lista de productos.",
+        "targetHotspotId": "hs-f1-s15-lista",
+        "successMessage": "¡Correcto! Se muestra el detalle completo del producto.",
+        "errorMessage": "Toca dentro del cuadro rojo de Lista de productos.",
+        "allowSkip": true
+      }
+    },
+    {
+      "id": "f1-s16",
+      "order": 16,
+      "procedureId": "f1-proc-emision",
+      "modality": "EXPLICATIVO",
+      "title": "13.1 Visualización del detalle",
+      "instruction": "Verifica cantidad, unidad, código, descripción, operación (Gravado o Exonerado) y valor unitario; luego toca CERRAR.",
+      "tips": [],
+      "businessRuleIds": ["RN-16"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 17,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "f1-pg17-detalle-producto",
+          "src": "/content/parte1/img/f1-pg17-detalle-producto.webp",
+          "alt": "Ventana Detalle del producto agregado mostrando descripción, operación Gravado con IGV y Valor Unitario",
+          "caption": "Detalle del producto agregado",
+          "width": 673,
+          "height": 1348,
+          "annotationsBaked": false,
+          "source": {
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 17,
+            "classification": "DOC"
+          },
+          "highlights": [],
+          "hotspots": []
+        }
+      ]
+    },
+    {
+      "id": "f1-s17",
+      "order": 17,
+      "procedureId": "f1-proc-emision",
+      "modality": "PRACTICO",
+      "title": "14. Emitir comprobante y aceptar",
+      "instruction": "Finalmente toca Emitir comprobante y confirma tocando ACEPTAR en el aviso.",
+      "tips": ["Una vez emitido, podrás compartir tu factura electrónica al cliente."],
+      "businessRuleIds": ["RN-17"],
+      "source": {
+        "document": "manual-facturacion-modulo-1.pdf",
+        "page": 18,
+        "classification": "DOC"
+      },
+      "captures": [
+        {
+          "imageId": "f1-pg18-emitir-comprobante",
+          "src": "/content/parte1/img/f1-pg18-emitir-comprobante.webp",
+          "alt": "Aviso de confirmación ¿Está seguro de emitir su comprobante? con botones CANCELAR y ACEPTAR",
+          "caption": "Confirmación final → ACEPTAR",
+          "width": 670,
+          "height": 1348,
+          "annotationsBaked": false,
+          "source": {
+            "document": "manual-facturacion-modulo-1.pdf",
+            "page": 18,
             "classification": "DOC"
           },
           "highlights": [
             {
-              "id": "hl-p1-s12-cancelar",
-              "kind": "box",
-              "rect": {
-                "x": 10,
-                "y": 67,
-                "w": 38,
-                "h": 21
-              },
-              "label": "Si fue por error",
+              "id": "hl-f1-s17-aceptar",
+              "kind": "pulse-halo",
+              "rect": { "x": 54, "y": 52, "w": 32, "h": 7 },
+              "label": "Aceptar emisión",
               "color": "blue"
-            },
-            {
-              "id": "hl-p1-s12-enviar",
-              "kind": "box",
-              "rect": {
-                "x": 52,
-                "y": 67,
-                "w": 38,
-                "h": 21
-              },
-              "label": "Solo en peligro",
-              "color": "green"
             }
           ],
-          "hotspots": []
+          "hotspots": [
+            {
+              "id": "hs-f1-s17-aceptar",
+              "rect": { "x": 54, "y": 52, "w": 32, "h": 7 },
+              "ariaLabel": "Tocar ACEPTAR para emitir el comprobante",
+              "correct": true
+            }
+          ]
         }
       ],
       "practiceConfig": {
-        "prompt": "Si estás en peligro, toca el botón ⚠, abajo a la derecha.",
-        "targetHotspotId": "hs-p1-s12-alerta",
-        "successMessage": "¡Listo! Terminaste todos los pasos del Módulo 1.",
-        "errorMessage": "Toca el botón ⚠, abajo a la derecha.",
-        "allowSkip": false
-      },
-      "simulatorScreenId": "dlg-alerta"
+        "prompt": "Toca ACEPTAR para confirmar la emisión del comprobante.",
+        "targetHotspotId": "hs-f1-s17-aceptar",
+        "successMessage": "¡Excelente! Completaste todo el proceso de emisión de factura en Emprender SUNAT.",
+        "errorMessage": "Toca la opción ACEPTAR en el lado derecho del cuadro.",
+        "allowSkip": true
+      }
     }
   ]
 }

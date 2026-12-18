@@ -1,7 +1,7 @@
 <section class="hero" aria-labelledby="home-title">
   <div class="hero__content">
-    <h1 id="home-title">Aprende a usar la app Taxitel paso a paso</h1>
-    <p class="hero__lead">Elige un tema y practica a tu ritmo desde tu celular.</p>
+    <h1 id="home-title">Aprende a emitir tus facturas paso a paso</h1>
+    <p class="hero__lead">Guía práctica de facturación electrónica en Emprender SUNAT desde tu celular.</p>
 
     <div class="hero__actions">
       <a class="btn btn--primary" [routerLink]="primaryActionRoute()">{{ primaryActionLabel() }}</a>
@@ -31,7 +31,7 @@
       </div>
 
       <p class="progress-panel__summary">
-        {{ modules().length }} módulos · {{ totalSteps() }} pasos
+        {{ modules().length }} {{ modules().length === 1 ? 'módulo' : 'módulos' }} · {{ totalSteps() }} pasos
       </p>
     }
   </aside>
@@ -66,7 +66,3 @@
     </div>
   </section>
 }
-
-<div class="sim-footer-cta">
-  <a class="sim-shortcut" routerLink="/exploracion">Practicar en el simulador →</a>
-</div>

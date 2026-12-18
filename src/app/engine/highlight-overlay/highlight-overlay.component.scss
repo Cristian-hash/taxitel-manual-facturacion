@@ -15,16 +15,16 @@
 }
 
 .hl-item {
-  --hl-stroke: var(--tx-brand-red);
-  --hl-glow: rgba(245, 45, 28, 0.35);
+  --hl-stroke: #e60000;
+  --hl-glow: rgba(230, 0, 0, 0.34);
   position: absolute;
   box-sizing: border-box;
   border-radius: 6px;
   pointer-events: none;
 
   &.hl-color--green {
-    --hl-stroke: var(--tx-brand-red);
-    --hl-glow: rgba(245, 45, 28, 0.25);
+    --hl-stroke: #16a34a;
+    --hl-glow: rgba(22, 163, 74, 0.28);
   }
   &.hl-color--amber {
     --hl-stroke: var(--tx-brand-amber);
@@ -36,15 +36,20 @@
   }
 
   &[data-kind='box'],
+  &[data-kind='rect'],
   &[data-kind='arrow'] {
-    border: 3px solid var(--hl-stroke);
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.75);
+    border: 5px solid var(--hl-stroke);
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.92),
+      0 4px 12px rgba(230, 0, 0, 0.24);
   }
 
   &[data-kind='pulse'],
   &[data-kind='pulse-halo'] {
-    border: 3px dashed var(--hl-stroke);
-    box-shadow: 0 0 0 4px var(--hl-glow);
+    border: 5px solid var(--hl-stroke);
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.92),
+      0 0 0 6px var(--hl-glow);
     animation: tx-pulse 1.6s ease-in-out infinite;
   }
 
@@ -57,14 +62,14 @@
 
 .hl-badge {
   position: absolute;
-  top: -10px;
-  left: -10px;
-  width: 22px;
-  height: 22px;
+  top: -11px;
+  left: -11px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--hl-stroke);
   color: #ffffff;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   display: grid;
   place-items: center;
@@ -75,10 +80,14 @@
 @keyframes tx-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 2px var(--hl-glow);
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.92),
+      0 0 0 4px var(--hl-glow);
   }
   50% {
-    box-shadow: 0 0 0 7px var(--hl-glow);
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.95),
+      0 0 0 9px var(--hl-glow);
   }
 }
 

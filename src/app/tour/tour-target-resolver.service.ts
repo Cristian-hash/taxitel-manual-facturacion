@@ -22,20 +22,25 @@ function escapeAttrValue(value: string): string {
   return value.replace(/["\\]/g, '\\$&');
 }
 
-function getMobileBottomReserve(viewportHeight: number): number {
+function getMobileBottomReserve(doc: Document, viewportHeight: number): number {
+  const tip = doc.querySelector<HTMLElement>('.tour-tooltip.is-docked-bottom');
+  const tipH = tip ? Math.round(tip.getBoundingClientRect().height) : 0;
+  if (tipH > 100) {
+    return tipH + 22;
+  }
   const sheetCap =
     viewportHeight <= 460
-      ? Math.max(120, Math.floor(viewportHeight * 0.36))
-      : Math.max(150, Math.min(Math.floor(viewportHeight * 0.34), 210));
-  return sheetCap + 16;
+      ? Math.max(150, Math.floor(viewportHeight * 0.5))
+      : Math.max(220, Math.min(Math.floor(viewportHeight * 0.52), 320));
+  return sheetCap + 18;
 }
 
-function isOutOfViewport(rectPx: TargetRectPx, viewport: ViewportRect): boolean {
+function isOutOfViewport(doc: Document, rectPx: TargetRectPx, viewport: ViewportRect): boolean {
   if (viewport.width < 768) {
     return (
-      rectPx.top < 52 ||
+      rectPx.top < 62 ||
       rectPx.left < 12 ||
-      rectPx.bottom > viewport.height - getMobileBottomReserve(viewport.height) ||
+      rectPx.bottom > viewport.height - getMobileBottomReserve(doc, viewport.height) ||
       rectPx.right > viewport.width - 12
     );
   }
@@ -100,7 +105,7 @@ export class TourTargetResolverService {
         targetKind: 'capture-rect',
         element,
         rectPx,
-        scrollNeeded: isOutOfViewport(rectPx, viewport),
+        scrollNeeded: isOutOfViewport(this.doc, rectPx, viewport),
       };
     }
 
@@ -131,7 +136,7 @@ export class TourTargetResolverService {
       targetKind: 'dom-selector',
       element,
       rectPx,
-      scrollNeeded: isOutOfViewport(rectPx, viewport),
+      scrollNeeded: isOutOfViewport(this.doc, rectPx, viewport),
     };
   }
 
@@ -148,8 +153,9 @@ export class TourTargetResolverService {
     const vp = this.getViewport();
 
     if (resolved.targetKind === 'capture-rect' && typeof win?.scrollBy === 'function') {
-      const topMargin = vp.width < 768 ? 52 : 74;
-      const bottomMargin = vp.width < 768 ? getMobileBottomReserve(vp.height) : 228;
+      const topMargin = vp.width < 768 ? 62 : 74;
+      const bottomMargin =
+        vp.width < 768 ? getMobileBottomReserve(this.doc, vp.height) : 228;
       const safeBottom = vp.height - bottomMargin;
       if (resolved.rectPx.bottom > safeBottom) {
         win.scrollBy({

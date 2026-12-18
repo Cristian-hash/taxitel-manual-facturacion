@@ -111,7 +111,7 @@
         {
           "imageId": "f1-pg03-clave-sol",
           "src": "/content/parte1/img/f1-pg03-clave-sol.webp",
-          "alt": "Pantalla de inicio de sesión con Clave SOL por DNI o RUC",
+          "alt": "Pantalla de inicio de sesión con Clave SOL resaltando RUC/DNI, documento y contraseña",
           "caption": "Ingreso con Clave SOL",
           "width": 668,
           "height": 1348,
@@ -124,10 +124,10 @@
           "highlights": [
             {
               "id": "hl-f1-s02-id",
-              "kind": "rect",
-              "rect": { "x": 33, "y": 26, "w": 34, "h": 6 },
-              "label": "Elegir RUC o DNI",
-              "color": "blue"
+              "kind": "box",
+              "rect": { "x": 9, "y": 24, "w": 82, "h": 24 },
+              "label": "RUC/DNI y Contraseña",
+              "color": "red"
             }
           ],
           "hotspots": []
@@ -152,7 +152,7 @@
         {
           "imageId": "f1-pg04-menu-facturas",
           "src": "/content/parte1/img/f1-pg04-menu-facturas.webp",
-          "alt": "Menú principal de SUNAT con la sección Comprobantes de pago y el botón Emitir en Facturas",
+          "alt": "Menú principal de SUNAT con el botón Emitir en Facturas resaltado en rojo",
           "caption": "Comprobantes de pago → Facturas → Emitir",
           "width": 668,
           "height": 1348,
@@ -168,7 +168,7 @@
               "kind": "pulse-halo",
               "rect": { "x": 49, "y": 60, "w": 17, "h": 7 },
               "label": "Emitir Factura",
-              "color": "blue"
+              "color": "red"
             }
           ],
           "hotspots": [
@@ -207,7 +207,7 @@
         {
           "imageId": "f1-pg05-paso-a-paso",
           "src": "/content/parte1/img/f1-pg05-paso-a-paso.webp",
-          "alt": "Pantalla informativa de SUNAT con los 4 pasos para emitir comprobante de pago",
+          "alt": "Pantalla informativa de SUNAT resaltando los 4 pasos y el botón EMPEZAR",
           "caption": "Guía inicial de emisión de comprobante",
           "width": 678,
           "height": 1348,
@@ -217,7 +217,22 @@
             "page": 5,
             "classification": "DOC"
           },
-          "highlights": [],
+          "highlights": [
+            {
+              "id": "hl-f1-s04-pasos",
+              "kind": "box",
+              "rect": { "x": 5, "y": 28, "w": 90, "h": 36 },
+              "label": "4 pasos de guía",
+              "color": "red"
+            },
+            {
+              "id": "hl-f1-s04-empezar",
+              "kind": "box",
+              "rect": { "x": 7, "y": 95, "w": 86, "h": 5 },
+              "label": "Tocar EMPEZAR",
+              "color": "red"
+            }
+          ],
           "hotspots": []
         }
       ]
@@ -240,7 +255,7 @@
         {
           "imageId": "f1-pg06-terminos",
           "src": "/content/parte1/img/f1-pg06-terminos.webp",
-          "alt": "Pantalla de Términos y Condiciones con casilla de verificación y botón Continuar",
+          "alt": "Pantalla de Términos y Condiciones resaltando en rojo la casilla de aceptación",
           "caption": "Marcar casilla y pulsar CONTINUAR",
           "width": 673,
           "height": 1348,
@@ -253,9 +268,9 @@
           "highlights": [
             {
               "id": "hl-f1-s05-check",
-              "kind": "rect",
-              "rect": { "x": 8, "y": 50, "w": 84, "h": 13 },
-              "label": "Check y Continuar",
+              "kind": "box",
+              "rect": { "x": 6, "y": 49, "w": 88, "h": 7 },
+              "label": "Marcar check",
               "color": "red"
             }
           ],
@@ -281,7 +296,7 @@
         {
           "imageId": "f1-pg07-datos-cliente",
           "src": "/content/parte1/img/f1-pg07-datos-cliente.webp",
-          "alt": "Formulario Emitir factura con Forma de pago Al contado, RUC y Razón Social del cliente",
+          "alt": "Formulario Emitir factura resaltando en rojo Forma de pago Al contado, RUC y Razón Social",
           "caption": "Forma de pago y verificación de RUC / Razón Social",
           "width": 668,
           "height": 1348,
@@ -293,11 +308,18 @@
           },
           "highlights": [
             {
+              "id": "hl-f1-s06-pago",
+              "kind": "box",
+              "rect": { "x": 3, "y": 16, "w": 94, "h": 11 },
+              "label": "Forma de pago: Al contado",
+              "color": "red"
+            },
+            {
               "id": "hl-f1-s06-ruc",
-              "kind": "rect",
-              "rect": { "x": 4, "y": 34, "w": 92, "h": 18 },
+              "kind": "box",
+              "rect": { "x": 3, "y": 34, "w": 94, "h": 19 },
               "label": "RUC y Razón Social",
-              "color": "green"
+              "color": "red"
             }
           ],
           "hotspots": []
@@ -322,7 +344,7 @@
         {
           "imageId": "f1-pg08-datos-comprobante",
           "src": "/content/parte1/img/f1-pg08-datos-comprobante.webp",
-          "alt": "Datos del comprobante: Fecha de emisión, Moneda SOL, Lugar de entrega y botón AGREGAR / MODIFICAR",
+          "alt": "Datos del comprobante resaltando en rojo Fecha, Moneda SOL, Lugar de entrega y AGREGAR / MODIFICAR",
           "caption": "Lista de productos → AGREGAR / MODIFICAR",
           "width": 655,
           "height": 1323,
@@ -333,6 +355,13 @@
             "classification": "DOC"
           },
           "highlights": [
+            {
+              "id": "hl-f1-s07-datos",
+              "kind": "box",
+              "rect": { "x": 3, "y": 33, "w": 94, "h": 22 },
+              "label": "Fecha, Moneda y Lugar",
+              "color": "red"
+            },
             {
               "id": "hl-f1-s07-agregar",
               "kind": "pulse-halo",
@@ -355,7 +384,7 @@
         "prompt": "Toca AGREGAR / MODIFICAR en la sección Lista de productos.",
         "targetHotspotId": "hs-f1-s07-agregar",
         "successMessage": "¡Correcto! Ahora podrás agregar el servicio.",
-        "errorMessage": "Toca el botón rosado AGREGAR / MODIFICAR en Lista de productos.",
+        "errorMessage": "Toca el botón rosado AGREGAR / MODIFICAR marcado en rojo.",
         "allowSkip": true
       }
     },
@@ -377,7 +406,7 @@
         {
           "imageId": "f1-pg09-agregar-producto",
           "src": "/content/parte1/img/f1-pg09-agregar-producto.webp",
-          "alt": "Pantalla de búsqueda de producto con el botón inferior AGREGAR NUEVO PRODUCTO",
+          "alt": "Pantalla de búsqueda de producto con el botón inferior AGREGAR NUEVO PRODUCTO resaltado en rojo",
           "caption": "Botón AGREGAR NUEVO PRODUCTO",
           "width": 675,
           "height": 1348,
@@ -391,7 +420,7 @@
             {
               "id": "hl-f1-s08-nuevo",
               "kind": "pulse-halo",
-              "rect": { "x": 4, "y": 90, "w": 92, "h": 8 },
+              "rect": { "x": 3, "y": 90, "w": 94, "h": 8 },
               "label": "Agregar nuevo producto",
               "color": "red"
             }
@@ -399,7 +428,7 @@
           "hotspots": [
             {
               "id": "hs-f1-s08-nuevo",
-              "rect": { "x": 4, "y": 90, "w": 92, "h": 8 },
+              "rect": { "x": 3, "y": 90, "w": 94, "h": 8 },
               "ariaLabel": "Tocar AGREGAR NUEVO PRODUCTO",
               "correct": true
             }
@@ -410,7 +439,7 @@
         "prompt": "Toca AGREGAR NUEVO PRODUCTO en la parte inferior.",
         "targetHotspotId": "hs-f1-s08-nuevo",
         "successMessage": "¡Bien! Se abre el formulario de datos del producto.",
-        "errorMessage": "Toca el botón AGREGAR NUEVO PRODUCTO al final de la pantalla.",
+        "errorMessage": "Toca el botón AGREGAR NUEVO PRODUCTO marcado en rojo al final de la pantalla.",
         "allowSkip": true
       }
     },
@@ -436,7 +465,7 @@
         {
           "imageId": "f1-pg10-campos-con-igv",
           "src": "/content/parte1/img/f1-pg10-campos-con-igv.webp",
-          "alt": "Formulario Añadir producto con IGV mostrando Valor Unitario 16.95 y botón AÑADIR",
+          "alt": "Formulario Añadir producto con IGV resaltando en rojo Descripción, Tipo, Unidad, Moneda y Valor Unitario 16.95",
           "caption": "Servicio con IGV: Valor Unitario = Total ÷ 1.18",
           "width": 655,
           "height": 1348,
@@ -449,10 +478,10 @@
           "highlights": [
             {
               "id": "hl-f1-s09-valor",
-              "kind": "rect",
-              "rect": { "x": 54, "y": 69, "w": 42, "h": 10 },
-              "label": "Valor sin IGV (16.95)",
-              "color": "blue"
+              "kind": "box",
+              "rect": { "x": 2, "y": 45, "w": 96, "h": 35 },
+              "label": "Campos del servicio con IGV",
+              "color": "red"
             }
           ],
           "hotspots": []
@@ -480,7 +509,7 @@
         {
           "imageId": "f1-pg11-campos-sin-igv",
           "src": "/content/parte1/img/f1-pg11-campos-sin-igv.webp",
-          "alt": "Formulario Añadir producto sin IGV mostrando Valor Unitario 20 y botón AÑADIR",
+          "alt": "Formulario Añadir producto sin IGV resaltando en rojo Descripción, Tipo, Unidad, Moneda y Valor Unitario 20",
           "caption": "Servicio sin IGV: monto total sin desglose",
           "width": 695,
           "height": 1348,
@@ -493,10 +522,10 @@
           "highlights": [
             {
               "id": "hl-f1-s10-valor",
-              "kind": "rect",
-              "rect": { "x": 54, "y": 71, "w": 42, "h": 10 },
-              "label": "Monto total (20.00)",
-              "color": "blue"
+              "kind": "box",
+              "rect": { "x": 2, "y": 46, "w": 96, "h": 36 },
+              "label": "Campos del servicio sin IGV",
+              "color": "red"
             }
           ],
           "hotspots": []
@@ -521,7 +550,7 @@
         {
           "imageId": "f1-pg12-anadir-catalogo",
           "src": "/content/parte1/img/f1-pg12-anadir-catalogo.webp",
-          "alt": "Ventana emergente preguntando si desea añadir el producto al catálogo con opciones NO y SI",
+          "alt": "Ventana emergente resaltando en rojo la opción SI para añadir el producto al catálogo",
           "caption": "Confirmar guardado en el catálogo → SI",
           "width": 658,
           "height": 1348,
@@ -535,15 +564,15 @@
             {
               "id": "hl-f1-s11-si",
               "kind": "pulse-halo",
-              "rect": { "x": 56, "y": 53, "w": 28, "h": 6 },
+              "rect": { "x": 56, "y": 52, "w": 29, "h": 7 },
               "label": "Tocar SI",
-              "color": "blue"
+              "color": "red"
             }
           ],
           "hotspots": [
             {
               "id": "hs-f1-s11-si",
-              "rect": { "x": 56, "y": 53, "w": 28, "h": 6 },
+              "rect": { "x": 56, "y": 52, "w": 29, "h": 7 },
               "ariaLabel": "Tocar SI para añadir el producto al catálogo",
               "correct": true
             }
@@ -554,7 +583,7 @@
         "prompt": "Toca SI en el cuadro de confirmación.",
         "targetHotspotId": "hs-f1-s11-si",
         "successMessage": "¡Listo! Producto añadido al catálogo.",
-        "errorMessage": "Toca la opción SI en el lado derecho del aviso.",
+        "errorMessage": "Toca la opción SI marcada en rojo a la derecha del aviso.",
         "allowSkip": true
       }
     },
@@ -576,7 +605,7 @@
         {
           "imageId": "f1-pg13-verificar-igv",
           "src": "/content/parte1/img/f1-pg13-verificar-igv.webp",
-          "alt": "Pantalla Agregar producto con las opciones Gravado con IGV y Exonerado de IGV",
+          "alt": "Pantalla Agregar producto resaltando en rojo Gravado con IGV y Exonerado de IGV",
           "caption": "Elegir Gravado con IGV o Exonerado de IGV",
           "width": 668,
           "height": 1348,
@@ -589,8 +618,8 @@
           "highlights": [
             {
               "id": "hl-f1-s12-igv",
-              "kind": "rect",
-              "rect": { "x": 6, "y": 78, "w": 88, "h": 6 },
+              "kind": "box",
+              "rect": { "x": 4, "y": 77, "w": 92, "h": 7 },
               "label": "Gravado o Exonerado",
               "color": "red"
             }
@@ -617,7 +646,7 @@
         {
           "imageId": "f1-pg14-resumen-factura",
           "src": "/content/parte1/img/f1-pg14-resumen-factura.webp",
-          "alt": "Resumen de factura con IGV mostrando Importe Total S/ 20.00 y el botón Aceptar",
+          "alt": "Resumen de factura con IGV resaltando en rojo el botón Aceptar",
           "caption": "Resumen de montos → Aceptar",
           "width": 1003,
           "height": 1348,
@@ -631,7 +660,7 @@
             {
               "id": "hl-f1-s13-aceptar",
               "kind": "pulse-halo",
-              "rect": { "x": 5, "y": 83, "w": 90, "h": 10 },
+              "rect": { "x": 4, "y": 83, "w": 92, "h": 10 },
               "label": "Aceptar resumen",
               "color": "red"
             }
@@ -639,7 +668,7 @@
           "hotspots": [
             {
               "id": "hs-f1-s13-aceptar",
-              "rect": { "x": 5, "y": 83, "w": 90, "h": 10 },
+              "rect": { "x": 4, "y": 83, "w": 92, "h": 10 },
               "ariaLabel": "Tocar Aceptar para pasar a la vista preliminar",
               "correct": true
             }
@@ -650,7 +679,7 @@
         "prompt": "Toca el botón Aceptar para ver la vista preliminar.",
         "targetHotspotId": "hs-f1-s13-aceptar",
         "successMessage": "¡Correcto! Ahora revisaremos la vista preliminar.",
-        "errorMessage": "Toca el botón rosado Aceptar en la parte inferior.",
+        "errorMessage": "Toca el botón rosado Aceptar marcado en rojo en la parte inferior.",
         "allowSkip": true
       }
     },
@@ -672,7 +701,7 @@
         {
           "imageId": "f1-pg15-vista-preliminar",
           "src": "/content/parte1/img/f1-pg15-vista-preliminar.webp",
-          "alt": "Vista preliminar de Factura Electrónica con datos del emisor, cliente y comprobante",
+          "alt": "Vista preliminar de Factura Electrónica resaltando en rojo Datos del emisor y Datos del cliente",
           "caption": "Verificación de cabecera en Vista preliminar",
           "width": 655,
           "height": 1348,
@@ -682,7 +711,15 @@
             "page": 15,
             "classification": "DOC"
           },
-          "highlights": [],
+          "highlights": [
+            {
+              "id": "hl-f1-s14-datos",
+              "kind": "box",
+              "rect": { "x": 2, "y": 29, "w": 96, "h": 38 },
+              "label": "Datos del emisor y cliente",
+              "color": "red"
+            }
+          ],
           "hotspots": []
         }
       ]
@@ -752,7 +789,7 @@
         {
           "imageId": "f1-pg17-detalle-producto",
           "src": "/content/parte1/img/f1-pg17-detalle-producto.webp",
-          "alt": "Ventana Detalle del producto agregado mostrando descripción, operación Gravado con IGV y Valor Unitario",
+          "alt": "Ventana Detalle del producto agregado resaltando en rojo los datos y el botón CERRAR",
           "caption": "Detalle del producto agregado",
           "width": 673,
           "height": 1348,
@@ -762,7 +799,22 @@
             "page": 17,
             "classification": "DOC"
           },
-          "highlights": [],
+          "highlights": [
+            {
+              "id": "hl-f1-s16-detalle",
+              "kind": "box",
+              "rect": { "x": 11, "y": 27, "w": 78, "h": 52 },
+              "label": "Detalle del servicio",
+              "color": "red"
+            },
+            {
+              "id": "hl-f1-s16-cerrar",
+              "kind": "box",
+              "rect": { "x": 66, "y": 81, "w": 22, "h": 6 },
+              "label": "Tocar CERRAR",
+              "color": "red"
+            }
+          ],
           "hotspots": []
         }
       ]
@@ -785,7 +837,7 @@
         {
           "imageId": "f1-pg18-emitir-comprobante",
           "src": "/content/parte1/img/f1-pg18-emitir-comprobante.webp",
-          "alt": "Aviso de confirmación ¿Está seguro de emitir su comprobante? con botones CANCELAR y ACEPTAR",
+          "alt": "Aviso de confirmación ¿Está seguro de emitir su comprobante? resaltando en rojo el botón ACEPTAR",
           "caption": "Confirmación final → ACEPTAR",
           "width": 670,
           "height": 1348,
@@ -801,7 +853,7 @@
               "kind": "pulse-halo",
               "rect": { "x": 54, "y": 52, "w": 32, "h": 7 },
               "label": "Aceptar emisión",
-              "color": "blue"
+              "color": "red"
             }
           ],
           "hotspots": [
@@ -818,7 +870,7 @@
         "prompt": "Toca ACEPTAR para confirmar la emisión del comprobante.",
         "targetHotspotId": "hs-f1-s17-aceptar",
         "successMessage": "¡Excelente! Completaste todo el proceso de emisión de factura en Emprender SUNAT.",
-        "errorMessage": "Toca la opción ACEPTAR en el lado derecho del cuadro.",
+        "errorMessage": "Toca la opción ACEPTAR marcada en rojo a la derecha del cuadro.",
         "allowSkip": true
       }
     }

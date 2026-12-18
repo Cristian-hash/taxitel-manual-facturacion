@@ -107,7 +107,13 @@ export class TourTooltipComponent {
     if (this.isDockedBottom()) {
       if (this.isMobileViewport()) {
         // La instrucción nunca debe quedar recortada: el panel crece según el contenido hasta este tope.
-        const cap = this.tipsOpen() ? 0.74 : vpHeight <= 460 ? 0.54 : 0.5;
+        const cap = this.tipsOpen()
+          ? 0.74
+          : this.hasTips()
+            ? 0.56
+            : vpHeight <= 460
+              ? 0.54
+              : 0.5;
         return Math.max(160, Math.floor(vpHeight * cap));
       }
       return Math.max(140, Math.min(Math.floor(vpHeight * 0.28), 212));
